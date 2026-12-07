@@ -1,0 +1,1 @@
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

@@ -17,6 +17,8 @@ every folder on every Mac. A hook lives in the plugin or in a settings file, nev
                               Silent while a background helper is still out: that reply is a status note (10 Nov 2026).
   router-echo    UserPromptSubmit  core rule 9 reminder with the arrival time of his message. Silent when the
                               "message" is a helper report or a system notice, not his words (10 Nov 2026).
+                              Also names the client and program notes whose words are in his message
+                              (9_Memory/_Keywords.json, Mac only, 6 Dec 2026).
   research-guard PreToolUse   a prompt goes on a board only after a search or a research cache read this turn
                               (llllloc:task-prompt section 0, 31 Oct 2026, his ok).
 
@@ -234,12 +236,38 @@ NOT_HIS_WORDS = ("<agent-message from=", "[Subagent hand-back]", "<task-notifica
 
 
 def router_echo(data):
-    if any(mark in (data.get("prompt") or "")[:1500] for mark in NOT_HIS_WORDS):
+    # App notes (<system-reminder> blocks) ride inside the prompt: they are not his words (6 Dec 2026).
+    words = re.sub(r"<system-reminder>.*?</system-reminder>", "", data.get("prompt") or "", flags=re.S).strip()
+    if any(mark in words[:1500] for mark in NOT_HIS_WORDS):
         return
     import time
     print("llllloc core rule 9 (hook, 29 Oct 2026): your first tool call for this message is a Skill call on llllloc:router. "
           "Then follow router STEP 4 for the Loaded and Time lines. His message arrived at "
           + time.strftime("%H:%M:%S %Z, %d %b %Y") + ": use this as his message's sent time for the Time line.")
+    notes = memory_notes(words)
+    if notes:
+        print("Client and program notes for this message (memory, read the ones the job needs): "
+              + ", ".join(os.path.join(brain_dir(), "llllloc", "9_Memory", n) for n in notes))
+
+
+def plain(text):
+    import unicodedata  # "L’École" becomes " lecole ", "CŒUR" becomes " coeur "
+    t = re.sub(r"['\u2019]", "", text).replace("\u0152", "OE").replace("\u0153", "oe")
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return " " + " ".join(re.sub(r"[^a-z0-9]+", " ", t).split()) + " "
+
+
+def memory_notes(prompt):
+    # The keyword map lives in 9_Memory, which never goes to GitHub: no client name sits in this file (6 Dec 2026).
+    brain = brain_dir()
+    path = brain and os.path.join(brain, "llllloc", "9_Memory", "_Keywords.json")
+    if not path or not os.path.isfile(path):
+        return []
+    words = json.load(open(path, encoding="utf-8"))
+    text = plain(prompt[:20000])
+    hits = [n for n, kws in words.items() if any(plain(k) in text for k in kws)]
+    order = {"_Clients/": 0, "_Programs/": 1}
+    return sorted(hits, key=lambda n: order.get(n.split("/")[0] + "/", 2))[:5]
 
 
 def assistant_blocks(entries):

@@ -11,3 +11,6 @@
 - 14 Nov 2026: DELIVER step 4 also counts SKILL.md under 16,500 (Python len) before any commit.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
+- 6 Dec 2026: testing.md: plugin eval graders are documented now, three runs per case, real cost of the whole set, a set that always passes is too easy; TESTSET.md: Set 2, T30 to T46, half must load and half must not; SKILL.md: the hook line names the plugin (workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
+- 6 Dec 2026: testing.md gets the When to test line (his ok: no whole-set habit, small test only for an important skill, small fixes ship untested). Old copy: Old/261206_before_test habit.
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

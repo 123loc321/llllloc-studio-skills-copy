@@ -4,3 +4,4 @@
 - 29 Oct 2026: Mac-first for the Code tab (round 76). Cloud paths, device tools, the To Mac pipeline and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
 
 2026-12-01: HARD STOPS, new line LEAN FIRST for every app, panel and website (his words). Cut one story sentence.
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

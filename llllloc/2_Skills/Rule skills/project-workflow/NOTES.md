@@ -21,3 +21,7 @@ llllloc:task-workflow-update is now llllloc:task-workflow-best-practices (the ro
 - 2026-11-18 13:56 (his words: make new folder for it: 0_CLaude, workflow update is a part of that big folder): page moved to 0_Claude/Workflow update/Review.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
+- 261203 outside-own-names: section 3 gets OUTSIDE SKILLS KEEP THEIR OWN NAMES (his words 3 Dec 2026); PLUGIN_SOURCES named in the join line.
+- 261203 outside-own-names b: removed my line that made his install ask the yes after a scan; daily copy holds new runnable files.
+- 261203 outside-move: outside skills now live in llllloc/2_Skills/Outside plugins/ as plugins of llllloc-brain (GitHub, every Mac); old outside-plugins local marketplace retired.
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

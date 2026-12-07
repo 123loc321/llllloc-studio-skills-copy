@@ -4,7 +4,7 @@ The reusable engine for every motion job. Built on a client CORE Part 1 (27–28
 The skill `llllloc:task-motion` holds the rules. This folder holds the code.
 
 ## HOW A SESSION STARTS
-1. Copy this `kit/` folder into the new job folder on the Mac. The Mac's python3 has none of the kit's packages (29 Oct 2026). Ask first (core rule 1), then `uv run --with skia-python --with numpy --with svgelements --with opencv-python --with pillow --with scipy --with soundfile --with pyloudnorm python3 <script>`.
+1. Copy this `kit/` folder into the new job folder on the Mac. The Mac's python3 has none of the kit's packages (29 Oct 2026). No ask is needed (core rule 1, 6 Dec 2026): `uv run --with skia-python --with numpy --with svgelements --with opencv-python --with pillow --with scipy --with soundfile --with pyloudnorm python3 <script>`.
 2. Motion job on an existing film: also read `<project>/*_PROJECT FILES/**_MOTION/_STATE/MOTION-STATE.md` first (older project: `*_CLAUDE/7_Motion/`).
    It names the parts, their versions, the build zips, the MEZZ files and the open notes.
 3. Unzip the newest build zip of the part you touch over the kit copy.

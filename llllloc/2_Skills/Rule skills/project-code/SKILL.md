@@ -8,10 +8,10 @@ description: "The task rules for every code job in llllloc: plugins, panels, app
 Every code job lives under `~/Desktop/PERSONAL PROJECT/CODE/`. He is a visual artist, not an engineer. He installs and tests every build. This skill loads once per thread and stays.
 
 ## HARD STOPS
-- Every code job loads `llllloc:ponytail` and `llllloc:using-agent-skills` with this skill, before the first tool call of the work, whatever skill the job adds (his words, 19 Oct 2026). Check before each reply: the Loaded line names both. One is missing: load it, check the work against it, fix, then reply.
+- Every code job loads `ponytail:ponytail` and `agent-skills:using-agent-skills` with this skill, before the first tool call of the work, whatever skill the job adds (his words, 19 Oct 2026). Check before each reply: the Loaded line names both. One is missing: load it, check the work against it, fix, then reply.
 - LEAN FIRST (1 Dec 2026, his words): every app, panel and website uses the least RAM, GPU, CPU and power that still does the job. Idle, closed or hidden means near 0% CPU: no polling, no endless animation, no redraw nobody sees. Motion runs on the compositor (Core Animation, CSS transform and opacity). Pictures decode at the size shown. Measure idle and every busy state before and after, the same way, and put the numbers in the reply and CHANGELOG.md. "Not measured" is a finished answer. Heavier than the last build: fix it or ask him before delivery. Never cut a feature he asked for to get there.
 - Never delete anything: move it into the job's `_CLAUDE/_DELETE/`. A stray folder nobody made on purpose: `diff -rq` it, then park it under a name that says what it was.
-- Ask first before you: install anything outside the CODE folder, touch another job's folder, make any change that needs his password, or change a gate (`check-build.js`, `check-pack.js`).
+- Ask first before you: touch another job's folder, make any change that needs his password, or change a gate (`check-build.js`, `check-pack.js`).
 - Never ship a mechanism you cannot test. Nothing acts unasked. A delete button arms on the first click and acts on the second.
 - A rule that gets skipped never gets louder: give it a gate, a test or an output he can see, then words.
 
@@ -48,7 +48,7 @@ One home for each fact: STATE.md (newest build, the one test, open work, do not)
 - Finish fast with zero faults. Speed never cuts a test. Size the proof to the risk: a text edit gets one read-back, a code change its own tests and the picture if it looks different, shared code or an installer full proof.
 - Fewer, bigger steps. Batch reads, edits and checks into one script. After each edit run the one test that covers it. The full suite and the gate once, at the end.
 - Long output never enters the chat raw: `tail`, `grep` or a summary line.
-- No spec for a fix that changes one behavior. `llllloc:using-agent-skills` may list assumptions, ask, and write a spec for a bigger one. Its tests take the time they need.
+- No spec for a fix that changes one behavior. `agent-skills:using-agent-skills` may list assumptions, ask, and write a spec for a bigger one. Its tests take the time they need.
 
 ## 4. SILENCE MEANS IT WORKED
 A build on his disk is a build he installed. Never ask if he installed it. Ask once, plainly: one test, one screen, one expected result. Three states in the log: CONFIRMED LIVE (his yes in words or his picture, dated), PASSED, NO PROBLEM REPORTED (asked, stayed quiet), untested. A choice resting on an untested limit is a bug. Status lives in `1_Spec/FEATURES.json`.

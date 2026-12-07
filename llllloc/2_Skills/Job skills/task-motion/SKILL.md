@@ -11,17 +11,17 @@ Runs on `/task-motion`, or when the router picks it for any motion task or film 
 
 A rule changes only when he says so in words. The how-to detail lives in `REFERENCE.md` (section letters below), next to the kit: `~/Desktop/Claude/llllloc/2_Skills/Job skills/task-motion/`.
 
-## HOW THIS SKILL THINKS [R18] [R27] [R28] [R31]
+## HOW THIS SKILL THINKS [R18] [R27]
 - The bar is fixed. Every piece is the one that gets a motion designer hired. Go all out, inside his rules [R27].
 - NO STILL SECOND [R42] (9 Oct 2026). The storyboard is the start, never the ceiling: improve it. In every second of the final film something moves. Example: after the client orbit lands, its spark keeps running the oval.
-- THE LOOK IS PER PIECE [R28] [R31]. Each piece writes its own brief: The showreel brief. His rules hold on every piece. How each one looks is new every time: no motion language, effect list, example brief or past film's look carries over, because one preset line made every film move the same (29 Sep 2026).
+- MOTION LIBRARY CARRIES OVER (6 Dec 2026, his words: "no remove this rule"). Techniques, timing, easing and whole components may come from past films and the motion library's style packs. Each piece still writes its own brief: The showreel brief. Colours, fonts and surfaces follow the job's direction and DesignSystem file. The old rule that no motion language carries over (R28, R31, 29 Sep 2026) is withdrawn.
 - His rules are fixed. A tag [R1] to [R40] marks his rule. The numbers and methods around it are starting points from past films: break one when the shot gets better, and name the break in one line [R18]. His words: `llllloc_workflow/1_Lessons/Your words.md`.
 - Easing, transitions, holds, composition and light are Claude's calls. His note after each version steers them. Each version names the one choice Claude is least sure of.
 
 ## STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
-The router loads `llllloc:stageshow` (MIT) with this skill on every motion job, in every program.
+The router loads `stageshow:stageshow` (MIT) with this skill on every motion job, in every program.
 - Before the first build, read its `references/motion.md` and `references/choreography.md`: beats, causes, loops, curves, staggers, holds, changing text. Their numbers are the starting values in After Effects, Cavalry, MOTION or code.
-- Directions: four, two made the usual way and two copied from the closest Stageshow gold examples (his words 23 Nov 2026). A copy keeps the gold's beats, timing, easing and framing, never its look: colours, fonts and surfaces follow the job's direction, DesignSystem file and brand ("must modify its color, font, appearance to follow the current direction of the job"). THE LOOK IS PER PIECE still holds.
+- Directions: four, two made the usual way and two copied from the closest Stageshow gold examples (his words 23 Nov 2026). A copy keeps the gold's beats, timing, easing and framing, never its look: colours, fonts and surfaces follow the job's direction, DesignSystem file and brand ("must modify its color, font, appearance to follow the current direction of the job").
 - Filming a gold: the shared workspace, `llllloc/2_Skills/Job skills/task-design/references/stageshow-workspace.md`. Code: its kit, then film and pass `--gate`. Other programs: rebuild the filmed gold there.
 - His tagged rules, the job's DesignSystem file and the brand win over Stageshow. Name the Stageshow rule you set aside.
 
@@ -37,7 +37,7 @@ He reviews every version live where it was built: the MOTION preview or the Figm
 
 ## HE NAMES THE PROGRAM [R37] [R38] (14 Oct 2026, was FIGMA FIRST)
 - HE NAMES THE PROGRAM [R37]. He says which program each motion job uses: Figma Motion, his MOTION app, Cavalry, After Effects or code. Never pick one for him. Not named: ask once, in one line. A job moves to another program only on his word. In Figma Motion, work on duplicated storyboard frames. A Figma-to-MOTION handover reads the Figma keyframes directly through the connector (`get_motion_context`, `manualKeyframeTracks`), never a Lottie file. Figma takes no clip or audio from Claude: every clip sits on a card frame's fill as a placeholder, and Claude prepares the VO as an MP4 for him to drop in.
-- ALWAYS ADD MORE [R38]. A Figma Motion build never stops at the storyboard's layers. Every version adds elements of its own, in four kinds: support layers (HUD type, counters, marks, scan and pass lights), light that runs the edges, glow that changes over time (a bloom on arrival, a slow color drift, flashes on the big beats), and camera energy (hits on impacts, a shake on THE SIGNATURE, the HUD outside the camera so it stays still). Which ones, and how, are new each piece [R31]: kinds, never a preset. The reply lists what each version added.
+- ALWAYS ADD MORE [R38]. A Figma Motion build never stops at the storyboard's layers. Every version adds elements of its own, in four kinds: support layers (HUD type, counters, marks, scan and pass lights), light that runs the edges, glow that changes over time (a bloom on arrival, a slow color drift, flashes on the big beats), and camera energy (hits on impacts, a shake on THE SIGNATURE, the HUD outside the camera so it stays still). Which ones, and how, are picked per piece, from the motion library or made new. The reply lists what each version added.
 - Methods that work in Figma Motion: REFERENCE O.
 
 ## THE SHOWREEL BRIEF [R27] [R28] [R31]
@@ -68,7 +68,7 @@ Tested methods: REFERENCE C, D, H, N.
 - NO BANDING, NO SMOKE [R1] [R10]: half-float canvas to the last step. Glows and fields are smooth math, never an 8-bit plate or accidental noise in a fill. Grain, dither, AQ mode 3 and the dark-crop check: REFERENCE A and C.
 - FIGMA SIDE BY SIDE [R35] (2 Oct 2026). A GATE, before every hand-off, V1 included. The MOTION snapshot beside the Figma frame, cropped at 100% and 400%, at every cut, card, line join and line end. Glow, stroke and color within 15 levels of the design. A clip in a small card stays sharp. No glow ends in a hard edge, a wedge, a step or a box. Edges stay crisp at any zoom. Size from Figma (9 Oct 2026), any tool: every element box matches `get_metadata` within 2 px. A PNG with glow bleed is scaled so its core (alpha 50%+) fills its Figma box. Method: REFERENCE N.
 - Full frame (11 Oct 2026): the background fills every pixel of every frame, camera moves and pushes included. A whole-film sweep proves it before hand-off. Method: the tool's skill.
-- LIVING GRADIENTS AND GLOWING EDGES [R4] [R11], on every piece: every gradient moves, and every lit edge glows with moving light. The test: a color source moves at least 10% of its box in 2 s. Colors, forms and motion are new for each piece [R31]. Learn from high-end website gradients (one method: `fields.py`, REFERENCE D).
+- LIVING GRADIENTS AND GLOWING EDGES [R4] [R11], on every piece: every gradient moves, and every lit edge glows with moving light. The test: a color source moves at least 10% of its box in 2 s. Colors and forms follow the job's direction. Learn from high-end website gradients (one method: `fields.py`, REFERENCE D).
 
 ## BUILD FOR HIS HANDS [R33] [R36] (30 Sep, 2 Oct 2026)
 He edits every film after Claude in the MOTION app. He needs three things in his hands: the text, the animation and the easing. Read `references/build-for-his-hands.md` in full before the first build of a film, and before the V1 reply (it owes him THE LAYER MAP).

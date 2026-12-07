@@ -17,7 +17,7 @@ A drawn or painted picture is read as decisions: what shapes were chosen, how th
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-pip install opencv-python-headless numpy scikit-image scikit-learn open_clip_torch torch pillow     # once (ask first, core rule 1)
+pip install opencv-python-headless numpy scikit-image scikit-learn open_clip_torch torch pillow     # once (core rule 1: no ask, name it in the reply)
 python3 - <<'EOF'   # values, palette, gamut, edges, line width, halftone, one picture
 import cv2, numpy as np
 from skimage.morphology import skeletonize

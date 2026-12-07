@@ -49,4 +49,4 @@ The studio or designer and their stated method, the type families once identifie
 
 ## HAND-OFF
 
-`llllloc:task-design` builds from DESIGN.md and tokens.json, with `llllloc:impeccable` on every design job. `llllloc:tool-figma` and `llllloc:task-app-builder` take the tokens. A motion hint goes to `llllloc:references-motion`. A critique of a layout runs CRAFT with this read and TASTE with the DESIGN dossier.
+`llllloc:task-design` builds from DESIGN.md and tokens.json, with `impeccable:impeccable` on every design job. `llllloc:tool-figma` and `llllloc:task-app-builder` take the tokens. A motion hint goes to `llllloc:references-motion`. A critique of a layout runs CRAFT with this read and TASTE with the DESIGN dossier.

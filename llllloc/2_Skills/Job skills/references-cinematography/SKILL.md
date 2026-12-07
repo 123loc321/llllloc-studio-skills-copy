@@ -17,7 +17,7 @@ A video reference is read shot by shot as a camera on a rig, through a lens, at 
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-brew install ffmpeg; pip install scenedetect opencv-python-headless numpy; uv tool install transnetv2-pytorch   # once (ask first, core rule 1)
+brew install ffmpeg; pip install scenedetect opencv-python-headless numpy; uv tool install transnetv2-pytorch   # once (core rule 1: no ask, name it in the reply)
 ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,codec_name,pix_fmt,color_primaries,color_transfer -of default=nw=1 <file>
 scenedetect -i <file> detect-adaptive list-scenes -s                                         # shot list with timecodes -> <file>-Scenes.csv
 transnetv2_pytorch <file> --device cpu --output transnet_shots.csv --no-progress-bar    # finds dissolves; merge as llllloc:references-edit MERGE

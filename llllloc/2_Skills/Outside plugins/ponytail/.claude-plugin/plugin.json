@@ -1,0 +1,7 @@
+{
+  "name": "ponytail",
+  "description": "DietrichGebert/ponytail (MIT): lazy senior dev skills (skills only, the upstream hooks and band are left out). Skill folders copied 1 to 1 every day by the llllloc daily outside check; they keep their own names.",
+  "homepage": "https://github.com/DietrichGebert/ponytail",
+  "license": "MIT",
+  "skills": "./skills/"
+}

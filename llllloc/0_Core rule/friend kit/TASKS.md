@@ -23,7 +23,7 @@ taskId `{P}-daily-outside-check`, cron `13 9 * * *` (every day 9:13), descriptio
 Daily check of the skills and connectors the owner did not write. Work in {BRAIN}. Load the router as usual ({P}:router, then {P}:project-workflow, {P}:task-skill-creator, {P}:task-research).
 Everything a run delivers goes into ~/Desktop/Scheduled tasks_Daily outside check/<YYYY-MM-DD>/ and nowhere else. Never delete: leftovers go to a _DELETE folder.
 1. Run: python3 -I "{BRAIN}/{P}/8_Scheduled tasks/Outside updates/check_outside_updates.py" "~/Desktop/Scheduled tasks_Daily outside check/<YYYY-MM-DD>/" (write the real date and the full Desktop path).
-   It copies every outside skill 1 to 1 from its repo into {P}/2_Skills/Outside skills/<name>/, moves the old copy to Outside skills/_DELETE/, rebuilds the plugin list and writes REPORT.md.
+   It copies every outside skill 1 to 1 from its repo into {P}/2_Skills/Outside plugins/<plugin>/ (own names, not llllloc:), moves the old copy to Outside plugins/_DELETE/, rebuilds the plugin list and writes REPORT.md.
 2. For each UPDATED or NEW outside skill, read its changelog or commits and write one plain line on what changed. A change that would break a rule of this system (an interview before work, a skill that turns itself on in every session) gets a WARNING line.
 3. Run python3 -I "{BRAIN}/{P}/0_Core rule/brain_check.py". Fix any FAIL, then run it again.
 4. When the brain folder has a .git: git add -A, commit "Daily outside check <date>", git push origin main (refused: git pull --rebase origin main, then push, never --force).

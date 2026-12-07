@@ -35,7 +35,7 @@ A site with marketing pages and an app uses both, page by page. Unsure: build th
 ## STEP 3 — BUILD RULES FOR BOTH
 
 - Icons: Phosphor first, by the ICONS rule in `llllloc:task-design` `references/craft-library.md` (14 Nov 2026).
-- Stack: follow the project's stack. A new standalone page is one HTML file with its CSS and JS inside. Load libraries only from the hosts the delivery allows.
+- Stack: follow the project's stack. A new multi-page or text-heavy site is built in Astro, so he can edit it by hand in Stacki (`CODE/Apps/STACKI`, its PROJECT.md "How Claude edits"); its `npm run build` output `dist/` is what `llllloc:task-web-publish` uploads. A new one-page showpiece or web game stays one HTML file with its CSS and JS inside (6 Dec 2026, his yes). Load libraries only from the hosts the delivery allows.
 - Semantics: `<button>` for actions, `<a>` for navigation. A name on every control. Decorative layers `aria-hidden="true"`. Full floor: `references/accessibility.md`.
 - States: every interactive item has hover, `:focus-visible`, active and disabled. Every data view has loading (a skeleton shaped like the content), empty and error.
 - Layout safety: `100dvh`, never `100vh` (it follows the real visible screen on phones). Fixed items respect `env(safe-area-inset-*)`. Wide content scrolls inside its own box. No text overflows a button or card.
@@ -76,7 +76,7 @@ APP GATE: NN/100
 TRADE-OFFS: <any deliberate cut, for example no WebGL on a corporate page>
 ```
 
-Show a draft before anything is published or sent. Never publish, send or delete without asking.
+Show a draft before anything is sent. Never send or delete without asking. Publishing runs through `llllloc:task-web-publish`, which uploads by itself (4 Dec 2026).
 
 Sources and licenses: `licenses/CREDITS.md`. Read it only when he asks where a rule came from.
 

@@ -30,7 +30,7 @@ python3 -c "import cv2;g=cv2.imread('<file>',0);print('sharpness',round(cv2.Lapl
 python3 -c "from skimage.restoration import estimate_sigma;from skimage.io import imread;print('noise sigma',round(float(estimate_sigma(imread('<file>'),channel_axis=-1,average_sigmas=True)),2))"
 ```
 
-Install lines when missing: `pip install pillow opencv-python-headless scikit-image`, `brew install exiftool` on his Mac (ask first, core rule 1). No EXIF and the lens matters: GeoCalib (github.com/cvg/GeoCalib) estimates field of view and roll from one image; otherwise the lens is `~` with its evidence. A possible AI image: check Content Credentials (contentcredentials.org) and say what it showed.
+Install lines when missing: `pip install pillow opencv-python-headless scikit-image`, `brew install exiftool` on his Mac (core rule 1: no ask, name it in the reply). No EXIF and the lens matters: GeoCalib (github.com/cvg/GeoCalib) estimates field of view and roll from one image; otherwise the lens is `~` with its evidence. A possible AI image: check Content Credentials (contentcredentials.org) and say what it showed.
 
 ## THE PRO READ
 

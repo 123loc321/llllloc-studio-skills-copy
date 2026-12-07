@@ -1,0 +1,5 @@
+- 5 Dec 2026: new skill, adapted from llllloc:tool-figma house rules plus the FIGMA REPLACEMENT TEST findings (his words: create a skill for it, adapting the rules from the figma skill one).
+- 5 Dec 2026: write back to the same file needs --in-place (tested); version history and branch commands added to the tested list.
+- 6 Dec 2026: branches only on his word (VERSIONS 8).
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.
+- 7 Dec 2026: CLI path now the one inside FigCraft.app (0.20.0 ships it there); daily check auto-upgrades the cask when FigCraft is closed (his words: set things up so these are auto run). Old in Old/261207_before_cli_in_app.

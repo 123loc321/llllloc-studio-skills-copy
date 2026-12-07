@@ -150,7 +150,7 @@ Enough for a small fix. The kit holds the reasons and the checks.
 - Skill delivery: rule 2 and DELIVER.
 - Skill names: every llllloc skill loads as `llllloc:<name>` from the plugin (6 Nov 2026). Write that full name in skills.
 - Write two frontmatter fields: `name` and `description`.
-- Hooks work here: a hook in `Desktop/Claude/.claude/settings.json` fires in every session of the brain folder (the router hook, tested 29 Oct 2026). A must-hold rule can get a hook, with his yes. It also goes in the first lines of SKILL.md with its reason and a check step with a go-back line.
+- Hooks work here: a hook in the `llllloc` plugin entry of `.claude-plugin/marketplace.json` fires in every session (the router hook, tested 29 Oct 2026, moved into the plugin 6 Nov 2026). A must-hold rule can get a hook, with his yes. It also goes in the first lines of SKILL.md with its reason and a check step with a go-back line.
 - Tested on his Mac 29 Oct 2026: a file card opens a side panel with Show in Finder, and a `.skill` card has no save button. Rename and mark done work at `end`. `request_access` shows its Allow card in the same chat. A dropped document is read where it lives. A dropped picture sits in a temporary session folder: copy it into the job folder. The core rule survives compacting. A side session starts and answers.
 - No skill fires by its description. A new skill needs its router row, or it never loads.
 - How this app behaves is a fact with a date on it. Before you tell him a button, a card or a setting exists, find it in a doc or in his own screenshot. "The tool said shown" is not proof that he saw it.

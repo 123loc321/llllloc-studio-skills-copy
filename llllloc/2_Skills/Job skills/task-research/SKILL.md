@@ -84,10 +84,7 @@ Which route per site, and the tested scripts: `ego-reach.md` beside this file. R
 ## PERPLEXITY DEEP RESEARCH (27 Oct 2026, his words: "all the deep research task let's also enhance it with Perplexity deep research")
 
 Every deep research task (the router's deep research row) also runs ONE Perplexity Deep Research on his Pro account through Ego. His ask is the yes for that one run.
-1. Start it FIRST, it takes 10 to 12 minutes: the question with the goal, the scope, the timeframe and "give sources". Steps in `ego-reach.md`. The other rounds and helpers run while it works.
-2. Download it the moment it is done (14 Nov 2026, his words: "imediately downlaod that report and load it up"). Right after sending, start ONE background watcher (`ego-reach.md` step 3) that downloads the Markdown the moment the report is done. No manual rounds, no page text. Save it to the job's `*_CLAUDE/2_Research/PERPLEXITY_<topic>_<date>.md`, a universal one to `llllloc/5_Research cache/perplexity/`.
-3. When the watcher ends, open the file with the Read tool and read it in full. It is a lead, not a source: Tier C until the sources a fact rests on are opened. Check its key facts, hunt what it missed, and fold it into the synthesis. The reply names what it added and what it got wrong.
-4. A limit message or a sign-in page: stop, name the gap, never retry.
+The four steps (start it first, the watcher that downloads it, read it as a lead, a limit message): [PERPLEXITY-RESEARCH-METHOD.md](PERPLEXITY-RESEARCH-METHOD.md), THE FOUR STEPS. Read them before the run.
 
 ## HELPERS FOR BIG RESEARCH (16 Oct 2026, speed rules 14 Nov 2026)
 

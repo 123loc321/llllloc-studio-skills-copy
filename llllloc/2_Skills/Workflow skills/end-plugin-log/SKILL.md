@@ -41,11 +41,11 @@ CODE/PR Plugin/                      (16 Oct 2026, FOLDERS v19)
 | `STATE.md` | newest versions, open work, each file's size | 60 lines |
 | `PLUGIN-LOG.md`, the core | sections 0 to 5, 8, 10, 13. Section 0 is the map | 330 lines |
 | `06-DESIGN-SYSTEM.md` | section 6 | 110 lines |
-| `../LIMITS.md` (on top of `_CLAUDE`) | section 7 | 350 lines |
+| `_CLAUDE/LIMITS.md` (on top of `_CLAUDE`) | section 7 | 350 lines |
 | `09-GATES-AND-SHARED-MODULES.md` | sections 9 and 14 | 170 lines |
-| `../OPEN-QUESTIONS.md` (on top) | section 11 | 220 lines |
+| `_CLAUDE/OPEN-QUESTIONS.md` (on top) | section 11 | 220 lines |
 | `12-UPDATE-HISTORY.md` | section 12 | 40 lines |
-| `../MISTAKES.md` (on top) | section 15. Every session reads it whole | 220 lines |
+| `_CLAUDE/MISTAKES.md` (on top) | section 15. Every session reads it whole | 220 lines |
 | `README.md` | the folder map | 80 lines |
 | `llllloc:project-code` (the code rules) | how to work. Count with Python `len(text.split())` | 3,000 words |
 | `_previous/` | the snapshots | 3 |

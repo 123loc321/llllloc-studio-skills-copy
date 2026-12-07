@@ -17,7 +17,7 @@ A person in a reference is read as what is there: the geometry of the pose, the 
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-pip install mediapipe rtmlib py-feat transformers torch pillow opencv-python-headless     # once (ask first, core rule 1); py-feat needs Python 3.11+
+pip install mediapipe rtmlib py-feat transformers torch pillow opencv-python-headless     # once (core rule 1: no ask, name it in the reply); py-feat needs Python 3.11+
 python3 - <<'EOF'   # pose: joint angles, tilts, weight share (MediaPipe, 33 landmarks; model file pose_landmarker_heavy.task)
 import math, mediapipe as mp
 from mediapipe.tasks import python; from mediapipe.tasks.python import vision

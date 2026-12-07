@@ -1,1 +1,2 @@
 - 16 Oct 2026, his pick "Words and lead-ins": 6 capital lead-ins and 3 lines with shouting words turned into plain case. Headers kept. Only letter case changed. Previous version in Old/261016_before_caps.
+- 4 Dec 2026: upload/publish no longer needs his yes; his words "you have my permissions to upload publish everything yourself, full automation". Publish dropped from the ask-first list.

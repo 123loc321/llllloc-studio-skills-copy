@@ -12,3 +12,4 @@
 - 2026-11-29: green and red boxes on the Review page (review_boxes.js, ensure_boxes, red = rejected). Old/261129_before_reject-box.
 - 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
+- 6 Dec 2026: FRICTION NOTE, MID-JOB added; END STUDY reads friction notes.md first (workflow review change 4, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.

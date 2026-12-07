@@ -18,3 +18,4 @@ STEP 5: when learn ran in the thread, WRAP-UP and the STEP 3 workflow lesson are
 - 2026-11-21: NESTED SESSIONS 1: his end in the lead ends every child without asking; forked sessions skipped; other permission mode switched first. STEP 7 check: no linked child open before the Logged line.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
+- 6 Dec 2026: STEP 6 runs brain_check.py --sweep, which moves new memory lines to their client or program note (memory split, his go 6 Dec 2026).

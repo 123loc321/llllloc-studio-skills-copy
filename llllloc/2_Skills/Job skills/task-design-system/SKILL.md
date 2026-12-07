@@ -52,7 +52,7 @@ Name the task first, then read its one file.
 ## RULES
 
 - SKIP THE STOP, still write the file (WRITE WITHOUT THE STOP): his numbers or his brand guidelines are the system. Say so in one line.
-- The sheets are the RULE 4 directions of `llllloc:task-design`: that skill's craft rules, visitor mode and `references/craft-library.md` apply to every sheet. `llllloc:impeccable` comes along when the router loads it.
+- The sheets are the RULE 4 directions of `llllloc:task-design`: that skill's craft rules, visitor mode and `references/craft-library.md` apply to every sheet. `impeccable:impeccable` comes along when the router loads it.
 - The order of authority on any clash: what he says in this message, then `VISUAL-PREFERENCES.md`, then the newest DesignSystem file, then `DESIGN-SYSTEM.md`, then the program folder, then the craft skills. Say which rule you set aside.
 - A value a later job needs and the file lacks: add it to the current version first, dated, then use it. No new V number for an addition.
 - His exact words on the look go to the job's `FEEDBACK-LOG.md`. His instruction becomes one short dated rule in `VISUAL-PREFERENCES.md`.

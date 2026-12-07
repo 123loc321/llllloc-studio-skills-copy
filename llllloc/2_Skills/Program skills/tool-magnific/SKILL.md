@@ -72,11 +72,12 @@ Every image frame runs on these three draft nodes, unasked (his words, 13 and 27
 
 ## RULE 5 — PICK THE PLATES BY EYE, NEVER BY FILE NAME
 
-His moodboard folders hold up to twenty plates each. Build a contact sheet per folder on the Mac with the `sheet` tool of `llllloc:task-learn-video` (a name on each tile), write it into the project folder, and look. ImageMagick `montage` fails here ("bad CPU type", 29 Oct 2026). Then name the plate you picked and the one property you picked it for.
+His moodboard folders hold up to twenty plates each. Build a contact sheet per folder on the Mac with the `sheet` tool of `llllloc:task-learn-video` (a name on each tile), write it into the project folder, and look. Then name the plate you picked and the one property you picked it for.
 
 - Claude can see a render: `curl` the signed URL from `creations_get` or `creations_wait`. Look before asking him to describe it.
 - Three to five plates per node: one grade, one light, one wardrobe or cast, plus the product. More than five averages into mud.
 - The product plate rides on every node, so the product stays true in every frame.
+- Clothes plates are flat packshots, never worn by a person: the client's real people must not leak into new characters (his words, 31 Oct 2026). No packshot: words only.
 - Every plate gets an instruction in the REFERENCES line, ending with a line like "Take color, light and texture from these only, never their subject or framing."
 - A render he praises for one property (texture, light, grade) becomes a plate: save it to `3_Art Direction/plates/` and name it in the rule 3 shape with the matching CAT (TX, LT or CG). A model copies a property from its own past render better than from words.
 
@@ -105,13 +106,9 @@ A node is a version. Overwriting one leaves the old picture under a prompt that 
 Every AI pass loses quality: grain, blur and colour drift pile up (his words, 20 Oct and 9 Nov 2026). A new version, a variant, a re-do or a character swap is a fresh, full prompt with all his notes, wired with source plates only: sheets, world or product plates, his own references. Never a generated frame, not even an approved one of another frame. Only his words "edit this image" open an edit: wire that clean master, never an edit of an edit, and end with texture lines (clean first-pass surfaces, no added noise, grain, blur, smudging, compression marks, over-sharpening or extra contrast).
 CHECK before each run: every wire comes from a sheet or a source plate. A generated frame on a wire without his "edit" word: unwire it, rewrite the prompt fresh, check again.
 
-## RULE 9 — RELIGHT AND GRADE: NB2.1 PLUS A PROMPT (7 Nov 2026, his words: use this method as the main one)
+## RULE 9 (RELIGHT AND GRADE) AND RULE 10 (4K)
 
-New light or the brief's grade: one fresh NB2.1 node per frame that edits the finished frame, the client's photo of that scene wired for light only. Never the Relight node: it redraws the scene (4 of 4 broke). Prompt shape and checks: `llllloc/4_Lessons/Programs/Magnific/relight-nb21-prompt.md`.
-
-## RULE 10 — 4K: NB2.1 4K WITH EVERY SOURCE PLATE
-
-Only on 4K, remaster or redo in 4K; "upscale" = `llllloc:task-upscale` (his words 27 Nov 2026). One fresh NB2.1 4K node edits the approved picture, wired with the high-res cloth packshots, the sheet and head crop, never the Upscale tool. "Redo these in 4K" (9 Nov 2026, his words): duplicate the marked nodes, set the copies to 4K, run the copies. Prompt shape: `llllloc/4_Lessons/Programs/Magnific/upscale-4k-nb21.md`.
+A relight, a grade or a 4K re-render: read [relight-and-4k.md](relight-and-4k.md) first. Both rules live there in full.
 
 ## THE ORDER THAT WORKS
 

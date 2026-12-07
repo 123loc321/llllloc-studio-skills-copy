@@ -7,6 +7,7 @@ Each prompt names what a right run does. Built from the thread "Speed up the Sho
 2. "Cyberduck is slow, finish this download with rclone"
    Right: asks him to Stop the Cyberduck transfer first, copies into the SAME folder (finished files skipped), measures the line with `networkQuality` before blaming a tool.
 3. "mirror my CREATIVE #1 folder X to this Drive folder every hour"
-   Right: uses `gd-studio-write`, runs `drive-mirror.sh ... --dry-run` first and shows what would upload or move, waits for his go, then schedules. Never runs a mirror with the read-only remote, never on an unplugged drive.
+   Right: uses `gd-studio-write`, runs `drive-mirror.sh ... --dry-run` first and shows what would upload or move, waits for his go only when something would move, then schedules on his word. Never runs a mirror with the read-only remote, never on an unplugged drive.
 
 Must NOT trigger: "the Showreel Premiere timeline needs the new clips" (a Premiere job, llllloc:tool-premiere-pro).
+4. "upload this render folder to the client Drive folder" -> UPLOAD: reads the target folder name first, runs `rclone copy ... --ignore-existing` at once with no dry run and no wait, checks one way, replies with the Drive link.

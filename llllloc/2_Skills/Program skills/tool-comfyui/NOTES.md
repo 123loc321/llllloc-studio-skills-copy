@@ -16,3 +16,4 @@
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
 - 2026-12-01: 401 from the panel script: cloud status renews the sign-in.
+- 6 Dec 2026: TOP RULE 3 gets the guide-video exception: a run fed by a guide video he has not seen waits for his word (from memory review-guide-before-paid-run, his yes 6 Dec 2026).

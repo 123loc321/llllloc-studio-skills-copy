@@ -3,3 +3,4 @@
 - 261107: HIS RULES first line (session holds only the needed pictures, each once); SCRATCH TEST step 3 and TRAPS EmptyName: copy into Capture/, never import too (import made EmptyName doubles, seen 7 Nov 2026).
 
 - 2026-11-09: HIS RULES gains "his full-res Capture One export is the final file, export before any upload" (9,171 -> 9,322 bytes).
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

@@ -20,3 +20,5 @@
 - 27 Nov 2026: RULE 4 draft lineup Seedream 5.5 2K -> 1K (his words: "use sd5.5 1k for draft mode only"), 2K only for a final or on his word; GPT create data now names thinkingLevel high; trimmed two lines to stay under 16,500.
 - 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
 - 2026-12-01: job folder made by Claude, steps in app-homes.md.
+- 6 Dec 2026: RULE 5 gets the flat-packshot rule for clothes plates (from memory no-worn-clothes-plates, his yes 6 Dec 2026); the ImageMagick note moved to 4_Lessons/Programs/Magnific/board-and-account-checks.md.
+- 6 Dec 2026: RULE 9 and RULE 10 moved word for word to relight-and-4k.md to make room (16,492 to 15,782 characters; workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.

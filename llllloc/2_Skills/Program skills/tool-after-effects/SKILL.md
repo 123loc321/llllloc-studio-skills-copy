@@ -10,7 +10,7 @@ Claude drives his live After Effects through the Synthetic ae-mcp connector, in 
 This skill holds universal After Effects knowledge only (9 Oct 2026). A job's look lives in its `*_CLAUDE/3_Art Direction/DesignSystem_<Name>_V<N>.md` (older job: `ART-DIRECTION.md`), written by `llllloc:task-design-system` (17 Oct 2026). Its comp build lives in `*_CLAUDE/7_Motion/AE-BUILD.md`. His exact words go to `*_CLAUDE/FEEDBACK-LOG.md`. A job note goes to those files, never into this skill. A rule changes only when he says so in words.
 
 ## TOP RULES
-1. Check the bridge first. Every tool goes through the panel inside After Effects. A stopped panel makes every call wait out its full timeout (9 Oct 2026: three calls hung 20 to 60 s each).
+1. Check the bridge first. Every tool goes through the panel inside After Effects. Exception: reading a saved `.aep` needs no bridge and no After Effects (READ AN .AEP). A stopped panel makes every call wait out its full timeout (9 Oct 2026: three calls hung 20 to 60 s each).
 2. Never overwrite a comp he has seen. Archive the whole tree, then edit the working copy (VERSIONS).
 3. No render and no save-as unless he says so. A render goes to disk only, and the reply gives its path (house RULE 5). Cmd + S on his open project is Claude's job (SAVING).
 4. One dead call, one stop. A timeout means stop and tell him what to click. Never fire a burst of retries at a busy or stopped session.
@@ -54,6 +54,11 @@ Three lines, no more:
 
 ## SETUP FACTS (9 Oct 2026)
 Server, panel, license, bridge folder and permissions: read `references/setup-facts.md` when the bridge, the license or a script permission fails. Which app builds a job is his call per job. Never move a job between apps on your own.
+
+## READ AN .AEP WITHOUT AFTER EFFECTS: PY-AEP (6 Dec 2026)
+py-aep reads a saved `.aep`, read-only, with no After Effects: inventory, keys and eases, expression text, effect values, batch scans, any read while After Effects is busy or owned by another session. The live connector keeps unsaved work, expression results, pixels and renders. Writes (7 Dec 2026, his words: "if it better in some command please use it"): py-aep when it is faster, such as one change across many comps or files, or After Effects closed or busy. Only on a file not open in After Effects, saved as the next version file beside it, never over the original. Read the change back. After Effects 27 opens py-aep files with text, keys, expressions, effects and parents intact (tested 7 Dec 2026). py-aep layer indexes are 0-based. Install once: `uv tool install py-aep`. Run:
+`~/.local/share/uv/tools/py-aep/bin/python "$HOME/Desktop/Claude/llllloc/2_Skills/Program skills/tool-after-effects/scripts/aep_inventory.py" <file.aep>... [--layers "<comp>"] [--json <out>]`
+Test results, traps and the API: `references/py-aep.md`.
 
 ## VERSIONS: THE WHOLE COMP TREE, NUMBERED (11 Oct 2026)
 Why: he compares and rolls back a whole version, never loose boards. Applies in every motion app (Cavalry points here).

@@ -17,7 +17,7 @@ A space is read as what it IS: how big, how built, what it is made of, how it is
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-pip install lu-vp-detect opencv-python-headless transformers torch pillow astral        # once (ask first, core rule 1)
+pip install lu-vp-detect opencv-python-headless transformers torch pillow astral        # once (core rule 1: no ask, name it in the reply)
 python3 - <<'EOF'   # vanishing points, horizon, tilt
 import cv2; from lu_vp_detect import VPDetection
 img = cv2.imread("<file>"); h, w = img.shape[:2]
@@ -33,7 +33,7 @@ EOF
 
 - **Horizon and camera height:** the line through the two horizontal vanishing points. Horizon at door handles means camera about 1.0 m, at heads about 1.6 m. A vertical vanishing point inside or near the frame means a tilted camera (converging verticals).
 - **Scale (Criminisi):** pick one vertical of known height standing on the floor (interior door 2.0 to 2.1 m, dining chair seat 0.45 m, worktop 0.9 m, light switch 1.2 m, art centre 1.45 to 1.5 m). Camera height = known height × (base to horizon) ÷ (base to top), measured along that vertical in pixels. Every other height follows by the same ratio. Mark each as `~` with the reference used.
-- **Lens and tilt from the picture:** GeoCalib (`pip install -e "git+https://github.com/cvg/GeoCalib#egg=geocalib"`, ask first, core rule 1. `GeoCalib().calibrate(image)` returns camera and gravity) or PerspectiveFields (roll, pitch, vertical field of view). Without them: the lens is `~` from the converging lines and the field of view.
+- **Lens and tilt from the picture:** GeoCalib (`pip install -e "git+https://github.com/cvg/GeoCalib#egg=geocalib"`, core rule 1: no ask. `GeoCalib().calibrate(image)` returns camera and gravity) or PerspectiveFields (roll, pitch, vertical field of view). Without them: the lens is `~` from the converging lines and the field of view.
 - **Palette with share:** the photo skill's quantize line, read as room roles (dominant, secondary, accent).
 - **Sun:** for an exterior with a known place and time, `astral` gives azimuth, elevation and golden hour (sun from 4° below to 6° above the horizon). Shadow length = height ÷ tan(elevation).
 - **A 360 pano:** HorizonNet reads the full room layout (corners as JSON); a normal photo cannot, so use the vanishing points and depth bands instead.

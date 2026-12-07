@@ -14,7 +14,7 @@ Claude reads and edits his open Capture One document with the `c1` program. He r
 4. `revert` is the undo. `action variant.reset` is not an undo, so never use it to go back.
 5. New build or new action: scratch test first (SCRATCH TEST below). Why: c1 is tested on 16.8.5.30, and this Mac runs a newer build.
 6. Take turns. Say when Claude starts and when it hands back. He leaves those photos alone between the two.
-7. Never update Capture One or c1 without his yes (core rule 1). Never quit Capture One, and never close a document he opened.
+7. Never update Capture One or c1 without his yes. Never quit Capture One, and never close a document he opened.
 8. A preview is not a delivery. A final export runs only on his word (FINAL EXPORT below).
 
 ## START OF EVERY CAPTURE ONE TURN

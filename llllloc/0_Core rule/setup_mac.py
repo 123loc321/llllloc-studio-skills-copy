@@ -111,10 +111,14 @@ if "--brain-only" not in sys.argv:
                 known.pop(key.split("@")[1], None)
     known[name] = market
     enabled[mine] = True
-    u["skillListingBudgetFraction"] = 0.03
+    # Other people's skills ship as their own plugins in the same marketplace, with their own names (3 Dec 2026).
+    for x in load(os.path.join(BRAIN, ".claude-plugin", "marketplace.json")).get("plugins", []):
+        if "Outside plugins" in str(x.get("source", "")):
+            enabled.setdefault(f"{x['name']}@{name}", True)
+    u["skillListingBudgetFraction"] = 0.05
     if os.path.isdir(os.path.join(BRAIN, ".git")):  # his copy only: a friend's plan may bill Fable to usage credits
         u.setdefault("advisorModel", "fable")
     if os.path.realpath(BRAIN) not in {os.path.realpath(os.path.expanduser(p)) for p in ("~/llllloc", "~/Desktop/Claude")}:
         u.setdefault("env", {})["LLLLLOC_BRAIN"] = BRAIN  # the hooks look in those two places, else here
     save(user, u)
-    print(f"settings: ~/.claude/settings.json -> llllloc plugin from {where}, skill list room 3%, advisor {u.get('advisorModel', 'off')}")
+    print(f"settings: ~/.claude/settings.json -> llllloc plugin from {where}, skill list room 5%, advisor {u.get('advisorModel', 'off')}")

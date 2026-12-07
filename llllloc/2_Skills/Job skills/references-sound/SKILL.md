@@ -19,7 +19,7 @@ Sound is read as layers in time: what plays, how loud, where in the stereo field
 ```
 ffmpeg -i <file> -vn -ac 2 -ar 48000 ref.wav                                                   # the film's track as a wav
 ffmpeg -nostats -i ref.wav -af ebur128=peak=true -f null - 2>&1 | tail -12                      # I (LUFS), LRA (LU), true peak (dBTP)
-uv run --with demucs demucs -n htdemucs ref.wav       # separated/htdemucs/ref/{drums,bass,other,vocals}.wav (ask first, core rule 1)
+uv run --with demucs demucs -n htdemucs ref.wav       # separated/htdemucs/ref/{drums,bass,other,vocals}.wav (core rule 1: no ask, name it in the reply)
 python3 - <<'EOF'
 import librosa, numpy as np
 y, sr = librosa.load("ref.wav", sr=None, mono=True)
@@ -31,7 +31,7 @@ EOF
 python3 -c "import essentia.standard as es;p=es.MusicExtractor()('ref.wav')[0];print(p['rhythm.bpm'],p['tonal.key_edma.key'],p['tonal.key_edma.scale'],p['rhythm.danceability'])"
 ```
 
-Reverb tail on an isolated hit: `pyroomacoustics.experimental.rt60.measure_rt60(h, fs, decay_db=60)`. Stereo correlation: +1 mono, 0 wide, below 0 out of phase. Install lines: `pip install librosa essentia pyroomacoustics` (ask first, core rule 1). No `essentia` wheel: key and scale are `~` by ear, say so.
+Reverb tail on an isolated hit: `pyroomacoustics.experimental.rt60.measure_rt60(h, fs, decay_db=60)`. Stereo correlation: +1 mono, 0 wide, below 0 out of phase. Install lines: `pip install librosa essentia pyroomacoustics` (core rule 1: no ask, name it in the reply). No `essentia` wheel: key and scale are `~` by ear, say so.
 
 ## THE PRO READ
 

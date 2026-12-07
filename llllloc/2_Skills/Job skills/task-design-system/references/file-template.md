@@ -11,7 +11,7 @@ Part of `llllloc:task-design-system` WRITE V1, WRITE WITHOUT THE STOP and NEW VE
 
 ## Why this shape
 
-The frontmatter follows Google's DESIGN.md format (`google-labs-code/design.md`, version alpha, read 17 Oct 2026), so a code job can run `npx @google/design.md lint` and `export` on it and `llllloc:task-app-builder`, `llllloc:impeccable` and Figma tools read the same numbers. Motion has no place in that format yet (its issue 47, open), so the `motion` block is this workflow's own and lint ignores it. Everything a later job copies is a number or a path, never a mood word. Why: an AI reading hex values with no role, ranges instead of absolutes, or "use sparingly" gets the system wrong (17 Oct 2026 research).
+The frontmatter follows Google's DESIGN.md format (`google-labs-code/design.md`, version alpha, read 17 Oct 2026), so a code job can run `npx @google/design.md lint` and `export` on it and `llllloc:task-app-builder`, `impeccable:impeccable` and Figma tools read the same numbers. Motion has no place in that format yet (its issue 47, open), so the `motion` block is this workflow's own and lint ignores it. Everything a later job copies is a number or a path, never a mood word. Why: an AI reading hex values with no role, ranges instead of absolutes, or "use sparingly" gets the system wrong (17 Oct 2026 research).
 
 ## The frontmatter
 

@@ -7,3 +7,4 @@
 - 21 Nov 2026: TOP RULE 7 from his words "never delete the one Path_Finder_26_1_10_TNT.iso in my desktopfolder, make it a rule". KEEP line in mac-map.md; trash.sh refuses the file and any folder holding it (case ignored, guard tested on 7 paths).
 - 261122: mac-map KEEP adds third-party plugins left in old Adobe app folders; ADOBE step 6 keeps them; step 8 silent uninstall route (his words 22 Nov 2026).
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

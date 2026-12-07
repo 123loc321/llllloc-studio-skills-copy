@@ -38,7 +38,7 @@ Deep research row: REACH through Ego Lite plus one Perplexity Deep Research. 6,7
 - 2026-11-23 15:16: Advisor line names the part of the answer each call checked and what it changed, not the step (his words: show what the advisor is used on). Old copy in Old/261123_before_advisor-what.
 - 2026-11-23 15:20: Advisor line example in everyday words (his words: so difficult for me to understand). Old copy in Old/261123_before_advisor-plain.
 - 2026-11-23 15:28: Advisor line: model on the first line, each call on its own list line; not called stays one line (his words). Old copy in Old/261123_before_advisor-rows.
-- 2026-11-23: design and motion rows add llllloc:stageshow; stageshow joins the do-not-count list and the pick-with-no-call list.
+- 2026-11-23: design and motion rows add stageshow:stageshow; stageshow joins the do-not-count list and the pick-with-no-call list.
 - 24 Nov 2026: new row "Words: a hook, a video script, VO text..." loads llllloc:task-script + llllloc:task-research. Old copy in Old/261124_before_task-script/.
 - 24 Nov 2026: the Words row now splits by language: llllloc:task-script-en and llllloc:task-script-vn (his words: one for EN, one for VN). task-script moved to Job skills/_DELETE/2026-11-24_task-script/. Old copy in Old/261124_before_script-split/.
 - 2026-11-29: row for llllloc:task-bg-remove.
@@ -46,3 +46,7 @@ Deep research row: REACH through Ego Lite plus one Perplexity Deep Research. 6,7
 - 2026-12-01: row for a new Figma file or folder.
 - 2026-12-01: row for the first place of a project in any app.
 - 2 Dec 2026: router row for llllloc:task-fix-wifi (slow internet, Wi-Fi).
+- 261203 outside-rename: outside skills renamed to their own plugin names (impeccable:, ponytail:, agent-skills:, stageshow:); new rows for screenwriting:sw-workflow, cinematic-director, visual-skills (his words 3 Dec 2026); OUTSIDE PLUGINS line; rule 5 retires the old llllloc: names.
+- 261203 outside-rename b: visual-skills row narrowed to film and drama jobs (paid image renders auto-run).
+- 5 Dec 2026: row for llllloc:tool-figcraft (FigCraft, only when he names it).
+- 6 Dec 2026: One friction note line added before the tag-only list (workflow review change 4, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.

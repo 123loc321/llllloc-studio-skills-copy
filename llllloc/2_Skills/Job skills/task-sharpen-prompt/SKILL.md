@@ -19,7 +19,7 @@ The test: say your one-line version of his ask. When it does not name a model AN
 
 Classify the ask, split it into its separate jobs, name the artifact each job produces, set the acceptance test for each. Then do the work on the sharpened version. Deliver the result first. Never end a turn with only a rewritten ask and a wait.
 
-Two exceptions: the target is a tool he runs himself (Perplexity, ChatGPT, Gemini, a Space, a Comet Shortcut), so hand the ask over. Or running it would SEND, PUBLISH, POST or DELETE, which stops for approval. A run that takes several minutes: say so in one line and run it.
+Two exceptions: the target is a tool he runs himself (Perplexity, ChatGPT, Gemini, a Space, a Comet Shortcut), so hand the ask over. Or running it would SEND, POST or DELETE, which stops for approval. An upload or publish of his work runs (4 Dec 2026). A run that takes several minutes: say so in one line and run it.
 
 PRINT THE REWRITTEN ASK only when he typed the skill name, asked to improve or fix his request, or the ask was so underspecified that a better way to ask changes what he types next. Never on a prompt turn. There is no `Ran:` line and no `jobs:` token.
 

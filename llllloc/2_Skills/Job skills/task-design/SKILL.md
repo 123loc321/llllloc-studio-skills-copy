@@ -7,7 +7,7 @@ description: "Design craft and visual judgment on any design task in any program
 
 Craft that holds on every project in every program. A job's numbers live in its project folder. A program's mechanics live in its own skill or lessons folder (RULE 6). Runs only when he types its name or `/llllloc:router` picks it. His art notes open only through `/fundamental`. One exception: `llllloc/6_Fundamental knowledge/visual-library/MASTER-STYLE-PROFILE.md` may be read on any design job.
 
-THE SPINE OF A DESIGN JOB, in order: RULE 6 read, RULE 13 research, RULE 0 direct, RULE 4 four rendered directions (two usual, two from Stageshow) and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `llllloc:stageshow` is the base (RULE 15) and `llllloc:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
+THE SPINE OF A DESIGN JOB, in order: RULE 6 read, RULE 13 research, RULE 0 direct, RULE 4 four rendered directions (two usual, two from Stageshow) and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `stageshow:stageshow` is the base (RULE 15) and `impeccable:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
 
 ## READ ONE FILE PER STEP
 
@@ -126,7 +126,7 @@ Same file. On every design, only what matters goes on screen (27 Sep 2026). Remo
 
 ## RULE 14 — IMPECCABLE COMES ALONG (16 Oct 2026)
 
-The router loads `llllloc:impeccable` (Paul Bakaus, Apache 2.0) with this skill on every design job. It is a second pair of eyes, not a second boss.
+The router loads `impeccable:impeccable` (Paul Bakaus, Apache 2.0) with this skill on every design job. It is a second pair of eyes, not a second boss.
 
 1. Before any build, read its `reference/craft-floor.md`: the quality floor and the bans. Its anti-patterns join the RULE 11 pass. Missing (`ls <impeccable folder>/reference/craft-floor.md` fails): say "impeccable files missing" in the reply, never go on in silence (24 Oct 2026, only SKILL.md had reached the threads).
 2. A named fix reads one command file of its `reference/`: critique, polish, typeset, layout, colorize, bolder, quieter, distill, clarify or animate. Only the one the job needs.
@@ -137,7 +137,7 @@ The router loads `llllloc:impeccable` (Paul Bakaus, Apache 2.0) with this skill 
 
 ## RULE 15 — STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
 
-The router loads `llllloc:stageshow` (MIT) on every design job, in every program.
+The router loads `stageshow:stageshow` (MIT) on every design job, in every program.
 1. Before any build, read its `references/craft.md` and `references/framing.md`. Missing: say "stageshow files missing".
 2. Two of the four RULE 4 directions start as a copy of the closest gold example in `examples/`. Copy its layout, crop, hierarchy, spacing and motion, never its look: colours, fonts, icons, radius and surfaces take the job's direction, DesignSystem file and brand (his words: "must modify its color, font, appearance to follow the current direction of the job").
 3. Filming a gold: the shared workspace, `references/stageshow-workspace.md`.
@@ -152,6 +152,6 @@ A client storyboard deck (the whole film as slides for him to present) follows `
 
 SOURCES and licenses: `references/sources.md`.
 
-## WHERE THE JOB FILES GO (16 Oct 2026, FOLDERS v19)
+## WHERE THE JOB FILES GO
 
-A creative job's design notes go in `*_CLAUDE/`: the look in `3_Art Direction/` (DesignSystem, DESIGN-SYSTEM.md, VISUAL-PREFERENCES.md), each piece in `6_Design/`: `<Piece>_BUILD.md` (Figma link, frames, grid, versions, what is locked), `PREFLIGHT.md` (the check before export), `Brand/` for identity jobs. A code job: `_CLAUDE/3_Design/`. A folder appears the first time a file goes in.
+Before the first design note or file of a job is written: read [references/job-files.md](references/job-files.md).

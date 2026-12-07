@@ -17,7 +17,7 @@ A grade is a curve and a colour system, applied to every shot. It is read as num
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-brew install ffmpeg; pip install opencv-python-headless numpy scikit-image scikit-learn colour-science    # once (ask first, core rule 1)
+brew install ffmpeg; pip install opencv-python-headless numpy scikit-image scikit-learn colour-science    # once (core rule 1: no ask, name it in the reply)
 ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,color_range,color_space,color_transfer,color_primaries,bits_per_raw_sample -of default=nw=1 <file>   # tv or pc range, bt709 or bt2020, smpte2084 (PQ) or arib-std-b67 (HLG) = HDR, 10-bit
 ffprobe -v error -show_frames -read_intervals "%+#1" -select_streams v -show_entries frame=side_data_list -of json <file> | grep -i -A3 "mastering\|light level"   # HDR mastering and MaxCLL when present
 ffprobe -f lavfi -i "movie=<file>,signalstats=stat=brng" -show_entries frame=pkt_pts_time:frame_tags=lavfi.signalstats.YMIN,lavfi.signalstats.YLOW,lavfi.signalstats.YAVG,lavfi.signalstats.YHIGH,lavfi.signalstats.YMAX,lavfi.signalstats.UAVG,lavfi.signalstats.VAVG,lavfi.signalstats.SATAVG,lavfi.signalstats.HUEAVG,lavfi.signalstats.BRNG -of csv=p=0 > signal.csv   # per frame, average per shot

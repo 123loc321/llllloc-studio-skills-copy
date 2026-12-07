@@ -4,3 +4,4 @@
 - 29 Oct 2026: Mac-first for the Code tab (round 77). Cloud paths, device tools, Remote Control handovers and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
 
 - 261110: the old `.skill` file delivery line now names commit and push (workflow update, his yes).
+- 6 Dec 2026: Three table paths written as _CLAUDE/<file>.md, so the brain check stops reading them as dead links (6 Dec 2026). Old copy: Old/261206_before_workflow review.

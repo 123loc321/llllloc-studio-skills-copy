@@ -1,6 +1,7 @@
 """brain_check.py: proves the llllloc brain is whole (6 Nov 2026). Runs at every `end` (llllloc:end STEP 6).
 
-  python3 -I "<brain folder>/llllloc/0_Core rule/brain_check.py"
+  python3 -I "<brain folder>/llllloc/0_Core rule/brain_check.py"            (any caller)
+  python3 -I "<brain folder>/llllloc/0_Core rule/brain_check.py" --sweep    (only `end`: also moves new memory lines to their notes)
 
 Prints PASS, WARN, FAIL or FIXED lines. Exit code 1 when any FAIL is left.
 The one thing it fixes by itself: the core rule copy inside AGENTS.md.
@@ -22,6 +23,80 @@ def say(kind, msg):
 
 def git(*a):
     return subprocess.run(["git", "-C", BRAIN, *a], capture_output=True, text=True).stdout.strip()
+
+
+# Client and program notes (6 Dec 2026): MEMORY.md keeps the rules most jobs need plus one line per note;
+# _Keywords.json (Mac only, never on GitHub) maps words to notes. Same folding as the router-echo hook.
+NOTE_DIRS = ("_Clients", "_Programs", "_Other notes")
+DIRECTORY = "## Client and program notes"
+
+
+def plain(text):
+    import unicodedata
+    t = re.sub(r"['’]", "", text).replace("Œ", "OE").replace("œ", "oe")
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return " " + " ".join(re.sub(r"[^a-z0-9]+", " ", t).split()) + " "
+
+
+def links_in(path):
+    text = open(path, encoding="utf-8", errors="ignore").read()
+    return [a or b for a, b in re.findall(r"\]\((?:<([^>]+\.md)>|([^)#<]+\.md))\)", text)]
+
+
+def memory_links(idx):
+    files = [idx] + [os.path.join(MEMORY, d, f) for d in NOTE_DIRS if os.path.isdir(os.path.join(MEMORY, d))
+                     for f in sorted(os.listdir(os.path.join(MEMORY, d))) if f.endswith(".md")]
+    dead = [l for p in files for l in links_in(p) if not os.path.isfile(os.path.normpath(os.path.join(os.path.dirname(p), l)))]
+    say("WARN" if dead else "PASS", f"memory index links (MEMORY.md and notes): {len(dead)} dead" + (f" {dead[:5]}" if dead else ""))
+    named = " ".join(open(p, encoding="utf-8", errors="ignore").read() for p in files)
+    lost = sorted(f[:-3] for f in os.listdir(MEMORY) if f.endswith(".md") and f != "MEMORY.md"
+                  and not re.search(r"(?<![\w-])" + re.escape(f[:-3]) + r"(?![\w-])", named))
+    say("WARN" if lost else "PASS", f"every memory note is named in MEMORY.md or a client or program note: {len(lost)} not named"
+        + (f" {lost[:5]}" if lost else ""))
+    kwp = os.path.join(MEMORY, "_Keywords.json")
+    if os.path.isfile(kwp):
+        listed = set(links_in(idx))
+        bad = [n for n in json.load(open(kwp, encoding="utf-8")) if not os.path.isfile(os.path.join(MEMORY, n)) or n not in listed]
+        say("WARN" if bad else "PASS", f"_Keywords.json notes exist and sit in the MEMORY.md list: {len(bad)} wrong" + (f" {bad}" if bad else ""))
+
+
+def sweep_memory(idx):
+    # Claude's built-in memory adds a MEMORY.md line per new note (no setting stops it). New lines land at the bottom,
+    # under the notes list: move each one whose words match a note there. Only the `end` run passes --sweep.
+    kwp = os.path.join(MEMORY, "_Keywords.json")
+    if not os.path.isfile(kwp):
+        return
+    words = json.load(open(kwp, encoding="utf-8"))
+    order = {"_Clients": 0, "_Programs": 1}
+    notes = sorted(words, key=lambda n: order.get(n.split("/")[0], 2))  # a client wins over a program
+    lines = open(idx, encoding="utf-8").read().splitlines()
+    if DIRECTORY not in "\n".join(lines):
+        return
+    start = next(i for i, l in enumerate(lines) if l.startswith(DIRECTORY)) + 1
+    rules = next((i for i, l in enumerate(lines) if l.startswith("## ")), start)  # lines above the first heading are new too
+    keep, moved, unsorted = [], {}, []
+    for i, l in enumerate(lines):
+        if (rules <= i < start) or not l.startswith("- ") or any(f"(<{d}/" in l for d in NOTE_DIRS):
+            keep.append(l)
+            continue
+        hit = next((n for n in notes if any(plain(k) in plain(l) for k in words[n])), None)
+        if hit:
+            moved.setdefault(hit, []).append(re.sub(r"\]\(([^)#/<]+\.md)\)", r"](../\1)", l))
+        else:
+            keep.append(l)
+            unsorted.append(l[:60])
+    if moved:
+        import shutil, time
+        old = os.path.join(MEMORY, "Old", time.strftime("%y%m%d_%H%M") + "_before_sweep")
+        os.makedirs(old, exist_ok=True)
+        shutil.copy2(idx, os.path.join(old, "MEMORY.md"))
+        for n, ls in moved.items():
+            with open(os.path.join(MEMORY, n), "a", encoding="utf-8") as f:
+                f.write("\n".join(ls) + "\n")
+        open(idx, "w", encoding="utf-8").write("\n".join(keep) + "\n")
+        say("FIXED", f"memory sweep moved {sum(map(len, moved.values()))} line(s): " + ", ".join(f"{n} {len(ls)}" for n, ls in moved.items()))
+    if unsorted:
+        say("WARN", f"memory sweep: {len(unsorted)} new line(s) match no note, sort by hand: {unsorted}")
 
 
 # 1. Skills: folder name = frontmatter name = plugin line = .agents link.
@@ -91,14 +166,15 @@ idx = os.path.join(MEMORY, "MEMORY.md")
 if not os.path.isfile(idx):
     say("FAIL", "llllloc/9_Memory/MEMORY.md is missing")
 else:
+    if "--sweep" in sys.argv:
+        sweep_memory(idx)
     raw = open(idx, "rb").read()
     lines, kb = raw.count(b"\n") + 1, len(raw)
-    kind = "FAIL" if lines > 200 or kb > 25000 else "WARN" if lines > 180 or kb > 22500 else "PASS"
-    say(kind, f"MEMORY.md {lines} lines, {kb:,} bytes (Claude loads 200 lines or 25,000 bytes)"
-        + (": trim it with consolidate-memory" if kind != "PASS" else ""))
-    dead = [l for l in re.findall(r"\]\(([^)#]+\.md)\)", raw.decode("utf-8", "ignore"))
-            if not os.path.isfile(os.path.join(MEMORY, l))]
-    say("WARN" if dead else "PASS", f"MEMORY.md links: {len(dead)} dead" + (f" {dead[:5]}" if dead else ""))
+    split = os.path.isfile(os.path.join(MEMORY, "_Keywords.json"))  # a Mac or copy without the notes split keeps the old line
+    kind = "FAIL" if lines > 200 or kb > 25000 else "WARN" if (lines > 60 or kb > 8000 if split else lines > 180 or kb > 22500) else "PASS"
+    say(kind, f"MEMORY.md {lines} lines, {kb:,} bytes (keep under 60 lines and 8,000 bytes; Claude loads 200 lines or 25,000)"
+        + ((": run brain_check.py --sweep, it moves client and program lines to their notes" if split else ": trim it") if kind != "PASS" else ""))
+    memory_links(idx)
     key = re.compile(r"(sk-ant-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AIza[0-9A-Za-z_-]{35}|xox[bp]-[0-9A-Za-z-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
     hits = []
     for dp, dn, fn in os.walk(MEMORY):
@@ -106,6 +182,35 @@ else:
             if f.endswith(".md") and key.search(open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read()):
                 hits.append(f)
     say("FAIL" if hits else "PASS", "memory holds no key or token" + (f": {hits}" if hits else ""))
+
+# 3b. Lint the notes (Karpathy LLM wiki report, proposal 1, his go 6 Dec 2026): dead [[links]] in memory,
+# repeated lines inside a research cache file, old cache lines in files nobody touched lately. Reports only.
+if os.path.isdir(MEMORY):
+    have = {f[:-3] for f in os.listdir(MEMORY) if f.endswith(".md")}
+    wiki = sorted({w for f in os.listdir(MEMORY) if f.endswith(".md")
+                   for w in re.findall(r"\[\[([^\]|#]+)", open(os.path.join(MEMORY, f), encoding="utf-8", errors="ignore").read())
+                   if w.strip() not in have})
+    say("WARN" if wiki else "PASS", f"memory [[links]]: {len(wiki)} point to no note" + (f" {wiki[:5]}" if wiki else ""))
+import time
+now = time.time()
+for cache, days in ((os.path.join(BRAIN, "llllloc/5_Research cache"), 60), (os.path.join(BRAIN, "llllloc_workflow/2_Research cache"), 14)):
+    dup, old = [], []
+    for dp, dn, fn in os.walk(cache):
+        dn[:] = [d for d in dn if d not in SKIP and d not in ("deep research", "perplexity")]
+        for f in fn:
+            if not f.endswith(".md"):
+                continue
+            p = os.path.join(dp, f)
+            rows = [l.strip() for l in open(p, encoding="utf-8", errors="ignore") if re.match(r"\d{4}-\d\d-\d\d \|", l)]
+            if len(rows) != len(set(rows)):
+                dup.append(os.path.relpath(p, cache))
+            stale = [r for r in rows if now - time.mktime(time.strptime(r[:10], "%Y-%m-%d")) > days * 86400]
+            if stale and now - os.path.getmtime(p) > days * 86400:
+                old.append(f"{os.path.relpath(p, cache)} ({len(stale)})")
+    name = os.path.basename(cache)
+    say("WARN" if dup else "PASS", f"{name}: {len(dup)} file(s) repeat a line" + (f" {dup[:5]}" if dup else ""))
+    say("WARN" if old else "PASS", f"{name}: {len(old)} untouched file(s) with lines older than {days} days, re-check before use"
+        + (f" {old[:5]}" if old else ""))
 
 # 4. Settings and hooks: memory folder; the hooks ride in the plugin entry, never also in a settings file (6 Nov 2026).
 s = {}

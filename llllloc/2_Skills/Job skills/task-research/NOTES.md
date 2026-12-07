@@ -23,3 +23,4 @@ REACH rewritten: Ego Lite on his Mac replaces the Opera connector, OpenCLI and A
 - 2026-11-18 (his tick on Q2, apply my review): HELPERS rule 5: the community helper's brief names ego-browser and ego-reach.md, resend once when no thread was read; paid by cutting the art-notes line (kept in HANDOFF) and the speed line (core rule 17).
 - 2026-11-23: Agent-Reach base tree 4a13d90 to f3f8bb1 seen, nothing to fold: its skill now checks for a mounted Agent Reach MCP before its local route; this skill uses neither (Ego Lite REACH since 27 Oct 2026).
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 6 Dec 2026: The four Perplexity steps moved word for word into PERPLEXITY-RESEARCH-METHOD.md, THE FOUR STEPS (16,496 to 15,740 characters; workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.

@@ -61,17 +61,7 @@ Copy this checklist into your working notes and tick it:
 - [ ] 10 Logged
 ```
 
-1. Sizes. One command for the skills, one for the Mac files: `wc -c` on the installed `llllloc*` and `ponytail*` SKILL.md files (THE PARTS, Skills row), and `wc -c` on the core rule, `wc -l` on `Lessons_Workflow.md` and each cache file. Count the rules too, not only characters, and check the most important ones sit at the top. A HARD cap that fails is FAIL, fixed now. A WARNING is trimmed only when the test set shows the trim is no worse (21 Oct 2026). Rules over 60 days old that no thread needed go on a list for his decision.
-2. Validator. Run it as `llllloc:task-skill-creator` THE KIT says, on every skill the router names.
-3. Router. Every skill in the router table is installed. Every installed `llllloc-*` and `ponytail*` skill has a row, or sits in the tag-only list, or in the never-pick list. Every skill the core rule names exists. `ls ~/.claude/skills/` holds no `llllloc:router` skill.
-4. Paths. `grep` the Mac paths out of the core rule, the project skills and each SKILL.md. `ls` each one. A path that fails is a finding. A skill that still uses a retired folder or skill name is a finding too: the list to `grep` is in [retired-names.md](retired-names.md).
-5. Duplicates. For each rule in the core and the project skills, `grep` its key phrase across the skills. Count the homes. Two homes with full text is a finding. Also `grep` the retired names the router lists.
-6. Last review (14 Oct 2026). `grep` the newest `REVIEW` date in `Lessons_Workflow.md`. Over 30 days old, or a new Claude model or app update since then: the report opens with `Run llllloc:task-workflow-update.` The full docs sweep belongs to that skill, not to HEALTH. Run MODEL CHECK in `llllloc:task-skill-creator` when its cache line is over 14 days old.
-6b. RESEARCH (14 Oct 2026). Every finding with no clear fix, with no search cap: the cache first, then `llllloc:task-research`. Label each change DOCS, PRACTITIONER or HYPOTHESIS. A HYPOTHESIS change ships with the test that would settle it. Prefer delete, merge, narrow, load on demand, then add.
-7. REPORT in the chat. One table: part, measure, cap, PASS or FAIL. Then one numbered list of changes, biggest effect first, each past THE LEAN TEST. Each names the file, the cut or the fix, and what it buys in one line. Then the items only he can decide. End with: `Nothing is changed. Reply with the numbers.` Stop.
-8. APPLY the numbers he picks, each through its channel in the table above.
-9. Measure again. Run steps 1 and 2 on what changed. A cap that still fails, or a new validator error: go back to step 8.
-10. LOG. One dated section in `Lessons_Workflow.md`: what was measured, what changed. His exact words to `Your words.md`. Changed skills get their `Old/` copy.
+The ten steps in full: read [health-steps.md](health-steps.md) before step 1. Step 4 uses [retired-names.md](retired-names.md).
 
 ## UPDATE
 
@@ -104,7 +94,7 @@ From the review of 15 Oct 2026 (Anthropic docs and two studies):
 - Task rules are skills, not plain files: a skill has a trigger and stays in context once loaded (code.claude.com/docs/en/skills). The router loads one per thread.
 - Compacting: core rule 13. After compacting, the skill list comes back and each loaded skill keeps its first 5,000 tokens, 25,000 for all: keep skills short, top rules first (Claude Code 2.1.304, code.claude.com/docs/en/skills). A thread over 200K tokens that sits idle about an hour is summarized in the Code tab; `idleCompaction: false` turns that off (2.1.314, 10 Nov 2026).
 - A core change reaches new sessions only: `CLAUDE.md` and its imports load at session start (code.claude.com/docs/en/memory, 29 Oct 2026).
-- The router hook in `Desktop/Claude/.claude/settings.json` fires on every message (tested 29 Oct 2026, code.claude.com/docs/en/hooks). Core rule 9's Loaded and Time lines stay the visible check.
+- The router hook lives in the `llllloc` plugin (`.claude-plugin/marketplace.json`, 6 Nov 2026) and fires on every message (tested 29 Oct 2026, code.claude.com/docs/en/hooks). Core rule 9's Loaded and Time lines stay the visible check.
 
 From the review of 17 Oct 2026 (speed):
 - Never cap time or words. Anthropic's own effort cut and word cap both lowered quality and were undone (anthropic.com/engineering/april-23-postmortem). Speed comes from core rule 17.
@@ -128,6 +118,10 @@ From the review of 10 Nov 2026 (Fable 5.2, platform.claude.com/docs, Prompting C
 - An absolute rule names its scope and its reason, and carries its exception in the same sentence. A separate exception line did little in Anthropic's tests.
 - Name the exact steps that need no yes. A general "act more freely" line changed nothing.
 - A hook on every message also fires on helper reports: the router echo and the stop check stay silent there (`llllloc_hooks.py`, GitHub issue 94675).
+
+From the review of 6 Dec 2026 (skill libraries and tests):
+- A similar skill that wins over the right one (shadowing) costs more than a long skill list: results fell up to 21 percent at 202 skills, and the extra context did almost no harm (arXiv 2605.24050, two older models). HEALTH runs `shadow_check.py`.
+- A test set where both versions pass every case is too easy. Cases come from real misses, run three times each, and a set that passes 70 to 90 percent teaches more (uber.com/blog/optimizing-ubers-agent-skills, 23 Nov 2026). The method: `llllloc:task-skill-creator` `testing.md`.
 
 From the Anthropic docs:
 - Skill size, description and test rules have one home: `llllloc:task-skill-creator` THE RULES ON ONE SCREEN.

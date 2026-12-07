@@ -36,6 +36,7 @@ CHECK after placing: `get_color_label` is 11 on every new item, each clip's out 
 | Time a card or a cut to the voice | 3. TIME TO THE VO |
 | Any change to the timeline | 4. SAFETY |
 | Anything Claude cannot do, or he must check | 5. NOTE BOXES |
+| Read or change a saved .prproj with Premiere closed or busy, many files, captions | 0b. PY-PREMIERE |
 | Any MCP call that fails or is missing | 6. MCP FAILURE LOG |
 
 ## 0. START
@@ -46,7 +47,13 @@ Steps:
 2. Times are in seconds. Read the sequence frame rate first (`get_sequence_settings`). Snap every time to a whole frame.
 3. He may edit the same timeline while Claude works. Read the track again right before each write.
 4. A feedback round: client times belong to the version they reviewed. Map each time to the working sequence before any edit. Compare the two sequences clip by clip: a pause added in between moves every later time (7 Oct 2026).
+5. Two bridges (7 Dec 2026, his words): when `verify_premiere_connection` backend `uxp` is ready, UXP for a non-active sequence, clip speed and disabled, bins and labels, caption count, markers, copying clips with effects. CEP for the rest and every linked trim or slip. IDs do not cross: `references/uxp-vs-cep.md`.
 Check: the sequence name in the reply matches the one he sees.
+
+## 0b. READ OR WRITE A .PRPROJ WITHOUT PREMIERE: PY-PREMIERE (7 Dec 2026)
+His rule (7 Dec 2026): the creator's own tool comes first where it is faster or better. py-premiere reads a saved `.prproj` with no Premiere: inventory, sequences, clips, markers, keyframes, offline media, captions (the connector cannot read captions), a batch over many projects, any read while Premiere is closed or busy. The connector keeps the open project: unsaved work, custom track names, untouched Motion and Opacity values, pixels, renders, and every sequence version (4b). Writes: py-premiere for markers, bins, imports, effect values or keys across many files, or with Premiere closed. Imports still get the pink label and bin rules (2, 4b). Only on a file not open in Premiere, saved as the next version file beside it, never over the original. Read it back. Premiere 2027 opens py-premiere files intact (tested 7 Dec 2026). Indexes are 0-based; caption-track writes are not yet seen in Premiere. Install once: `uv tool install py-premiere`. Run:
+`~/.local/share/uv/tools/py-premiere/bin/python "$HOME/Desktop/Claude/llllloc/2_Skills/Program skills/tool-premiere-pro/scripts/prproj_inventory.py" <file.prproj>... [--sequence "<name>"] [--json <out>]`
+Tests, the comparison and traps: `references/py-premiere.md`.
 
 ## 1. FIND A SOURCE
 
@@ -74,8 +81,8 @@ Steps:
 Output: a list of each item with its track, start and end.
 Check: the clip count on every other track is the same as before.
 Rules:
-- Motion > Position is stored as 0-1 of the frame. Never use `set_clip_position`: it writes pixels and throws the clip off screen. Use `set_effect_property` Motion Position `[x/1920, y/1080]` (7 Oct 2026).
-- `overwrite_clip` places the whole source. A long clip covers every clip after it on that track. Set the in-point AND the out-point first, or place it on a track empty to the clip's full length (7 Oct 2026). Check: the clip count after the slot is the same as before.
+- Motion > Position is stored as 0-1 of the frame. Never `set_clip_position` (pixels). Use `set_effect_property` Motion Position `[x/1920, y/1080]` (7 Oct 2026).
+- `overwrite_clip` places the whole source. A long clip covers every clip after it on that track. Set the in-point AND the out-point first, or place it on a track empty to the clip's full length (7 Oct 2026).
 - Never add a VIDEO track to his sequence. It adds at the BOTTOM and renumbers every track (7 and 8 Oct 2026). No empty track above the slot: add a yellow note box (section 5) and ask. Audio tracks for SFX are allowed: `llllloc:task-sound-design` ALWAYS IN PREMIERE (18 Oct 2026).
 
 ## 2b. CUT FOOTAGE
@@ -93,23 +100,7 @@ Output: a table of beat, shots and sources, plus the least-sure shot.
 
 ## 2c. VIDEO IN A DESIGN'S PLACEHOLDERS (7 Oct 2026)
 
-JOB: a Figma frame with footage placeholders plays real video in his edit, exactly inside each hole.
-Input: the frame's newest version, its panel names, and the handoff that names each still's source file and time.
-Steps: `llllloc/4_Lessons/Programs/Premiere Pro/how-to-put-video-in-design-placeholders.md`. In short:
-1. Match each Figma still to its source frame: the source file, the time, the crop offset.
-2. Figma, on a copy (one-screen yellow board on a green section): export the frame with transparent holes (white and black passes, rebuild alpha).
-3. Rectangle holes with straight gaps: place each clip live under the overlay (Scale and Position from the FILL math).
-4. Slanted holes: keep one big hole live. Bake every other hole into one H.264 plate with `tools/video_holes_plate.py`, plus a black stencil PNG open only on the live hole.
-5. Stack, bottom to top, on tracks empty for the slot: live clip, stencil, plate (Opacity > Blend Mode 11 = Lighten), overlay, note box. Disable the old opaque graphic.
-6. `export_frame` mid-slot and look before the reply.
-Output: the stack with track, start and end per layer, the file paths, and which panel is live.
-Rules:
-- The cutout way (7 Oct 2026). The overlay is the Figma frame exported with each placeholder cut out (`llllloc:tool-figma` 15b). It sits on the track directly above its footage, same start and end. The footage keeps Crop 0 and stays free to move. Reason: he repositions the video under the cutout himself. Check: no footage clip under a cutout has a crop value.
-- The MCP cannot add any effect: no Crop, no mask, no Track Matte. Never plan on one. Check: no `crop_clip` or `apply_effect` call in the job.
-- Blend mode: Must hold. Check: the exported frame shows the live clip through the stencil.
-- A VFR source refuses in/out marks: bake it.
-- Read the slot again before every write. He edits the same timeline. Check: every layer ends on the overlay's end.
-Check: one exported frame matches the Figma frame panel by panel, with no clip in the wrong hole.
+Footage under a design's cutout or in its placeholders: read [placeholders.md](placeholders.md) first. The whole section lives there.
 
 ## 3. TIME TO THE VO
 
@@ -120,7 +111,7 @@ Steps:
 3. Word times: the Mac's `whisper` with `--model large-v3-turbo --word_timestamps True --output_format json` (on disk, 29 Oct 2026).
 4. Sequence time = word time in the cut + the clip's `startSeconds`.
 5. A card starts 2 to 3 frames before its first word. It ends where the next card starts. The last card ends with the VO clip.
-Rule: caption tracks cannot be read through the MCP. Never treat an empty caption read as "no captions".
+Rule: caption tracks cannot be read through the MCP. Never treat an empty caption read as "no captions": read them with py-premiere (0b).
 
 ## 4. SAFETY
 
@@ -129,14 +120,14 @@ Rule: caption tracks cannot be read through the MCP. Never treat an empty captio
 - A nest he did not ask for: copy its layers to the main timeline (README, 30 Oct 2026). `unnest_sequence` drops keyframes and effects, so never use it.
 - Never insert or ripple unless he asks for it in words. A client pause or cut that needs a ripple becomes a note box (section 5).
 - Never move or trim a clip he did not name or a client note did not name.
-- Never type into the Premiere window with computer control. Keys land on the timeline as shortcuts. The Search panel is not usable from Claude yet.
+- Never type into the Premiere window with computer control: keys land on the timeline as shortcuts.
 - Never save, export or render the sequence unless he says so. Premiere's auto-save stays his.
 - RENDER PRESET (24 Nov 2026, his words): every Premiere video render uses his `~/Documents/Adobe/Adobe Media Encoder/27.0/Presets/normal.epr` unless he names another. Delivery: `llllloc:task-sending-files`.
 
 ## 4b. BINS AND VERSIONS (25 Oct 2026, his words: adapt the AE `**_EXPORT` rule to Premiere)
 Premiere, AE, Cavalry and DaVinci keep one bin tree: `llllloc:task-files-organize` `references/bin-tree.md`. Read it before a turn that adds, moves or versions an item. Premiere only:
 1. Each deliverable has its bin `**_EXPORT/<Video>/` (`create_bin` with `parent_bin_id`), with `OLD VERSIONS` inside it. The working sequence `<Video>_PR_V<n>` sits there alone. A new sequence goes there the turn it is made, never at the root.
-2. The first write of a change round archives what he saw: `create_sequence_checkpoint` (or `duplicate_sequence`), name the copy `<Video>_PR_V<n>`, move it to `OLD VERSIONS/V<n>/` with `move_item_to_bin` (`item_id` = its project node id from `list_project_items`, `target_bin` = the bin id; the sequence id fails). The working sequence takes the next number (`V1` to `V1.1`) with `rename_project_item`.
+2. The first write of a change round archives what he saw: `create_sequence_checkpoint` (or `duplicate_sequence`), name the copy `<Video>_PR_V<n>`, move it to `OLD VERSIONS/V<n>/` with `move_item_to_bin` (`item_id` = its project node id from `list_project_items`, `target_bin` = the bin id; the sequence id fails). The working sequence takes the next number (`V1` to `V1.1`) with `rename_project_item`. A new version is the duplicate, never a fresh sequence (4 Dec 2026, his words): his Audio Track Mixer effects (EQ, limiters on tracks and Mix), volumes, pan and clip audio effects live only there. Check: compare every audio track and Mix effect value in both versions. A difference, or one the MCP cannot read: fix it or ask him, before any render.
 3. Older projects keep their `**_EXPORT/Checkpoint/` bins. Leave them.
 4. Check: `list_project_items` on `**_EXPORT/<Video>` shows one sequence plus `OLD VERSIONS`, and the root shows only the seven bins. A miss: move it, then list again. The reply says `Bins sorted`.
 
@@ -171,6 +162,6 @@ Check: every error and every "unavailable" tool of the job has a row.
 
 Done, then what to look at: the sequence, the track, the time range. One line each for the archived version, the disabled clips, the note count, the failure log, and any copy or timing choice he should check.
 
-## WHERE THE JOB FILES GO (16 Oct 2026, FOLDERS v19)
+## WHERE THE JOB FILES GO
 
-A creative job's edit notes go in `*_CLAUDE/9_Post/EDIT.md`: cut versions, timeline names, locked or not, EDL or XML. A folder appears the first time a file goes in.
+A creative job's edit notes go in `*_CLAUDE/9_Post/EDIT.md`: cut versions, timeline names, locked or not, EDL or XML.

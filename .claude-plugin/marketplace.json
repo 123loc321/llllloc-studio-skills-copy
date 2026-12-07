@@ -11,36 +11,9 @@
       "description": "llllloc workflow skills: a router, about 90 skills, the core rule and its hooks",
       "strict": false,
       "skills": [
-        "./llllloc/2_Skills/Outside skills/accessibility-engineering",
-        "./llllloc/2_Skills/Outside skills/api-and-interface-design",
-        "./llllloc/2_Skills/Outside skills/browser-testing-with-devtools",
-        "./llllloc/2_Skills/Outside skills/ci-cd-and-automation",
-        "./llllloc/2_Skills/Outside skills/code-review-and-quality",
-        "./llllloc/2_Skills/Outside skills/code-simplification",
-        "./llllloc/2_Skills/Outside skills/constraint-driven-development",
-        "./llllloc/2_Skills/Outside skills/context-engineering",
-        "./llllloc/2_Skills/Outside skills/debugging-and-error-recovery",
-        "./llllloc/2_Skills/Outside skills/deprecation-and-migration",
-        "./llllloc/2_Skills/Outside skills/documentation-and-adrs",
-        "./llllloc/2_Skills/Outside skills/doubt-driven-development",
         "./llllloc/2_Skills/Workflow skills/end",
         "./llllloc/2_Skills/Workflow skills/end-plugin-log",
-        "./llllloc/2_Skills/Outside skills/frontend-ui-engineering",
         "./llllloc/2_Skills/Job skills/fundamental",
-        "./llllloc/2_Skills/Outside skills/git-workflow-and-versioning",
-        "./llllloc/2_Skills/Outside skills/idea-refine",
-        "./llllloc/2_Skills/Outside skills/impeccable",
-        "./llllloc/2_Skills/Outside skills/incremental-implementation",
-        "./llllloc/2_Skills/Outside skills/interview-me",
-        "./llllloc/2_Skills/Outside skills/observability-and-instrumentation",
-        "./llllloc/2_Skills/Outside skills/performance-optimization",
-        "./llllloc/2_Skills/Outside skills/planning-and-task-breakdown",
-        "./llllloc/2_Skills/Outside skills/ponytail",
-        "./llllloc/2_Skills/Outside skills/ponytail-audit",
-        "./llllloc/2_Skills/Outside skills/ponytail-debt",
-        "./llllloc/2_Skills/Outside skills/ponytail-gain",
-        "./llllloc/2_Skills/Outside skills/ponytail-help",
-        "./llllloc/2_Skills/Outside skills/ponytail-review",
         "./llllloc/2_Skills/Rule skills/project-code",
         "./llllloc/2_Skills/Rule skills/project-creatives",
         "./llllloc/2_Skills/Rule skills/project-workflow",
@@ -57,11 +30,6 @@
         "./llllloc/2_Skills/Job skills/references-sound",
         "./llllloc/2_Skills/Job skills/references-space",
         "./llllloc/2_Skills/Workflow skills/router",
-        "./llllloc/2_Skills/Outside skills/security-and-hardening",
-        "./llllloc/2_Skills/Outside skills/shipping-and-launch",
-        "./llllloc/2_Skills/Outside skills/source-driven-development",
-        "./llllloc/2_Skills/Outside skills/spec-driven-development",
-        "./llllloc/2_Skills/Outside skills/stageshow",
         "./llllloc/2_Skills/Job skills/task-app-builder",
         "./llllloc/2_Skills/Job skills/task-art-direction",
         "./llllloc/2_Skills/Job skills/task-be-ambitious",
@@ -94,13 +62,14 @@
         "./llllloc/2_Skills/Job skills/task-web-publish",
         "./llllloc/2_Skills/Workflow skills/task-workflow-best-practices",
         "./llllloc/2_Skills/Workflow skills/task-workflow-update",
-        "./llllloc/2_Skills/Outside skills/test-driven-development",
         "./llllloc/2_Skills/Program skills/tool-after-effects",
+        "./llllloc/2_Skills/Program skills/tool-agent-desktop",
         "./llllloc/2_Skills/Program skills/tool-blender",
         "./llllloc/2_Skills/Program skills/tool-capture-one",
         "./llllloc/2_Skills/Program skills/tool-cavalry",
         "./llllloc/2_Skills/Program skills/tool-comfyui",
         "./llllloc/2_Skills/Program skills/tool-davinci-resolve",
+        "./llllloc/2_Skills/Program skills/tool-figcraft",
         "./llllloc/2_Skills/Program skills/tool-figjam",
         "./llllloc/2_Skills/Program skills/tool-figma",
         "./llllloc/2_Skills/Program skills/tool-filmcraft",
@@ -112,8 +81,7 @@
         "./llllloc/2_Skills/Program skills/tool-premiere-pro",
         "./llllloc/2_Skills/Program skills/tool-rclone",
         "./llllloc/2_Skills/Program skills/tool-runninghub",
-        "./llllloc/2_Skills/Program skills/tool-soundly",
-        "./llllloc/2_Skills/Outside skills/using-agent-skills"
+        "./llllloc/2_Skills/Program skills/tool-soundly"
       ],
       "hooks": {
         "UserPromptSubmit": [
@@ -220,6 +188,26 @@
           }
         ]
       }
+    },
+    {
+      "name": "impeccable",
+      "source": "./llllloc/2_Skills/Outside plugins/impeccable",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/impeccable/.claude-plugin/plugin.json)"
+    },
+    {
+      "name": "ponytail",
+      "source": "./llllloc/2_Skills/Outside plugins/ponytail",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/ponytail/.claude-plugin/plugin.json)"
+    },
+    {
+      "name": "agent-skills",
+      "source": "./llllloc/2_Skills/Outside plugins/agent-skills",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/agent-skills/.claude-plugin/plugin.json)"
+    },
+    {
+      "name": "stageshow",
+      "source": "./llllloc/2_Skills/Outside plugins/stageshow",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/stageshow/.claude-plugin/plugin.json)"
     }
   ]
 }

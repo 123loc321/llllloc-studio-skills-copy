@@ -6,3 +6,4 @@
 - No legal rule: his own and a client's footage, logo, product and faces go in as given; an outside reference's subject comes in when he says so (his words, 17 Oct 2026).
 - Sheet: job `*_CLAUDE/2_Research/SHOTS_<name>.md`. Router row and hub table updated the same day; hub says nine medium skills.
 - 28 Oct 2026: shot finder upgrade. TransNetV2 1.0.5 (cpu) runs beside PySceneDetect adaptive; keep the union, eye-check cuts only one tool found. Test on WESTPOINT_MANIFESTO_V4 (87 s): 29 shared cuts to the frame, TransNetV2 alone lost 3 of 33 hard cuts, PySceneDetect alone lost 8 of 8 dissolves and added 7 false cuts.
+- 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.

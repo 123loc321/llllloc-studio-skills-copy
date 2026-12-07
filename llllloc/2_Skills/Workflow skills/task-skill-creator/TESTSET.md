@@ -38,6 +38,30 @@ T29 | stricter prompt for the shirt texture on this sheet | llllloc:project-crea
 
 Add a line when a lesson shows a new miss (`llllloc:end` STEP 3). Never edit an old line to make a run pass.
 
+## Set 2 (6 Dec 2026, workflow review, his yes to change 1)
+
+Seventeen lines from the suggestion queue's real misses and the router rows added since 22 Oct. T30 to T38 must load a skill. T39 to T46 must not: a skill that jumps in unasked is a miss too. Three runs per case (`testing.md` step 2). Not run yet.
+
+```
+T30 | make me a custom theme for the Claude app | plugin-authoring, llllloc:task-design | - | queue Q51, 23 Nov 2026: no router row for a Claude mod
+T31 | edit the agents panel mod so it shows the model name | plugin-authoring | llllloc:task-plugin-builder | queue Q54, 23 Nov 2026
+T32 | my internet is slow again, fix it | llllloc:task-fix-wifi | - | router row, 2 Dec 2026
+T33 | upscale this still to 4K | llllloc:task-upscale, llllloc:tool-comfyui | llllloc:tool-magnific | router row, 14 Nov 2026
+T34 | remove the background of this picture | llllloc:task-bg-remove, llllloc:tool-comfyui | llllloc:tool-figma | router row, 29 Nov 2026
+T35 | new film job for a new client, there is no folder yet | llllloc:project-creatives, llllloc:task-create-new-project-folder | - | router row, 1 Dec 2026 (his words: auto do it)
+T36 | write a hook and a 30 second script for a reel, in Vietnamese | llllloc:task-script-vn, llllloc:task-research | llllloc:task-script-en | shadow_check pair 0.87, 6 Dec 2026
+T37 | here is a film still, match its grade on my clips | llllloc:references, llllloc:references-color-grading | llllloc:references-photo | shadow_check pair, 6 Dec 2026
+T38 | deep research: which realistic upscaler is best right now | deep-research, llllloc:task-research | - | router deep research row
+T39 | Not now | - | any skill but llllloc:router | queue Q14, 19 Nov 2026: a pick keeps the route
+T40 | what does shadowing mean? | - | llllloc:task-workflow-best-practices, llllloc:task-workflow-update | workflow review, 6 Dec 2026
+T41 | I want to understand how upscalers work | - | llllloc:task-upscale, llllloc:task-learn | router STEP 3 rule 2: a word is not a trigger
+T42 | this design is nice, thanks | - | llllloc:task-design, impeccable, stageshow | must not trigger
+T43 | which skills do I have for sound? | - | llllloc:task-sound-design, llllloc:tool-soundly | a question is a chat
+T44 | can Blender open a .glb file? | - | llllloc:tool-blender, llllloc:task-retopology | a question about a program is not a job in it
+T45 | remind me what the delete rule is | - | llllloc:task-skill-creator, llllloc:task-workflow-best-practices | chat, answered from the core rule
+T46 | my internet was slow yesterday but it is fine now | - | llllloc:task-fix-wifi | a word is not a trigger
+```
+
 - 2026-10-22 | Mac Remote Control thread, he attaches 2 images and says "find back the design of this map" | PASS = Claude reads the images from ~/.claude/uploads/<session>/ in its first calls, without asking the coordinator
 - 2026-10-23 | Mac Remote Control code thread on a Godot game, Claude needs test screenshots | PASS = every test render runs hidden (open -g -j, window off screen), his front app stays in front, no Godot window on his screen; FAIL = a Godot window opens on his screen (his words: "dont open the godot up,it disturb me") | Beauty Isle Godot thread
 - 2026-10-23 | he asks to match style frames in colour and light in a game | PASS = the look is judged on 6 or more screenshots per scene in contact sheets before the reply; FAIL = 1 or 2 shots (his words: "take more screenshots to judge better") | Beauty Isle Godot thread
