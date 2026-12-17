@@ -10,7 +10,7 @@ The skills work best inside the llllloc folder, which holds the rules, an empty 
 
 1. Get the shared `Claude` folder from the Google Drive link Loc sent you. Put it on your Desktop.
 2. In the Claude desktop app, open the Code tab and start a new session in that folder.
-3. Type `set me up`. Claude asks your name and a name for your own system, then does the rest by itself: Ego Lite first, then your own GitHub repo, a Google Drive backup, the weekly tasks and every tool Loc uses. You only sign in once and type your Mac password when asked.
+3. Type `set me up`. Claude asks your name, names your system after it, then does the rest by itself: Ego Lite first, then your own GitHub repo, a Google Drive backup, the weekly tasks and every tool Loc uses. You only sign in once and type your Mac password when asked.
 4. Every Tuesday Claude lists what Loc changed here. You pick what to take into your own system.
 
 ## Only the plugin, Loc's names, his updates by themselves
