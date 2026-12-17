@@ -211,6 +211,42 @@
       }
     },
     {
+      "name": "screenwriting",
+      "source": "./llllloc/2_Skills/Outside plugins/screenwriting",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/screenwriting/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/jtydhr88/screenwriting-skills",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
+    },
+    {
+      "name": "screenplay-review-panel",
+      "source": "./llllloc/2_Skills/Outside plugins/screenplay-review-panel",
+      "description": "zahedsaifi94/screenplay-review-panel (MIT): seven-specialist review panel for a screenplay draft, own name.",
+      "homepage": "https://github.com/zahedsaifi94/screenplay-review-panel",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
+    },
+    {
+      "name": "visual-skills",
+      "source": "./llllloc/2_Skills/Outside plugins/visual-skills",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/visual-skills/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/smixs/visual-skills",
+      "license": "CC-BY-4.0 (credit Serge Shima)",
+      "skills": "./skills/",
+      "strict": false
+    },
+    {
+      "name": "cinematic-director",
+      "source": "./llllloc/2_Skills/Outside plugins/cinematic-director",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/cinematic-director/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/wuwangzhang1216/DirectorSKILL",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
+    },
+    {
       "name": "impeccable",
       "source": "./llllloc/2_Skills/Outside plugins/impeccable",
       "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/impeccable/.claude-plugin/plugin.json)",
@@ -242,6 +278,15 @@
       "source": "./llllloc/2_Skills/Outside plugins/stageshow",
       "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/stageshow/.claude-plugin/plugin.json)",
       "homepage": "https://github.com/benjitaylor/skills",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
+    },
+    {
+      "name": "i-have-adhd",
+      "source": "./llllloc/2_Skills/Outside plugins/i-have-adhd",
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/i-have-adhd/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/ayghri/i-have-adhd",
       "license": "MIT",
       "skills": "./skills/",
       "strict": false
