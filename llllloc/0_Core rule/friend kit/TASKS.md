@@ -1,8 +1,8 @@
 # Scheduled tasks for a friend's copy (7 Nov 2026)
 
-`SETUP.md` step 6 creates these three with the scheduled-tasks tool (`create_scheduled_task`). Before each call, fill in:
+`SETUP.md` PART B step 9 creates these three with the scheduled-tasks tool (`create_scheduled_task`). Before each call, fill in:
 `{BRAIN}` = the full path of this brain folder, `{P}` = the prefix in MINE.json (llllloc when the copy was not renamed),
-`{KIT}` = `{BRAIN}/{P}/0_Core rule/friend kit`, `{BACKUP}` = the backup folder picked in step 5 (skip task 1 when none).
+`{KIT}` = `{BRAIN}/{P}/0_Core rule/friend kit`, `{BACKUP}` = the backup folder picked in step 8 (skip task 1 when none).
 Each block below is the whole prompt. The tasks run while the Claude app is open. A missed run starts at the next launch.
 
 ## 1. Weekly backup
