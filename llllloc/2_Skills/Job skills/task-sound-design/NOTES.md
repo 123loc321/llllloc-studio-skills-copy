@@ -2,3 +2,5 @@
 - 16 Oct 2026, his pick "Words and lead-ins": 6 capital lead-ins and 1 lines with shouting words turned into plain case. Headers kept. Only letter case changed. Previous version in Old/261016_before_caps.
 - 2026-10-16 round 5: Reply points to core rule 9 (fix 6)
 - 2026-11-11: new section TYPING ON TEXT from his own typing fixes on a client a client and his corrections at 02:21 (one typing cut, -6 or -8 under the voice, 2 frames early, one clip per word or line, one layer, numbers get typing). Previous version in Old/261111_before_typing_rule.
+- 12 Dec 2026: VO breathes with the picture (his words: cut the VO and move it to support the flow of the edit). Backup: Old/261212_before_vo-breathes/.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

@@ -71,10 +71,10 @@ The render rule (18 Oct 2026, his words), the same in After Effects, Cavalry and
 - `4_RENDERS/`: only the final video, from the LAST app in the chain. Name `YYMMDD_<Client>_<Project>_<Video>_V<n>.<ext>` (his house name, `V<n>` from its sequence). An older final goes to `4_RENDERS/OLD VERSIONS/` first.
 - A render to import into another app: `1_VISUAL ASSET/Transfer render/From AE/` (`From Cavalry/`, `From PR/`), named `<Project>_<comp or sequence>.<ext>`, older ones in its `OLD VERSIONS/`.
 - Never delete, trash or move out an `OLD VERSIONS/` render, in any cleanup, even one he approved in general (5 Nov 2026).
-- Comps, sequences and timelines: `<Video>_<APP>_V<n>` (`Act 1_AE_V1.4`, `Act 1_CAV_V3`, `Act 1_PR_V2`, `Act 1_DVR_V1`), one count per app, `_V<n>` last because SORT learns that shape.
+- THE VERSION COUNT (13 Dec 2026, his words). Comps, sequences and timelines: `<Video>_<APP>_V<n>` (`Act 1_AE_V1.4`, `Act 1_PR_V2`), one count per app, `_V<n>` last (SORT reads it). A whole number counts client rounds only: the first build is V1, each internal round a point step, V1.1 ... V1.9, V1.10. V2 starts when work begins from client feedback, then V2.1: any new client comment since the last version sent (Filestage, Slack, email, even one) opens the next whole number (V4.1 to V5, never V4.2, 16 Dec 2026, his words). The same count names every render, export and Figma or FigCraft frame of a client job. Prompts (`llllloc:task-prompt`) and the DesignSystem file keep their own counts.
 
-The bin tree (25 Oct 2026, his words). AE, Premiere, Cavalry, DaVinci and FilmCraft keep the same bin tree and file items the same way: `**_EXPORT/<Video>/` with its `OLD VERSIONS/<version>/`, then `0_SEQUENCE` to `5_OTHER`. Read `references/bin-tree.md` before any turn that adds, moves or versions an item in an app's bin panel.
-- Name: `Claude_<Client>_<Project>_<KIND>_V<n>.<ext>`. `<Client>_<Project>` is the project folder name without its `YYMMDD_` date. No date or time. `<KIND>` says what it is: `PART-2`, `FULL`, `SOUND-REVIEW`, `FINAL`, `SEC-01`, `FINAL_V1_VO`, `FINAL_V1_BG` (the film with no text), `FINAL_V1_TEXT` (the text only, a transparent `.mov`, `llllloc:task-motion` FINAL DELIVERY). A new export takes the next version number, never an old name.
+The bin tree (25 Oct 2026, his words). Every app keeps the same bin tree. Read `references/bin-tree.md` before any turn that adds, moves or versions an item in an app's bin panel.
+- Name: `Claude_<Client>_<Project>_<KIND>_V<n>.<ext>`. `<Client>_<Project>` is the project folder name without its `YYMMDD_` date. No date or time. `<KIND>` says what it is: `PART-2`, `FULL`, `SOUND-REVIEW`, `FINAL`, `SEC-01`, `FINAL_V1_VO`, `FINAL_V1_BG` (the film with no text), `FINAL_V1_TEXT` (the text only, a transparent `.mov`, `llllloc:task-motion` FINAL DELIVERY). A new export takes the next number of THE VERSION COUNT, never an old name.
 - Never a loose folder at the project root.
 
 The MOTION rule (2 Oct 2026, widened 7 Oct 2026).
@@ -88,7 +88,7 @@ The from Figma rule (29 Sep 2026): only when he types `export`, the newest Figma
 
 The download rule (15 Nov 2026, his words: always mp4 or mov at the highest resolution). Every web video comes in through `get_video.sh "<link>" "<folder>" "<prefix>"` beside this file: the biggest picture, a VP9, AV1 or Opus file made H.264 .mp4, the web copy in `_DELETE/`. Why: Premiere and the Finder preview cannot open VP9.
 
-Moving any file (7 Oct 2026). A file can be read by path from somewhere else. Before a move, find every reader: `*_PR/*.prproj` (gunzip, then read `ActualMediaFilePath`), `**_AE/*.aep` (`strings`), every `.motion` film (its `src` paths), every build script (relative paths such as `here.parent + "/..."`), and the state docs. Fix each path the same turn, or leave the file where it is read. A moved file that Premiere uses goes offline: name each one in the reply, with the folder to relink it from.
+Moving any file (7 Oct 2026). A file can be read by path from somewhere else. Before a move, find every reader: `*_PR/*.prproj` (gunzip, then read `ActualMediaFilePath`), `**_AE/*.aep` (`strings`), every `.motion` film (its `src` paths), every build script, and the state docs. Fix each path the same turn, or leave the file where it is read. A moved file that Premiere uses goes offline: name each one in the reply, with the folder to relink it from.
 
 When the drive does not list, a shell move is refused, or an older project has an `ANIMATION/` folder in `*_CLAUDE/`: read `references/legacy-and-drive.md`.
 

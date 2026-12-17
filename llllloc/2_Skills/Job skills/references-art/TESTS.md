@@ -7,3 +7,9 @@
 5. A client's own mascot with "draw more of this": expect the sheet to carry the character as given, no rights line.
 6. A manga page: expect line hierarchy, screentone read as halftone with its frequency, panel grammar in COMPOSITION.
 7. Reply ends with core rule 9's two lines; every number has a source or `~`; OPEN names what was not measured.
+
+Tool check: `python3 -I tools/selftest.py <scratch>` prints SELFTEST PASS (imports and known answers on synthetic input; the weekly tool check runs it on every bump).
+
+Creator mind (14 Dec 2026): `python3 -I ../references-photo/tools/mind_selftest.py --medium art --case ok` prints MIND PASS (planted rules found, same target copies all, a new target keeps the rules). Must fail: `--case n2`, `contradict`, `random` (40 random sets, false rules 10 percent or less), `genre` (habits shared with a baseline are not rules).
+
+CSD style check (14 Dec 2026): `~/.venvs/csd/bin/python -I tools/csd_style.py selftest <8+ varied pictures>` prints PASS (6 crops of one picture p < 0.05, 6 varied pictures p > 0.05; first run 0.0020 and 0.7964). Real: Helmut Lang, RODEO, Adel Gamal p 0.0005; 10 random fashion photos p 0.26.

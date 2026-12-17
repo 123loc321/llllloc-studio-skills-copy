@@ -87,9 +87,9 @@ is the same instrument as the `Searched:` line, for the same reason.
 
 ---
 
-## THE GATE — run this before you show him anything
+## THE GATE
 
-Every item is a yes or a no. A no is a build that is not finished.
+Yes or no each. `llllloc:judge-code` CK-07 runs it before he sees a panel.
 
 | # | Check | Pass |
 |---|---|---|

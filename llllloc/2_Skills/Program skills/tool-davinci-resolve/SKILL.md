@@ -47,7 +47,7 @@ His bin tree is the same in AE, Premiere, Cavalry and Resolve: `llllloc:task-fil
 
 ## VERSIONS
 
-1. The first write of a change round archives the timeline he saw: duplicate it, name the copy `<Video>_DVR_V<n>`, move it to `**_EXPORT/<Video>/OLD VERSIONS/V<n>/`. The working timeline takes the next number (`V1` to `V1.1`) with `timeline` `set_name`.
+1. The first write of a change round archives the timeline he saw: duplicate it, name the copy `<Video>_DVR_V<n>`, move it to `**_EXPORT/<Video>/OLD VERSIONS/V<n>/`. The working timeline takes the next number (`V1` to `V1.1`, `llllloc:task-files-organize` THE VERSION COUNT) with `timeline` `set_name`.
 2. Read the tool's action list for the duplicate and move actions before the first use. Write their exact names into this skill's NOTES when found.
 3. Several destructive calls in one round: wrap them in `timeline_versioning` `begin_run` and `end_run`, so the MCP keeps one archive, not one per call. `rollback` restores an archived version.
 4. Check: `timeline` `list` shows one working timeline per `<Video>`, and every older one in its `OLD VERSIONS`. If the check fails, return to step 1.
@@ -56,7 +56,7 @@ His bin tree is the same in AE, Premiere, Cavalry and Resolve: `llllloc:task-fil
 
 The tree itself and the grade steps: `llllloc:task-colorist` `davinci-tree.md`. What the script can and cannot do (21.1.1, 27 Oct 2026):
 1. No script adds, deletes, moves or renames a node, and none sets a CST. He builds the tree on one shot. Send him the clicks. Read it back: `GetNodeGraph()` `GetNumNodes`, `GetNodeLabel`.
-2. Copy: `TimelineItem.CopyGrades([items])` from his shot. It works across timelines (targets from `GetTimelineByIndex`). It copies his shot's values too: put back every shot's own values right after. `ApplyGradeFromDRX` returned None on every route: do not use it.
+2. Copy: `TimelineItem.CopyGrades([items])` from his shot. It works across timelines (targets from `GetTimelineByIndex`). It copies his shot's values too: put back every shot's own values right after. `Graph.ApplyGradeFromDRX(path, 0)` works since MCP 5.14 on Resolve 21.1.1 (12 Dec 2026: 24 of 24 grade files applied, values proved by `ExportLUT`); it failed on 41 items on 27 Oct 2026 with MCP 4.15.3, so read back with `GetNumNodes` or a still. Grade files with known primaries: `references-color-grading` `tools/resolve_primaries.py --drx`. `ExportLUT` returns False on the Cut page: open the Color page first.
 3. Groups: `project.AddColorGroup`, `item.AssignToColorGroup`. Group pre and post graphs take `SetLUT` only.
 4. Values: `item.SetCDL({"NodeIndex": "n", ...})`, n counts clip nodes from 1. `SetLUT(n, "MCP/<name>.cube")` after `project.RefreshLUTList()`: a new LUT can fail the first call, so read back with `GetLUT`. LUTs go to `/Library/Application Support/Blackmagic Design/DaVinci Resolve/LUT/MCP/`, copies to the project's `0_DOCUMENTS & LUTS/`.
 5. Stills: `SetCurrentTimecode` then `project.ExportCurrentFrameAsStill(path.tif)`, 16-bit TIFF, the full output with groups. At most 3 timelines per call (60 s limit). `GrabStill` from a script leaves Resolve blocked: never.

@@ -118,6 +118,13 @@ for n, g in folders.items():
         bad.append(f"{n} (old name)")
 say("FAIL" if bad else "PASS", f"{len(folders)} skills, folder and name match" + (": " + ", ".join(bad) if bad else ""))
 
+# 1b. Size guard (13 Dec 2026, his ok): every SKILL.md under 16,500 characters, a warning from 15,500.
+sizes = {n: len(open(os.path.join(SKILLS, g, n, "SKILL.md"), encoding="utf-8").read()) for n, g in folders.items()}
+over = sorted(f"{n} {c:,}" for n, c in sizes.items() if c > 16500)
+near = sorted(f"{n} {c:,}" for n, c in sizes.items() if 15500 < c <= 16500)
+say("FAIL" if over else "WARN" if near else "PASS", "SKILL.md sizes under 16,500"
+    + (f", over: {', '.join(over)}" if over else "") + (f", near the cap: {', '.join(near)}" if near else ""))
+
 mp = json.load(open(os.path.join(BRAIN, ".claude-plugin/marketplace.json")))
 listed = {os.path.basename(p.rstrip("/")) for p in mp["plugins"][0].get("skills", [])}
 missing, extra = sorted(set(folders) - listed), sorted(listed - set(folders))

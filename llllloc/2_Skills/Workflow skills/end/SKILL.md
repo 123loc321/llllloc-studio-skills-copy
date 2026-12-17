@@ -16,7 +16,7 @@ Runs only when he types `/end`, sends a message that is only the word `end` (2 O
 
 ## SPEED (17 Oct 2026)
 
-Core rule 17: once STEP 1 has the folder, send the STEP 2 writes, STEP 3 and STEP 4 in one tool block, then STEP 5. One Bash call holds `date` and every `ls` of a step. Never one call per file.
+Core rule 17: once STEP 1 has the folder, send the STEP 2 writes, STEP 3 and STEP 4 in one tool block, then STEP 5. One Bash call holds `date` and every `ls` of a step.
 
 ## NESTED SESSIONS (1 Nov 2026, tested on 7 sessions, his words: "can you send my "end" command to each of them?")
 
@@ -110,7 +110,7 @@ Edit in place with a short python read-modify-write in Bash, never by retyping a
 
 ## STEP 5 — WRAP-UP: QUEUE THE WORKFLOW SUGGESTIONS (18 Nov 2026, his words)
 
-Load `llllloc:task-learn` and run its END STUDY on this thread: the quick scan, the six WRAP-UP questions of `llllloc:task-workflow-best-practices`, every real finding through THE LEAN TEST there: a lesson is written now, a rule for every job becomes a card, no cap. A repeat merges, never stacks. Nothing is installed here: a trim, a skill line, a rule, a hook or a memory note waits for his tick on the review page. The one exception: a change he ordered in words during the thread is done at once, never queued. Note what loaded but was not used. Nothing found: write `Workflow: nothing to queue`. When `learn` ran in this thread, write `Workflow: see learn` and move on (22 Oct 2026).
+Load `llllloc:task-learn` and run its END STUDY on this thread: the quick scan, the six WRAP-UP questions of `llllloc:task-workflow-best-practices`, every real finding through THE LEAN TEST there: a lesson is written now, a rule for every job becomes a card, no cap. Nothing is installed here: it waits for his tick on the review page. The one exception: a change he ordered in words during the thread is done at once, never queued. Note what loaded but was not used. Then `llllloc:judge` LEARN on this session (`learn.py --session <id>`): every correction he made becomes a judge card (14 Dec 2026). Nothing found: `Workflow: nothing to queue`. When `learn` ran in this thread: `Workflow: see learn`.
 
 In the reply, one line: `Queue: +<added>, <merged> merged, <open> open, <n> lessons filed`. At 10 or more open, add: `Your review page is waiting: say build my review page.`
 

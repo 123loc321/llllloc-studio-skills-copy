@@ -35,7 +35,7 @@ Everything a run delivers goes into ~/Desktop/Scheduled tasks_Daily outside chec
 taskId `{P}-weekly-loc-updates`, cron `23 10 * * 2` (Tuesdays 10:23, the day after Loc's Monday refresh), description "Weekly: lists what is new in Loc's shared llllloc, so the owner picks what to take."
 
 ```
-Weekly check of what Loc changed in his shared llllloc (the public GitHub repo 123loc321/llllloc-skills and his Drive shared copy). This system started as a copy of it. NEVER CHANGE THE SYSTEM IN THIS RUN: only report. Work in {BRAIN}. Load the router as usual ({P}:router, {P}:project-workflow, {P}:task-skill-creator).
+Weekly check of what Loc changed in his shared llllloc (the public GitHub repo 123loc321/llllloc-studio-skills-copy and his Drive shared copy). This system started as a copy of it. NEVER CHANGE THE SYSTEM IN THIS RUN: only report. Work in {BRAIN}. Load the router as usual ({P}:router, {P}:project-workflow, {P}:task-skill-creator).
 Everything goes into ~/Desktop/Scheduled tasks_Loc updates/<YYYY-MM-DD>/ and nowhere else.
 1. Run: python3 -I "{KIT}/check_upstream.py" "<that folder, full path>"
    It writes REPORT.md (Loc's commits, every changed file in Loc's names and in yours, and whether you changed your own copy) and upstream.patch (every change, already in your names). "No new commits" and no Drive changes: reply "No new updates from Loc this week." and stop.

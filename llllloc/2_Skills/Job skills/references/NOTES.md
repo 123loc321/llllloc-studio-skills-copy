@@ -16,3 +16,14 @@
 - 25 Oct 2026: Claude screenshots and frame indexes are saved in the job's 2_References/_batches/ and never deleted (his words, update overall rule). Replaces the 17 Oct cloud-scratch rule. Save card sent.
 - 29 Oct 2026: Mac-first for the Code tab (round 77). Cloud paths, device tools, Remote Control handovers and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
 - 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.
+- 11 Dec 2026: dropped pictures saved to the job folder by scripts/chat_images.py (session record, mid-turn pictures included), values read by script, never by eye (his words).
+
+- 12 Dec 2026: VIDEO section and TIMELINE.md (the shared timeline contract: folder, file owners, run order, shared clock from lane A cuts v1; sound and colour schemas pending); most videos load edit, motion, color-grading and sound (his words 15:35); chat_images.py pointer now names llllloc:references-design (task-design-refs merged).
+- 14 Dec 2026 tool lock, second pass: pinned install lines, scripts run with the locked python, smoke selftests list bumps without applying (weekly tool check).
+
+- 14 Dec 2026: CREATOR MIND, THEN COPY OR ADAPT (the locked rule, his words 14 Dec) in SKILL.md; TIMELINE.md gets the profile file name contract (<medium>_profile_<name>.json beside editor_profile).
+- 14 Dec 2026 (his words: "can pass it if it's a better path, but of course try to follow the ref if possible ... then we can pass it a bit"; "Update this for all"): TRANSFER rule from the hub (STYLE copies, CONTEXT stays his unless it matches, follow the reference then go a little past it only when that is better, judge before he sees it); this skill names its STYLE and CONTEXT keys.
+- 15 Dec 2026 (his words 15 Dec 2026: "most of the time i just approved the best one among what i got. But it should not be the bar of quality ... the reference one i give or stuff from my atlas rust folder is the bar for everything"): the quality bar is the job's reference, else his Atlas_Rust library; an approval is a floor, never the bar; rejections must be caught.
+- 15 Dec 2026 (his words: "or pinterest, awwwards,..."): THE BAR also comes from a top source, listed in llllloc:judge GOLDEN SET.
+- 15 Dec 2026 (his words: "Yes, move them"): new BAR.md holds how the maker picks the bar and the sources by craft, moved from the judges.
+- 15 Dec 2026 (his words 15 Dec 2026: "keep the judge mainly as hunting for mistakes for now. Reference skill already handle the rest"): the maker compares to THE BAR itself before the judge; BAR.md no longer feeds the judge brief.

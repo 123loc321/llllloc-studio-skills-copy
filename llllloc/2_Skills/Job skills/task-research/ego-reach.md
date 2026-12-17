@@ -1,6 +1,6 @@
 # Ego Lite research scripts (tested 27 Oct 2026, ego lite 0.6.1.13, ego-browser guide v2.1.0)
 
-Run on his Mac: `export PATH="$HOME/.local/bin:$PATH"`, then `ego-browser nodejs <<'EOF' ... EOF`. Each run is a new process: the Space and its page labels persist, variables do not. Resume a Space with `await taskSpace(<id>)`. Absolute paths only.
+Run on his Mac: `export PATH="$HOME/.local/bin:$PATH"`, then `ego-browser nodejs <<'EOF' ... EOF`. Each run is a new process: the Space and its page labels persist, variables do not. Resume a Space with `await useTaskSpace(<id>)`, make a new one with `createTaskSpace(<name>)` (helper 0.6.5+, the old `taskSpace` is deprecated). Absolute paths only.
 
 ## Contents
 0. Which route per site
@@ -19,7 +19,8 @@ Tested 27 Oct 2026: YouTube, Reddit, X, Instagram search and read; Perplexity De
 | Web search, a normal page | the search tool, Exa `web_search_exa` and `web_fetch_exa` (free credit only) |
 | A page that comes back empty or blocked | Ego: `goto`, then `evaluate` the main text |
 | YouTube | Ego: `youtube.com/results?search_query=<words>`, frames at any time. Words: `yt-dlp` subtitles (Ego cannot fetch captions) |
-| Reddit | Ego: `old.reddit.com/r/<sub>/search?q=<words>&restrict_sr=on&sort=top&t=year`. A whole post: the old.reddit thread page (section 3). The `.json` routes return 403 (tested 14 Nov 2026) |
+| Reddit | Ego: `old.reddit.com/r/<sub>/search?q=<words>&restrict_sr=on&sort=top&t=year`. All of Reddit: `old.reddit.com/search?q="<words>"&sort=relevance&t=month`, never `sort=top` there (memes, tested 11 Dec 2026). A whole post: the old.reddit thread page (section 3). The `.json` routes return 403 (tested 14 Nov 2026) |
+| Reddit with no Ego (a helper, a cloud session, Ego closed) | Arctic Shift archive, free, no key: `curl -s "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=<sub>&title=<word>&limit=25"`, a thread `.../api/comments/tree?link_id=<post id>&limit=9999`. About 2.5 s a call, 48 of 53 comments. Scores freeze when it captures a post, so never rank new posts by its score. Comments land 1 to 7 hours late, calls time out under load ("slow down"), and it may break before Reddit ends its public API in March 2027 (11 Dec 2026). Exa cannot open Reddit (tested). Reddit's own API and reddit-mcp-buddy need a Reddit-approved app, and Reddit closed new requests on 31 Oct 2026 (Reddit r/redditdev 1wubcvf): not tested |
 | X | Ego: `x.com/search?q=<words>&f=top`, posts are `[data-testid="tweetText"]` |
 | Instagram | Ego: `instagram.com/explore/tags/<tag>/`. A post's video: `yt-dlp`; for a project file, `llllloc:task-files-organize` download rule |
 | Cosmos save marked carousel | curl gives slide 1 only: open the save in Ego and read every slide before a verdict (23 Nov 2026) |
@@ -30,7 +31,7 @@ Tested 27 Oct 2026: YouTube, Reddit, X, Instagram search and read; Perplexity De
 
 ## 1. Open a Space
 ```js
-const task = await taskSpace("<question in a few words>"); console.log("space", task.spaceId);
+const task = await createTaskSpace("<question in a few words>"); console.log("space", task.spaceId);
 const page = task.page("p1");
 ```
 

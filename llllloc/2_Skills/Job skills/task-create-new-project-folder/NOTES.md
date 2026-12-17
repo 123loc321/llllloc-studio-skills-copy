@@ -2,3 +2,5 @@
 - 2026-12-01: brain copy of the master (Video.zip), refreshed on every new project, used when a Mac has no master. Zip because the Drive backup drops empty folders and color tags.
 - 2026-12-01: V2, his ask. Figma part and figma_folder.py (Ego Lite clicks, Create > Folder). Tested live: folder made, nested folder made by the script, file placed by projectId, EXISTS on a second run. Traps: advert box over the page (Escape), preview tiles look like folders (read role=group only), dialog location loads late (wait).
 - 2026-12-01: V3, his ask. EVERY APP: one three-level pattern, NEW APP steps, app-homes.md (Figma steps moved there, plus Magnific, RunningHub, ComfyUI, Atlas). Read live: Magnific loc folders, RunningHub folders and the New Folder box (cancelled), Comfy panel list. Magnific folders_create and the RunningHub Confirm click: tested the same day on his yes, both seen in a list after. No step changed.
+2026-12-12 | app-homes Atlas row now Atlas_Rust lib.create (12 Dec 2026)
+- 14 Dec 2026: ego helper names createTaskSpace and useTaskSpace (taskSpace deprecated).

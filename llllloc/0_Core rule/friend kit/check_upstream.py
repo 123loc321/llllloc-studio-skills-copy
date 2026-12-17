@@ -9,9 +9,9 @@ and choose for themselves whether to adapt the new updates to their own workflow
   python3 -I check_upstream.py --take <upstream path>  take one file as Loc has it now (your old copy goes to Old/)
 
 Two places are checked:
-1. GitHub 123loc321/llllloc-skills (skills, core rule, hooks): every commit, every changed file, and whether you
+1. GitHub 123loc321/llllloc-studio-skills-copy (skills, core rule, hooks): every commit, every changed file, and whether you
    changed your own copy of that file (then merge by hand) or not (then --take is safe).
-2. The Drive folder *llllloc_System_Template, when Google Drive for desktop shows it on this Mac (MINE.json
+2. The Drive folder Claude-copy, when Google Drive for desktop shows it on this Mac (MINE.json
    "drive_template"): new, changed and removed files outside the plugin, by size and date.
 """
 import datetime, json, os, shutil, subprocess, sys
@@ -23,7 +23,7 @@ from make_it_mine import mapper  # noqa: E402
 
 MINE = json.load(open(os.path.join(KIT, "MINE.json"))) if os.path.isfile(os.path.join(KIT, "MINE.json")) else {}
 PREFIX = MINE.get("prefix", "llllloc")
-URL = MINE.get("upstream", "https://github.com/123loc321/llllloc-skills.git")
+URL = MINE.get("upstream", "https://github.com/123loc321/llllloc-studio-skills-copy.git")
 HOME_DIR = os.path.expanduser(f"~/Library/Application Support/{PREFIX}/upstream")
 CLONE, STATE = os.path.join(HOME_DIR, "repo"), os.path.join(HOME_DIR, "state.json")
 swap = mapper(PREFIX, MINE.get("github_user", "")) if MINE else (lambda t: t)

@@ -25,3 +25,8 @@ llllloc:task-workflow-update is now llllloc:task-workflow-best-practices (the ro
 - 261203 outside-own-names b: removed my line that made his install ask the yes after a scan; daily copy holds new runnable files.
 - 261203 outside-move: outside skills now live in llllloc/2_Skills/Outside plugins/ as plugins of llllloc-brain (GitHub, every Mac); old outside-plugins local marketplace retired.
 - 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.
+- 9 Dec 2026: llllloc:task-judge retired (his words: remove this skill); points to the taste judge in llllloc:task-design. Old copy: Old/261209_before_judge-retire.
+
+- 2026-12-11 section 4 SPLIT moved to llllloc:task-split; description no longer names SPLIT
+- 2026-12-14: loads on every ask, not once per thread (his words: skills skipped on follow-ups).
+- 17 Dec 2026: shared copy names: Drive Claude-copy, repo/marketplace llllloc-studio-skills-copy, PART B automatic (his words).

@@ -42,7 +42,7 @@ For YouTube videos of 6 minutes and up.
 - **Review or comparison:** name the winner's reason early, then prove it.
 
 ## RULES
-- Short lines. Why: short form rewards many ideas in few words. Check: the average line is short enough to say in one breath.
+- Short lines, but full sentences, never a chain of fragments (15 Dec 2026, his words). Why: short form rewards many ideas in few words. Check: the average line is short enough to say in one breath.
 - The 10-year-old test on every important line. Why: a line that needs a second listen is lost. Check: no term stays unexplained.
 - One idea per line. Check: no line carries two claims.
 

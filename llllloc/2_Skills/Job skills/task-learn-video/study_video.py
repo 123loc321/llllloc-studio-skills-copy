@@ -320,6 +320,7 @@ def cmd_study(a):
     info = fetch_info(a.src, a.out, a.cookies); duration = float(info.get("duration") or 0)
     log(f"title: {info.get('title')} | {mmss(duration)} | chapters: {len(info.get('chapters') or [])} | manual subs: {list((info.get('subtitles') or {}).keys())[:6]}")
     video = fetch_video(a.src, a.out, a.height, a.cookies)
+    a.lang = a.lang or (info.get("language") or "en").split("-")[0]  # 13 Dec 2026, from video-to-skill: the video's own language, never English captions machine-translated from it
     cues, ckind = ([], "none") if a.whisper else fetch_captions(a.src, info, a.out, a.lang, a.cookies)
     if not cues: cues, ckind = whisper_fallback(video, a.out, info, a.lang)
     if not cues: failed.append(f"no speech text: {ckind}")
@@ -364,7 +365,7 @@ def cmd_check(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("study"); s.add_argument("src"); s.add_argument("--out", required=True); s.add_argument("--lang", default="en")
+    s = sub.add_parser("study"); s.add_argument("src"); s.add_argument("--out", required=True); s.add_argument("--lang", default=None, help="caption language; default: the video's own language, else en")
     s.add_argument("--height", type=int, default=1080); s.add_argument("--max-frames", type=int, default=240); s.add_argument("--floor", type=int, default=FLOOR_DEFAULT)
     s.add_argument("--cookies", default=None, help="browser for yt-dlp cookies, only after a bot check: opera"); s.add_argument("--whisper", action="store_true", help="skip captions, transcribe with whisper")
     s.add_argument("--words", default=None, help="a text file of app words (node and setting names) for the text reader"); s.set_defaults(fn=cmd_study)

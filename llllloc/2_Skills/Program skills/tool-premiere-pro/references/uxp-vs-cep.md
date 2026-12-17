@@ -1,6 +1,6 @@
 # UXP or CEP: which Premiere bridge for which job (tested 7 Dec 2026)
 
-Contents: 1 Setup. 2 The verdict table (reads). 3 Rules. 4 Write tests on a scratch project. 5 Not tested yet.
+Contents: 1 Setup. 2 The verdict table (reads). 3 Rules. 4 Write tests on a scratch project. 5 Not tested yet. 6 Three-way: py-premiere beside UXP and CEP.
 
 Tested live, read-only, on premiere-pro-mcp 1.32.0 (npm server), Premiere 2027 27.0.0, both bridges connected. His words, 7 Dec 2026: "any of them is better, faster, more efficient, more accurate, more reliable, more complete than the one we are using now ... let's prioritize use them".
 
@@ -56,3 +56,19 @@ A py-premiere project with two ffmpeg test clips, opened beside his a client pro
 - AI and slow: transcribe_clip_uxp, scene and object-mask detection. Transcript read and search: no clip with a transcript yet.
 - Edits not tried: ripple delete, split edit, slide, duplicate_track_item, subclip, proxies, growing media, colour conformance, sequence settings, work area.
 - Never on his machine without his word: manage_app_preferences_uxp (it changes Premiere for every project).
+
+## 6 Three-way: py-premiere beside UXP and CEP (7 Dec 2026, his words: "do this")
+Tested on a copy of his saved a client .prproj (file hash unchanged before and after). The saved file was from 11:49 and had no V3.7: that sequence was unsaved work, visible only to UXP and CEP.
+
+| Job | Winner | What was seen |
+|---|---|---|
+| Anything not saved yet (the sequence he is cutting now, edits since the last save) | UXP or CEP (sections 2 and 4) | py-premiere sees only the saved file: V3.7 did not exist for it |
+| A sequence that is not active, speeds, disabled clips | UXP when the project is open in Premiere (unsaved work counts); py-premiere for a project file not open (skill 0b) | V3.6 from py-premiere matched UXP live to the frame: same 9 V1 clips, speeds 1.77, 0.8, 1.33, 20 clips off |
+| The whole bin tree with colour labels | UXP (project open), py-premiere (file not open) | py-premiere: all 372 items with labels in 0.09 s. UXP: one call, up to 512 items (my test asked for 60) |
+| Caption text and times | py-premiere | The only tool that reads caption text (1,990 cues on a client). UXP counts caption tracks only, CEP reads none |
+| Many projects at once, or Premiere closed or busy | py-premiere | 206 projects in 18 s earlier today |
+| Effect values that were never changed (default Motion, Opacity) | CEP | py-premiere does not store untouched defaults (V3 clip showed no components) |
+| Writes in a closed file (markers, bins, labels, imports across files) | py-premiere | Next version file, never over the original (skill 0b) |
+| Writes in the open project | UXP or CEP per section 4 | py-premiere never writes a file Premiere has open |
+
+Speed, read: py-premiere parsed the whole project and answered every question above in 0.09 s. UXP and CEP speed per tool was not measured (section 3); they see the live state.

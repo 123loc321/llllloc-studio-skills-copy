@@ -24,3 +24,13 @@ REACH rewritten: Ego Lite on his Mac replaces the Opera connector, OpenCLI and A
 - 2026-11-23: Agent-Reach base tree 4a13d90 to f3f8bb1 seen, nothing to fold: its skill now checks for a mounted Agent Reach MCP before its local route; this skill uses neither (Ego Lite REACH since 27 Oct 2026).
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 6 Dec 2026: The four Perplexity steps moved word for word into PERPLEXITY-RESEARCH-METHOD.md, THE FOUR STEPS (16,496 to 15,740 characters; workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
+2026-12-11 | ego-reach.md | Reddit row: sitewide search uses sort=relevance; new row: Arctic Shift archive when Ego is not there; Exa, Reddit API, reddit-mcp-buddy marked as not working (his ok, 11 Dec 2026)
+2026-12-11 | ego-reach.md | Arctic Shift row: frozen scores, 1-7 h comment lag, timeouts, may break before March 2027; Reddit API and reddit-mcp-buddy reworded to 'need an approved app, not tested' (advisor check)
+- 2026-12-14: deep-research named in full, anthropic-skills:deep-research (router gap fix).
+- 2026-12-14: TOOL HUNT section (his words, update overall rule) + research-prompt.md holds his prompt word for word.
+- 2026-12-14: skills first in TOOL HUNT (his words: especially skill); four old dates in the opening line moved here (23 Sep, 27 Sep, 28 Sep, 14 Oct 2026) to stay under 16,500.
+- 2026-12-14: his correction: not skills first, just never forget skills; install and test, then recommend keep or drop, joins the workflow only on his yes.
+- 14 Dec 2026: ego helper names createTaskSpace and useTaskSpace (taskSpace deprecated).
+- 2026-12-14: research ask never answered with not run; hook gate (5 web reads or a helper or Ego). Cut 3 long quotes of his older words (kept in Your words.md).
+- 2026-12-14: moved to here: HELPERS rules 3 and 6 to 9 came from a 14 Nov 2026 run that took 25 min.
+- 14 Dec 2026 (his words: "most of my work is non commercial ... use non commercial tools if available"): non-commercial licences are allowed; the rule lives in task-research TOOL HUNT.

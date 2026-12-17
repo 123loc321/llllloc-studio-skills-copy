@@ -13,3 +13,4 @@
 - 1 Nov 2026 round 97: lessons of a client (patch render, import from Illustrator, suggest nested sessions, previous round notes).
 
 - 2 Dec 2026: rule 6 now names the round fields, the chip switcher, the hide button and rebake_page.py (Review Studio V2.18).
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

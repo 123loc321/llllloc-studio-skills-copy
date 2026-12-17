@@ -3,3 +3,4 @@
 - v2 4 Dec 2026: Claude uploads and publishes itself in Ego Lite (zip to Create project / Create deployment), checks the live link, saves it; his words "you have my permissions to upload publish everything yourself, full automation". Lock steps stay his.
 - v3 4 Dec 2026: STEP 3 uploads with Wrangler (installed and signed in on his yes "set up both"), Ego Lite stays the backup; cloudflare-api connector for account checks.
 - v4 4 Dec 2026: every site gets the shared password gate (password-gate/_worker.js + Pages secret from ~/.config/llllloc/site-password, value never in the repo); new sites need --force on create; his words "all the published website will always come with a password to enter".
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

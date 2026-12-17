@@ -45,6 +45,7 @@ Copy into the status checklist and tick:
 - [ ] 6 Check by eye: flip at playback speed, full screen. Fails: back to step 4 or 5
 - [ ] 7 Check by tool: the scope numbers of every shot within the targets (method.md section 9). Fails: back to 5
 - [ ] 8 LUT baked and proved against ffmpeg lut3d (method.md section 8), or "no LUT asked"
+- [ ] 9 `llllloc:judge-colour` before he sees it. A FAIL: back to 5
 - [ ] 9 Grade plan written to the job's *_CLAUDE/2_Research/GRADE-PLAN_<name>.md
 ```
 

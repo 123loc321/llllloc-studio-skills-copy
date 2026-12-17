@@ -5,3 +5,4 @@
 - 30 Oct 2026 (round 80): skills also go out as file cards; tested Code tab facts; core V31 wording.
 
 - 261110: the old `.skill` file delivery line now names commit and push (workflow update, his yes).
+- 8 Dec 2026: every path, a folder too, comes with a file card; Show in Finder opens Path Finder.

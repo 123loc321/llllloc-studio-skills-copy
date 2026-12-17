@@ -29,14 +29,21 @@ Sizes are from 5 Nov 2026. Measure again every run.
 | Installers of installed apps | `~/Downloads/*.dmg`, `*.zip`, BorisFX, Capture One | 8 GB | Check the app is in `/Applications`. Downloads only, never a job folder |
 | `_DELETE` folders outside client jobs | `CODE/**/_DELETE`, `~/Desktop/Claude/**/_DELETE`, `~/Downloads/_DELETE`, `~/Desktop/Scheduled tasks_*/*/_DELETE`, `~/Movies/MOTION/_DELETE` | 13 GB | Contents only. Never a client job's `_DELETE` |
 | Code build output | `CODE/Apps/*/source/build`, `src-tauri/target`, `.build` | 7 GB | Rebuilt by the next build |
-| Old installers of his apps | `CODE/Apps/MOTION App/_CLAUDE/4_Builds/Old/MOTION-V0.<old>-INSTALLER*` | 4 GB | Keep the newest two. Never Phosphene, SuperIsland, Rclone UI or COTABBY restore points |
+| Old builds of his apps | `CODE/**/_CLAUDE/4_Builds/Old` | 8.5 GB (9 Dec 2026) | GitHub release first (SKILL rule 8), then Trash. An app running from there stays (stop it first if he wants it gone) |
 | Old Claude temp | `/private/tmp/claude-<uid>/<project>/<session>` | 18 GB | Only folders with nothing changed in 1 day. Never this session's |
 | Apps not installed any more | `~/Library/Application Support/<App>` (Spotify, dolphin_anty) | 1.2 GB | `ls /Applications` and `list_apps` first |
+| Brain `_DELETE` bins (outside a running plan) | `~/Desktop/Claude/**/_DELETE/*` | 0.1 GB (14 Dec 2026) | `brain_scan.py` row SAFE: nothing live names it |
+| Test payload of a finished plan | `llllloc_workflow/3_Plans/<plan>/work`, `lanes/*/work`, venvs | 11 GB real in one plan (14 Dec 2026) | Only when no session works there; the plan notes stay |
 | Fonts (Removed), `.thumbnails` | `~/Library/Fonts (Removed)`, `~/.thumbnails` | 1 GB | |
 
 ## HIS CALL (ask first)
 | What | Path | Size | Who uses it |
 |---|---|---|---|
+| Lesson source videos | `llllloc/4_Lessons/**/Videos/*/video.mp4` | 0.6 GB | The lesson card keeps frames and notes; the YouTube id is in the folder name |
+| Handoff relay attachments | `llllloc_workflow/0_Handoffs/_To projects/*_files` | 0.2 GB | A relay to a job may still need them |
+| His Desktop libraries: scanned, sizes shown, never offered as SAFE | `MY STUFF` (AE, SFX, Blender, PR assets, 90 GB real), `AT WORK`, `Library` (books, manga, Atlas), `MY TEMPLATE`, `Giay to dang ky tam tru` (papers), `Prompt decks` | | His own material: only he decides |
+| Atlas_Rust test lanes and samples | `CODE/Apps/ATLAS-RS/_CLAUDE/lanes`, `_CLAUDE/8_Samples` | 17 + 13 GiB real (14 Dec 2026) | WAIT while `backfill.py` runs from `lanes/ai/tests` |
+| Dated one-off Desktop folders | `~/Desktop/Skills to upload_*`, `~/Desktop/llllloc-MIGRATION-PACK_*` | 0.04 GB | Old skill-upload and migration rounds; skills ship by GitHub now |
 | Finished jobs on the Desktop | `~/Desktop/PERSONAL PROJECT/*/*` | 355 GB | A MOVE to an archive drive, never a delete: `llllloc:task-files-organize`, on his word. He skipped it on 5 Nov 2026 |
 | Unreal Engine | `/Users/Shared/Epic Games/UE_<ver>` | 43 GB | Unreal connector. Removed 5 Nov 2026 |
 | SELECTS previews | `~/Library/Application Support/SELECTS/Previews` | 28 GB | SELECTS rebuilds them slowly. Removed 5 Nov 2026 |
@@ -52,9 +59,10 @@ Sizes are from 5 Nov 2026. Measure again every run.
 ## KEEP (never offer)
 - Everything inside a client project folder (TOP RULE 3): `OLD VERSIONS` renders, job media, final renders, a job's `_DELETE` folders (his edit may still use them, he empties them himself), unpacked zips. Report their sizes as info only.
 - `~/.cache/whisper` (subtitle pipeline), Cotabby `LlamaRuntime` models, Comet (the comet-bridge connector uses it), Xcode (his app builds), Ego Lite data.
-- `4_Builds/Old` of Phosphene, SuperIsland, Rclone UI, COTABBY: restore points.
+- `4_Builds/Old` items whose GitHub upload failed or that hold settings copies (DATA-KEPT): restore points. Phosphene was removed 14 Dec 2026.
 - Cookies, Keychains, Mail, Messages, `~/Library/Containers` of apps in use, anything under `/System` or `/private/var/db`.
 - `~/.claude` (Claude Code cleans it by `cleanupPeriodDays`), the brain folder.
+- EffectCraft: `~/.local/bin/effectcraft-cli` and `~/Library/Caches/EffectCraft` (his pick 14 Dec 2026: "keep"; the AE bake-off said pilot it).
 - `~/Desktop/Path_Finder_26_1_10_TNT.iso` (29 MB): never offer, never move (TOP RULE 7, his words 21 Nov 2026).
 - Third-party plugins, presets and scripts left in an old Adobe app folder after its uninstall (`/Applications/Adobe After Effects 2026/Plug-ins`, `Presets`, `Scripts`: Deep Glow, Topaz, Newton, Video Copilot, 1.1 GB): never offer, never move (his words 22 Nov 2026: "keep all the plugins"). The 2027 app does not have them.
 

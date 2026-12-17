@@ -46,7 +46,7 @@ His bin tree is the same in AE, Premiere, Cavalry, DaVinci and FilmCraft: `lllll
 
 ## VERSIONS
 
-1. The first write of a change round: `scripts/fc_sort.py archive <Video>_FC_V<n>`. It copies the sequence (`project.select`, `edit.duplicate`), names the copy `<Video>_FC_V<n>`, moves it to `**_EXPORT/<Video>/OLD VERSIONS/V<n>/`, and renames the working one to the next number (`V1` to `V1.1`).
+1. The first write of a change round: `scripts/fc_sort.py archive <Video>_FC_V<n>`. It copies the sequence (`project.select`, `edit.duplicate`), names the copy `<Video>_FC_V<n>`, moves it to `**_EXPORT/<Video>/OLD VERSIONS/V<n>/`, and renames the working one to the next number (`V1` to `V1.1`, `V1.9` to `V1.10`, `llllloc:task-files-organize` THE VERSION COUNT).
 2. Edit only the working one. Check: each `<Video>` bin holds one working sequence. If the check fails, return to step 1.
 
 ## COMMANDS (tested 26 Oct 2026)

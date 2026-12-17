@@ -18,11 +18,11 @@ The skills work best inside the llllloc folder, which holds the rules, an empty 
 In a Claude Code session, type these two lines one after the other:
 
 ```
-/plugin marketplace add https://github.com/123loc321/llllloc-skills.git
-/plugin install llllloc@llllloc-skills
+/plugin marketplace add https://github.com/123loc321/llllloc-studio-skills-copy.git
+/plugin install llllloc@llllloc-studio-skills-copy
 ```
 
-Then open `/plugin`, go to Marketplaces, pick `llllloc-skills` and turn on auto-update.
+Then open `/plugin`, go to Marketplaces, pick `llllloc-studio-skills-copy` and turn on auto-update.
 You need no GitHub account: the repo is public.
 
 ## Good to know

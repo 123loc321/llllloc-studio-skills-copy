@@ -12,7 +12,7 @@ STEPS
 3. Check the JSON before Mode 2: it must hold a `words` list inside each segment. No `words`: the run had no `--word_timestamps True`. Say so and give the command again.
 
 SETUP, only when the command fails or the Mac is new
-- `whisper: command not found`: ask first, then put `uv run --with openai-whisper` before the command (29 Oct 2026).
+- `whisper: command not found`: ask first, then put `uv run --with openai-whisper==20250625` before the command (pinned 14 Dec 2026) (29 Oct 2026).
 - `ffmpeg` missing: `brew install ffmpeg`
 - First run of a model downloads it once. `large-v3` is about 3 GB.
 - A video file works as it is. Whisper reads the audio track through ffmpeg.

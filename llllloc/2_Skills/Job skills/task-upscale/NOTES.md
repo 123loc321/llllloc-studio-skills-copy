@@ -5,3 +5,4 @@
 - 2026-11-14 23:38: fix_area.py added (step 4b): a text or logo area from the original, turned upright, enlarged alone and masked onto the upscale. Tested on the beanie label (ESTABLISHED 1994 restored, 2 credits). Rule 4 reworded: raw upscale kept, the fix is a second file.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

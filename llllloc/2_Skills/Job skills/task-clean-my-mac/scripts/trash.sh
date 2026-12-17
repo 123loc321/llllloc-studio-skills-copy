@@ -2,10 +2,11 @@
 # Moves every path in a list file to the Trash, so each can be put back.
 # Usage: bash trash.sh <list file, one full path per line>
 # Never deletes for good. Root-owned items open a Mac password box: he types it.
-# Refuses client project folders, renders and restore points. CODE and the brain folder are allowed (his words 5 Nov 2026).
+# Refuses client project folders, renders and anything running now. CODE and the brain folder are allowed (his words 5 Nov 2026).
 L="$1"
 [ -f "$L" ] || { echo "List file not found: $L"; exit 1; }
 H="$HOME"
+PROCS="$(ps -axo command=)"  # read once, before any grep, so grep never matches itself
 GO="$(mktemp -t trashgo)"; : > "$GO"; refused=0; links=0
 while IFS= read -r p; do
   [ -z "$p" ] && continue
@@ -16,12 +17,16 @@ while IFS= read -r p; do
     refused=$((refused+1)); echo "REFUSED (his keep file, Path_Finder ISO): $p"; continue
   fi
   case "$p" in
-    *"/OLD VERSIONS"*|*"/4_RENDERS/"*|*"/Phosphene/_CLAUDE/4_Builds/Old"*|*"/SuperIsland/_CLAUDE/4_Builds/Old"*|*"/Rclone UI/_CLAUDE/4_Builds/Old"*|*"/COTABBY/_CLAUDE/4_Builds/Old"*)
-      refused=$((refused+1)); echo "REFUSED (render or restore point): $p"; continue ;;
+    *"/OLD VERSIONS"*|*"/4_RENDERS/"*)
+      refused=$((refused+1)); echo "REFUSED (render): $p"; continue ;;
     "$H/Desktop/PERSONAL PROJECT/CODE/"*|"$H/Desktop/Claude/"*) ;;
     "$H/Desktop/PERSONAL PROJECT/"*|/Volumes/*)
       refused=$((refused+1)); echo "REFUSED (client project folder): $p"; continue ;;
   esac
+  # An app or file still running from this path stays (SKILL rule 8, 9 Dec 2026)
+  if printf '%s\n' "$PROCS" | grep -qF -- "$p/" || printf '%s\n' "$PROCS" | grep -qxF -- "$p"; then
+    refused=$((refused+1)); echo "REFUSED (running now): $p"; continue
+  fi
   if [ -L "$p" ]; then
     # Finder would follow the link and trash its target: move the link itself
     t="$H/.Trash/$(basename "$p") link $(date +%H.%M.%S)"

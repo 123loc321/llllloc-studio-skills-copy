@@ -39,7 +39,7 @@ Copy this checklist into the work and tick it.
 - [ ] 4 Openings
 - [ ] 5 Hook gate
 - [ ] 6 Body
-- [ ] 7 Critique
+- [ ] 7 Judge
 - [ ] 8 Anti-AI pass and timing
 - [ ] 9 Deliver
 ```
@@ -50,7 +50,7 @@ Copy this checklist into the work and tick it.
 4. **Openings.** Write 3 to 6 openings, each a different hook type, each as a frame timeline ([hooks.md](hooks.md)).
 5. **Hook gate.** Run the 8-point check in [hooks.md](hooks.md) on each opening. A miss: rewrite that opening and check it again. Pick the strongest and give one line on why.
 6. **Body.** Write it with [body.md](body.md): every spoken line has its own visual.
-7. **Critique.** Score it with [critique.md](critique.md). A 0 on Clarity, Proof, Payoff, or Voice and making stops the script: go back to step 4 or 6.
+7. **Judge.** `llllloc:judge-words` checks the script ([critique.md](critique.md) is its eye pass).
 8. **Anti-AI pass and timing.** Run [slop.md](slop.md). Time the voice-over: count the words at the sheet's talk rate, or at about 3.5 words per second for fast creator talk (School of Motion Shorts measured 3.6 to 3.7, 24 Nov 2026) and 2.5 for a calm brand voice. Add every silent beat in the script and about 10% for breaths. Mark the time as counted, not read aloud. Over the target length: cut lines, never speed up the read. Well under it: never pad with words. Fill with motion beats that show proof, or offer a shorter cut.
 9. **Deliver.** OUTPUT below.
 

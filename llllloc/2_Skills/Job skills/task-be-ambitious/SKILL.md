@@ -12,7 +12,7 @@ Built from `github.com/robonuggets/be-ambitious` (MIT, RoboNuggets), from Felix 
 1. **Better, not bigger.** Raise the goal, the standard or the points of view. Never the number of files, features or side jobs. A suggestion that makes the job larger without making it better is dropped.
 2. **A bigger idea is offered, never built.** Altitude may say "a 3D walk-through would win this pitch, not slides". That is a new deliverable. Offer it in one line and build only on his yes (core rule 6). The same for anything that costs money, sends or deletes (core rule 2). Ambition raises the standard, not the permissions.
 3. **Methods, not voice.** Bring in a field by doing what its experts do, with their tools. Writing in their style is role play: the text gets strange and the work stays the same.
-4. **An outside check decides (Oct 2026, re-check at the next workflow update).** Never grade your own work, and never send a helper only to re-read it (Anthropic's Opus 5 guide). The check is a tool run: a frame beside the Figma frame, a render at full size, a validator, a measurement, the source the work claims to follow. No such check exists: write "no outside check" in the reply. The judge skill `llllloc:task-judge` runs only on his word (18 Oct 2026, his words).
+4. **An outside check decides (Oct 2026, re-check at the next workflow update).** Never grade your own work, and never send a helper only to re-read it (Anthropic's Opus 5 guide). The check is a tool run: a frame beside the Figma frame, a render at full size, a validator, a measurement, the source the work claims to follow. No such check exists: write "no outside check" in the reply. The judge of every job is `llllloc:judge` (14 Dec 2026, his words).
 5. **The hard target is reasonable.** Aim far past the safe number and keep going when it looks impossible. On a tool or model new to him or to you, the target is a learning one: learn X and prove it, not a number (Seijts and Latham 2001). Report honestly against the check: a missed hard target with real numbers is a good result. A faked one is not (core rule 4).
 6. **Get the access, never fake it.** Name the data, folder, connector or tool the plan needs, and what is missing. Never invent a source or a result.
 
@@ -49,7 +49,7 @@ Then set the hard target (rule 5). Research for these answers runs through `llll
 
 1. **Nouns to verbs.** A trick from The Art of Innovation (Kelley and Littman). An opening title is not "a 10-second video". It is "make a festival crowd feel the place before the first word". The verbs show which fields can help.
 2. **The crew.** Up to five fields that do those verbs best, two of them to find what is wrong. For each: the real job, its method or tool. Example: a cinematographer (lens choice), a sound designer, an editor, and as red team a festival programmer.
-3. **Helpers for the crew.** Only when he said "be ambitious" or "aim higher", or on a pitch: give each field its own helper with the Agent tool, its method and its tools. A helper only reads and returns a short note (core rule 10). Helpers cost many tokens. A part he will look at and talk about is a thread, not a helper: `llllloc:project-workflow` SPLIT.
+3. **Helpers for the crew.** Only when he said "be ambitious" or "aim higher", or on a pitch: give each field its own helper with the Agent tool, its method and its tools. A helper only reads and returns a short note (core rule 10). Helpers cost many tokens. A part he will look at and talk about is a nested session, not a helper: `llllloc:task-split`.
 
 ## OUTPUT
 
@@ -58,7 +58,7 @@ No plan block in the reply (core rule 14, 18 Oct 2026). The plan lives in the st
 1. **Checklist first.** The goal behind the ask, the types used and skipped, the Depth answers in short, the hard target, the check. One line each.
 2. **Then the work**, in the same turn.
 3. **The reply** opens with the result, then the check and its numbers (or "no outside check"), then what is missing.
-4. **Ask in one line** for rule 2 (a bigger idea, money, sending, deleting) or missing access. The asked work is still done first. Only the bigger idea waits for his yes.
+4. **Ask in one line** for rule 2 (a bigger idea, money, sending, deleting) or missing access. The asked work is still done first, except a core rule 11 wait. Only the bigger idea waits for his yes.
 
 When he asked only for a better prompt, the sharper ask goes in one copyable block and the turn stops there. A prompt for an image, video or audio model goes to `llllloc:task-prompt`.
 

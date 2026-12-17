@@ -9,3 +9,7 @@
 2026-11-04 | round 103 REVERTED | his words: save it as a lesson file only, the formula may change. Lesson 4_Lessons/Prompts/Seedance/natural-acting-video.md stays; the skill is back to before.
 2026-11-27 | Section 3: CAMERA BLOCK IN EVERY VIDEO PROMPT, gear line + effect words (his pick of arm D, SF16 video test). 14,604 -> 15,714 chars.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 14 Dec 2026 tool lock: playwright pinned to 1.66.0 in references/deck.md.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.
+- 15 Dec 2026 (his words: "consider adding rule based on the thing i keep asking to fix oftenly"): one rule from his frequent fixes folded into an existing line (report: llllloc_workflow/3_Plans/2026-12-14_Judge skills/research_notes/frequent_fixes_vs_rules.md).
+- 15 Dec 2026: the two prompt rules from his frequent fixes (only what the brief names, whole in frame) were undone on his word "skip".

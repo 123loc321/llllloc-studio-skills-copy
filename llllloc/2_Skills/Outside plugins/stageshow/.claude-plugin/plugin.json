@@ -1,7 +1,0 @@
-{
-  "name": "stageshow",
-  "description": "benjitaylor/skills (MIT): faux product UI and demo animation skill. Skill folders copied 1 to 1 every day by the llllloc daily outside check; they keep their own names.",
-  "homepage": "https://github.com/benjitaylor/skills",
-  "license": "MIT",
-  "skills": "./skills/"
-}

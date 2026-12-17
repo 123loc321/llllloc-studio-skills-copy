@@ -14,3 +14,7 @@ llllloc:task-workflow-update is now llllloc:task-workflow-best-practices (the ro
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
 - 6 Dec 2026: HEALTH step 5 asks him to type /doctor prompt-audit once a month (Karpathy report proposal 2, his go 6 Dec 2026); the retired-names grep is step 4's job, two old date tags cut.
 - 6 Dec 2026: HEALTH steps 1 to 10 moved word for word to health-steps.md (16,496 to about 14,450 characters); router hook line now names the plugin; two BEST PRACTICE lines added (shadowing, test band); HEALTH step 5 runs shadow_check.py (workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
+
+- 2026-12-11 BEST PRACTICE: review 11 Dec 2026 (split task), 3 lines; SPLIT pointer -> task-split
+- 2026-12-11 BEST PRACTICE split line corrected by the pilot: no Allow click on his Mac; next wave by message to an idle lane, card last.
+- 261217 marketplace renamed llllloc-brain to llllloc-studio-skills (his pick).

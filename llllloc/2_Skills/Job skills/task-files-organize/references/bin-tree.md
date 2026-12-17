@@ -40,7 +40,7 @@ Source of the tree: DEFTREE in his SORT panel (`CODE/PR Plugin/SORT/SORT-V<newes
 ## Versions, every app
 
 1. The first call of a change round archives what he saw. The copy goes to `**_EXPORT/<Video>/OLD VERSIONS/<version>/`, named `<Video>_<APP>_V<n>`.
-2. The working one takes the next number: `V1` becomes `V1.1`, then `V1.2`. Edit only the working one.
+2. The working one takes the next number: `V1` becomes `V1.1`, then `V1.2` ... `V1.10`; V2 only from client feedback (`llllloc:task-files-organize` THE VERSION COUNT). Edit only the working one.
 3. How each app makes the copy: AE and Cavalry, their skill's VERSIONS section (AE copies the whole precomp tree). Premiere, `create_sequence_checkpoint` or `duplicate_sequence`, then rename and move. DaVinci, duplicate the timeline. FilmCraft, `fc_sort.py archive` (`llllloc:tool-filmcraft` VERSIONS).
 4. Check: each `<Video>` bin holds one working item, and every older one sits in `OLD VERSIONS/<version>/`.
 

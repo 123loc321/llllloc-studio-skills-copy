@@ -1,5 +1,5 @@
 {
-  "name": "llllloc-skills",
+  "name": "llllloc-studio-skills-copy",
   "description": "The llllloc skills of Loc's video, motion and design studio, shared with friends. Read-only copy, refreshed weekly.",
   "owner": {
     "name": "Loc Bui"
@@ -14,6 +14,17 @@
         "./llllloc/2_Skills/Workflow skills/end",
         "./llllloc/2_Skills/Workflow skills/end-plugin-log",
         "./llllloc/2_Skills/Job skills/fundamental",
+        "./llllloc/2_Skills/Judge skills/judge",
+        "./llllloc/2_Skills/Judge skills/judge-code",
+        "./llllloc/2_Skills/Judge skills/judge-colour",
+        "./llllloc/2_Skills/Judge skills/judge-delivery",
+        "./llllloc/2_Skills/Judge skills/judge-design",
+        "./llllloc/2_Skills/Judge skills/judge-edit",
+        "./llllloc/2_Skills/Judge skills/judge-image",
+        "./llllloc/2_Skills/Judge skills/judge-motion",
+        "./llllloc/2_Skills/Judge skills/judge-prompt",
+        "./llllloc/2_Skills/Judge skills/judge-sound",
+        "./llllloc/2_Skills/Judge skills/judge-words",
         "./llllloc/2_Skills/Rule skills/project-code",
         "./llllloc/2_Skills/Rule skills/project-creatives",
         "./llllloc/2_Skills/Rule skills/project-workflow",
@@ -41,29 +52,34 @@
         "./llllloc/2_Skills/Job skills/task-design-system",
         "./llllloc/2_Skills/Job skills/task-files-organize",
         "./llllloc/2_Skills/Job skills/task-fix-wifi",
-        "./llllloc/2_Skills/Job skills/task-judge",
         "./llllloc/2_Skills/Workflow skills/task-learn",
         "./llllloc/2_Skills/Job skills/task-learn-video",
         "./llllloc/2_Skills/Job skills/task-motion",
         "./llllloc/2_Skills/Job skills/task-plugin-builder",
         "./llllloc/2_Skills/Job skills/task-prompt",
         "./llllloc/2_Skills/Job skills/task-rea",
+        "./llllloc/2_Skills/Job skills/task-rea-motion",
         "./llllloc/2_Skills/Job skills/task-render-preview",
         "./llllloc/2_Skills/Job skills/task-research",
         "./llllloc/2_Skills/Job skills/task-retopology",
+        "./llllloc/2_Skills/Job skills/task-rust-app",
         "./llllloc/2_Skills/Job skills/task-script-en",
         "./llllloc/2_Skills/Job skills/task-script-vn",
         "./llllloc/2_Skills/Rule skills/task-sending-files",
         "./llllloc/2_Skills/Job skills/task-sharpen-prompt",
         "./llllloc/2_Skills/Workflow skills/task-skill-creator",
         "./llllloc/2_Skills/Job skills/task-sound-design",
+        "./llllloc/2_Skills/Workflow skills/task-split",
+        "./llllloc/2_Skills/Job skills/task-stock-sourcing",
         "./llllloc/2_Skills/Job skills/task-upscale",
+        "./llllloc/2_Skills/Job skills/task-video-key",
         "./llllloc/2_Skills/Job skills/task-vo-to-srt-subtitle",
         "./llllloc/2_Skills/Job skills/task-web-publish",
         "./llllloc/2_Skills/Workflow skills/task-workflow-best-practices",
         "./llllloc/2_Skills/Workflow skills/task-workflow-update",
         "./llllloc/2_Skills/Program skills/tool-after-effects",
         "./llllloc/2_Skills/Program skills/tool-agent-desktop",
+        "./llllloc/2_Skills/Program skills/tool-atlas",
         "./llllloc/2_Skills/Program skills/tool-blender",
         "./llllloc/2_Skills/Program skills/tool-capture-one",
         "./llllloc/2_Skills/Program skills/tool-cavalry",
@@ -107,6 +123,11 @@
               {
                 "type": "command",
                 "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/llllloc/0_Core rule/hooks/llllloc_hooks.py\" core-rule",
+                "timeout": 10
+              },
+              {
+                "type": "command",
+                "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/llllloc/0_Core rule/hooks/llllloc_hooks.py\" atlas-feed",
                 "timeout": 10
               }
             ]
@@ -192,22 +213,38 @@
     {
       "name": "impeccable",
       "source": "./llllloc/2_Skills/Outside plugins/impeccable",
-      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/impeccable/.claude-plugin/plugin.json)"
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/impeccable/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "skills": "./skills/",
+      "strict": false
     },
     {
       "name": "ponytail",
       "source": "./llllloc/2_Skills/Outside plugins/ponytail",
-      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/ponytail/.claude-plugin/plugin.json)"
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/ponytail/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
     },
     {
       "name": "agent-skills",
       "source": "./llllloc/2_Skills/Outside plugins/agent-skills",
-      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/agent-skills/.claude-plugin/plugin.json)"
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/agent-skills/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
     },
     {
       "name": "stageshow",
       "source": "./llllloc/2_Skills/Outside plugins/stageshow",
-      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/stageshow/.claude-plugin/plugin.json)"
+      "description": "Someone else's skills, copied 1 to 1 daily, own names (see llllloc/2_Skills/Outside plugins/stageshow/.claude-plugin/plugin.json)",
+      "homepage": "https://github.com/benjitaylor/skills",
+      "license": "MIT",
+      "skills": "./skills/",
+      "strict": false
     }
   ]
 }

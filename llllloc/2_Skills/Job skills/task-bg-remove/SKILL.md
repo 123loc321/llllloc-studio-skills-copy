@@ -29,7 +29,7 @@ description: Removes the background of a picture, or cuts one named part out of 
    `~/ComfyUI-Installs/loc/ComfyUI/.venv/bin/python "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/task-bg-remove/bg_remove.py" "<picture>" "<the part>" --name <short> --out "<folder>"`
    Several parts: start up to 4 at once. The last line is JSON. "run started: <id>" followed by an error means the run is paid: the same command with `--resume <id>`.
    "the cutout is empty": the words missed. Rewrite them, go back to step 2, once.
-4. Check. Put the PNG on a flat blue, beside the original, labeled, and look at hair, face, text, hands and the frame edges. Read `rebuilt_in_solid`: above 0.05 means the model drew that share of the part itself, because something hid it or it changed it. Say so and name the place. A wrong part or an extra thing: go back to step 2, once. Still wrong: deliver, and say what is wrong.
+4. Check: `llllloc:judge-image` with `--ref <picture> --spec mode=cutout` (size, alpha, halo, redrawn share). A wrong part or an extra thing: back to step 2, once. Still wrong: deliver, and say what is wrong.
 5. Deliver with `llllloc:task-sending-files`: card, path, then one line: size, seconds, dollars, what the check found.
 
 ## WHAT IT IS GOOD AND BAD AT
@@ -45,7 +45,7 @@ description: Removes the background of a picture, or cuts one named part out of 
 - Needs: Comfy Cloud PRO, the add-on `WLuLi__AlphaAnything__pytorch_lora_weights.safetensors` in his cloud model library, the `loc` ComfyUI install, and on the Mac `~/ComfyUI-Shared/models/vae/qwen_image_vae.safetensors` and `~/ComfyUI-Shared/models/alphaanything/qwen_image_edit_2511_i2rgba/`. One missing: the script names it. Get it from huggingface.co/WLuLi/AlphaAnything or Comfy-Org/Qwen-Image on his yes.
 - `comfy workflow validate` says the add-on is unknown. The run works anyway.
 - "NOT SIGNED IN": the sign-in is his (`llllloc:tool-comfyui`).
-- Licenses: code and Qwen base Apache 2.0. Never switch to its FLUX.2 add-on: non-commercial.
+- Licenses: code and Qwen base Apache 2.0. Its FLUX.2 add-on is non-commercial: allowed, used only if it tests better.
 - Research: `llllloc/5_Research cache/platforms/alphaanything.md`.
 
 ## FILES

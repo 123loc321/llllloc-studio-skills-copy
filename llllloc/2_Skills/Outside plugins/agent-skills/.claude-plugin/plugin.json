@@ -1,7 +1,0 @@
-{
-  "name": "agent-skills",
-  "description": "addyosmani/agent-skills (MIT): engineering skills, spec to ship (skills and references only). Skill folders copied 1 to 1 every day by the llllloc daily outside check; they keep their own names.",
-  "homepage": "https://github.com/addyosmani/agent-skills",
-  "license": "MIT",
-  "skills": "./skills/"
-}

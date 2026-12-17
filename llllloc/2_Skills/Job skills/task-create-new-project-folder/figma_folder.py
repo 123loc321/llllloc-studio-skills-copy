@@ -26,7 +26,7 @@ except OSError:
 JS = r"""
 const A = __ARGS__;
 const url = id => `https://www.figma.com/files/team/${A.team}/folder/${id}`;
-const task = await taskSpace(A.space); const page = task.page("p1");
+const task = await createTaskSpace(A.space); const page = task.page("p1");
 const stop = async m => { await task.finish({ keep: [] }).catch(()=>{}); console.log("STOP " + m); process.exit(0); };
 const names = () => page.evaluate(() => [...document.querySelectorAll('[role=group][aria-label*=", folder icon color:"]')]
   .map(e => e.getAttribute("aria-label").split(", folder icon color:")[0]));

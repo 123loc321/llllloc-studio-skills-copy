@@ -5,7 +5,7 @@ description: "Does the thinking before any picture: reads a client brief, writes
 
 # llllloc:task-art-direction
 
-It does one thing: turn a client ask into a clear idea before any deck, prompt or motion work starts. It does not build the slides (`llllloc:task-design`), write prompts (`llllloc:task-prompt`) or judge the work (`llllloc:task-judge`, on his word only).
+It does one thing: turn a client ask into a clear idea before any deck, prompt or motion work starts. It does not build the slides (`llllloc:task-design`), write prompts (`llllloc:task-prompt`) or judge the work (the taste judge in `llllloc:task-design`).
 
 Why it exists: when work starts at the picture, the idea is whatever comes first, and the first idea is the generic one. This step puts his choice at the start, before credits are spent.
 

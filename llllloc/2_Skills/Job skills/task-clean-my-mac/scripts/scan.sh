@@ -31,6 +31,12 @@ hdr "_DELETE FOLDERS"; { find "$H" -xdev -type d -iname "_DELETE*" -prune -not -
 hdr "OLD FOLDERS (OLD VERSIONS renders are KEEP)"; find "$H/Desktop" "$H/Documents" "$H/Movies" -type d \( -iname "OLD VERSION*" -o -iname "_Old*" -o -iname "Old" -o -iname "_OLDER" \) -prune 2>/dev/null | while read -r d; do du -sh "$d"; done | sort -rh | head -25
 hdr "INSTALLERS AND ZIPS OVER 100 MB"; find "$H" -xdev -type f \( -iname "*.dmg" -o -iname "*.pkg" -o -iname "*.zip" -o -iname "*.tar.gz" \) -size +100M -not -path "*/Library/*" -not -path "*/.Trash/*" 2>/dev/null -exec ls -l {} \; | big | sort -rh | head -25
 hdr "BIG FILES OVER 3 GB (outside Library)"; find "$H" -xdev -type f -size +3G -not -path "*/Library/*" -not -path "*/.Trash/*" 2>/dev/null -exec ls -l {} \; | big | sort -rh | head -25
+hdr "DESKTOP, EVERY FOLDER (size | newest file | name)"
+for d in "$H/Desktop"/* "$H/Desktop"/.[!.]*; do [ -e "$d" ] || continue; printf '%s | %s | %s\n' "$(du -sh "$d" 2>/dev/null | cut -f1)" "$(find "$d" -type f -not -name .DS_Store -print0 2>/dev/null | xargs -0 stat -f %Sm -t %Y-%m-%d 2>/dev/null | sort | tail -1)" "${d#$H/Desktop/}"; done
+echo "-- dated one-off folders (migration packs, upload rounds, old exports):"; ls -d "$H/Desktop"/*_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]* 2>/dev/null
+hdr "DESKTOP, SECOND LEVEL OF NON-CLIENT FOLDERS"; for d in "$H/Desktop"/*/; do case "$d" in *"PERSONAL PROJECT/"|*"/Claude/") continue;; esac; N=6 top "$d"*; done
+command -v dua >/dev/null && { echo "-- real size (APFS shared copies counted once, dua):"; for d in "$H/Desktop"/*/; do printf '%s | %s\n' "$(dua --deduplicate-apfs-clones -f bytes aggregate "$d" 2>/dev/null | tail -1 | awk '{printf "%.1f GiB", $1/1073741824}')" "${d#$H/Desktop/}"; done; }
+hdr "BRAIN FOLDER (~/Desktop/Claude): python3 -I brain_scan.py, read only"; python3 -I "$(dirname "$0")/brain_scan.py" "${TMPDIR:-/tmp}/brain_scan.tsv" 2>/dev/null; echo "full list: ${TMPDIR:-/tmp}/brain_scan.tsv"
 hdr "DESKTOP JOBS"; N=20 top "$H/Desktop/PERSONAL PROJECT"/*/*
 hdr "DOWNLOADS"; N=20 top "$H/Downloads"/*
 hdr "APP DATA OF APPS NOT INSTALLED (check each by hand)"

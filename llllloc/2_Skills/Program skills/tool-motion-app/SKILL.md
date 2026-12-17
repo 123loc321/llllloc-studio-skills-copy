@@ -23,7 +23,7 @@ The mechanics of his MOTION app. Motion craft (look, timing, sync, the bar) live
 A master is one element any later job can reuse in a minute.
 - One code layer holds the element. Every word, font, color and size he may change is a Content slot (`slots` on the layer). Every move is measured from the words, so new text keeps the animation.
 - A picture that changes per variant (a country map, a logo) is its own image layer, named `<WHAT> (swap picture in Content)`, above the card. Its size and place come from the same numbers as the card.
-- One board per variant, named `<SCENE>-<NN>_<SUBJECT>_<KIND>_V<N>`, for example `SCENE-2-01_EGYPT_CARD_V1`.
+- One board per variant, named `<SCENE>-<NN>_<SUBJECT>_<KIND>_V<N>`, for example `SCENE-2-01_EGYPT_CARD_V1`, then `_V1.1` per internal round (`llllloc:task-files-organize` THE VERSION COUNT).
 - Transparent board (`bg ""`) when it goes over footage in Premiere.
 - Add the master to MASTERS in `MOTION-STATE.md`: film path, board, what the slots change.
 
@@ -54,7 +54,7 @@ A code layer is often 8,000 characters or more. Do not paste it into `motion_sce
 
 1. `motion_sheet` at 9 to 12 times across the board, and `motion_snapshot` at the moment he should see first.
 2. A transparent board can show an old frame behind it in a sheet. Check with `bg "#000000"`, then set `bg ""` again before the render. Note it in the reply.
-3. Side by side with the Figma frame (`llllloc:task-motion` R35): glow, stroke and color within 15 levels.
+3. Figma side by side: `llllloc:judge-motion`.
 4. Save (`motion_project save`). Then `motion_project open` with `show: true`, and seek to the first moment he should see (`motion_seek`). Why: he cannot see a film opened out of sight (9 Oct 2026). Check: `motion_status` names the film as the open project.
 
 ## RENDER FOR PREMIERE

@@ -8,7 +8,7 @@ Where a project lives in each app. Part of `llllloc:task-create-new-project-fold
 | Magnific | project `loc`, always | inside `loc` | space | connector |
 | RunningHub | My Projects | at the root | canvas | Ego Lite, then connector |
 | ComfyUI | Workflows panel | `<Client>/<Job>/<Model>` | workflow | `push_to_panel.py` |
-| Atlas | the job's `1_VISUAL ASSET/**_Ref/` on the Mac | the project folder itself | one `.atlaslibrary` | Atlas app, its own skill `atlas` |
+| Atlas_Rust (replaces Atlas, 12 Dec 2026) | the app's own `Libraries/` folder (`~/Library/Application Support/Atlas_Rust/Libraries/`): it makes libraries only there | one library named `YYMMDD_Client_Project` | one library | Atlas_Rust connector `lib.create {name}` (tested on a test copy 12 Dec 2026); its path goes in the job's map row. Never `lib.open` while he works in the app |
 | A Mac program (Premiere, AE, Cavalry, DaVinci and so on) | the Mac project folder | `*_PROJECT FILES/` | its own subfolder | its tool skill |
 
 ## FIGMA

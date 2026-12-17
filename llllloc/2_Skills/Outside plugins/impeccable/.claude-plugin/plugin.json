@@ -1,7 +1,0 @@
-{
-  "name": "impeccable",
-  "description": "pbakaus/impeccable (Apache-2.0): frontend design skill (skill only, the upstream hooks are left out). Skill folders copied 1 to 1 every day by the llllloc daily outside check; they keep their own names.",
-  "homepage": "https://github.com/pbakaus/impeccable",
-  "license": "Apache-2.0",
-  "skills": "./skills/"
-}

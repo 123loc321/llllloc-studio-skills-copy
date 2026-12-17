@@ -26,7 +26,8 @@ Dieter Rams, principle 10: good design is as little design as possible. His mott
 
 THE TEST, run on every element before handoff: remove it in your head. The meaning stays the same? It goes. The meaning breaks? It stays.
 
-- ON-SCREEN TEXT IS THE FIRST SUSPECT. Keep only the words the picture fails without: a figure, a status, one label that names the beat. When a voice-over or a caption already says it, the frame does not say it again.
+- ON-SCREEN TEXT IS THE FIRST SUSPECT ON A PIECE WITH A VOICE-OVER OR A PRESENTER (9 Dec 2026, his ok: the RI China idea decks came back as too short). There, keep only the words the picture fails without: a figure, a status, one label that names the beat. When a voice-over or a caption already says it, the frame does not say it again.
+- A DECK OR BOARD READ ALONE keeps full, simple sentences. Explain every client word the first time it appears.
 - CUT BY DEFAULT: sub-lines under a title, an eyebrow that repeats its title, product names next to a packshot, placeholder rows ("Est. impact +00%"), a label that repeats the VO, a unit the picture already makes clear, a symbol that adds nothing ("=", "×"). His deck-shell eyebrow that names a section stays (RULE 11).
 - CHARTS CARRY NO TEXT unless the number is the point: no axis numbers, legends, tick labels or gridlines. The mark alone carries the shape of the data.
 - SHORTEN WHAT STAYS: a chip or label says it in one or two words ("Diagnoses", not "It diagnoses the problem").

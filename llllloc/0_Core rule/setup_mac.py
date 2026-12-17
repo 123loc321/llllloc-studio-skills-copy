@@ -9,13 +9,13 @@
    A local file, so each Mac points at its own copy, wherever it lives.
 2. <brain>/.agents/skills: one link per skill folder, for Codex, Gemini, Cursor and Copilot.
    Google Drive cannot store links, so a copy from Drive needs them made again.
-3. ~/.claude/settings.json (a dated backup first): the llllloc-brain marketplace, the llllloc plugin turned on,
+3. ~/.claude/settings.json (a dated backup first): the llllloc-studio-skills marketplace, the llllloc plugin turned on,
    the skill list room at 3%, and on his own git copy only the advisor (advisorModel "fable", 23 Nov 2026,
    kept if already set: code.claude.com/docs/en/advisor). Every other line stays as it was. The marketplace source is
-   - his git copy (a .git folder): his private GitHub 123loc321/llllloc (marketplace llllloc-brain, auto-update on)
+   - his git copy (a .git folder): his private GitHub 123loc321/llllloc (marketplace llllloc-studio-skills, auto-update on)
      when it answers, else this folder. Never the shared repo: the same plugin twice shows every skill twice.
-   - a copy with no .git (the Drive template, a friend's Mac): the public shared repo 123loc321/llllloc-skills
-     (marketplace llllloc-skills, auto-update on, refreshed weekly) when it answers (7 Nov 2026), else this folder
+   - a copy with no .git (the Drive template, a friend's Mac): the public shared repo 123loc321/llllloc-studio-skills-copy
+     (marketplace llllloc-studio-skills-copy, auto-update on, refreshed weekly) when it answers (7 Nov 2026), else this folder
      ("directory" source, edits here load at the next session). --local always picks this folder.
    The marketplace not picked is turned off, so a Mac never loads the plugin twice.
    Docs: code.claude.com/docs/en/plugins/marketplace-reference, code.claude.com/docs/en/plugins/host-marketplace
@@ -25,7 +25,7 @@ import datetime, json, os, shutil, subprocess, sys
 BRAIN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HOME = os.path.expanduser("~")
 LOC = "llll" + "loc"  # Loc's plugin name, written so a friend's rename (make_it_mine.py) leaves it alone
-SHARED_URL = "https://github.com/123loc321/llllloc-skills.git"  # public, no account needed (his pick, 7 Nov 2026)
+SHARED_URL = "https://github.com/123loc321/llllloc-studio-skills-copy.git"  # public, no account needed (his pick, 7 Nov 2026)
 SHARED = {"source": {"source": "git", "url": SHARED_URL}, "autoUpdate": True}
 
 
@@ -59,14 +59,14 @@ def pick_source():
     """(marketplace name, source entry, words for the report).
     A git copy (his Macs, or a friend's own repo after SETUP.md): its own GitHub origin. A copy with no .git: Loc's
     public shared repo, but only while it is still named llllloc. Else, or offline, or --local: this folder."""
-    name = MP.get("name", "llllloc-brain")
+    name = MP.get("name", "llllloc-studio-skills")
     if "--local" not in sys.argv:
         if os.path.isdir(os.path.join(BRAIN, ".git")):
             url = subprocess.run(["git", "-C", BRAIN, "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
             if url and answers("-C", BRAIN, "ls-remote", "-q", "origin", "HEAD"):
                 return name, {"source": {"source": "git", "url": url}, "autoUpdate": True}, f"GitHub {url} (auto-update on)"
         elif PLUGIN == LOC and answers("ls-remote", "-q", SHARED_URL, "HEAD"):
-            return "llllloc-skills", SHARED, "the shared GitHub repo 123loc321/llllloc-skills (auto-update on)"
+            return "llllloc-studio-skills-copy", SHARED, "the shared GitHub repo 123loc321/llllloc-studio-skills-copy (auto-update on)"
     return name, {"source": {"source": "directory", "path": BRAIN}}, f"this folder ({tilde(BRAIN)})"
 
 
@@ -107,7 +107,7 @@ if "--brain-only" not in sys.argv:
     for key in list(enabled):  # one copy only: Loc's plugin or an older copy of this one is turned off
         if key != mine and key.split("@")[0] in {PLUGIN, LOC} and enabled[key]:
             enabled[key] = False
-            if key.split("@")[1] in {"llllloc-brain", "llllloc-skills", name}:
+            if key.split("@")[1] in {"llllloc-brain", "llllloc-studio-skills", "llllloc-skills", "llllloc-studio-skills-copy", name}:
                 known.pop(key.split("@")[1], None)
     known[name] = market
     enabled[mine] = True

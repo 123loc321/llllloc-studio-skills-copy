@@ -6,7 +6,7 @@ Moved from SKILL.md on 14 Oct 2026, unchanged. Read in full before the first bui
 1. VO CLOCK: faster-whisper `small.en` with word times into `words.json`, then measure onsets from the audio (SYNC). Put the VO on the MOTION timeline (`motion_film_set { audio }`).
    - VO SOURCE [R24]: his WAV when he gives one. Otherwise take the audio track of his rough-cut MP4 and go on. Never stop to ask for the WAV.
    - THE VOICE SETS THE PACE [R23]: his rough cut is a reference for content and order only. Its cut points never set the timing. Every cut and beat lands on the VO.
-2. PACING and BEAT SHEET: one beat per phrase, a named transition per cut, the word each text event lands on.
+2. PACING and BEAT SHEET: one beat per phrase, a named transition per cut, one kind on a third of the cuts at most (15 Dec 2026, his words), the word each text event lands on.
 3. ASSET PLAN: rebuild in code or export, element by element (ASSETS). Every big text sits on its own TEXT layer or slot from V1 [R25], so the split at delivery is a render switch, not a rebuild.
 4. MOTION GRAMMAR: the brief's language as easing roles. THE SIGNATURE tried in 3 to 6 candidates (REFERENCE F).
 5. STILLS FIRST: `motion_sheet` of 9 to 15 frames per section against the design. Fix, then hand it to him in the app.

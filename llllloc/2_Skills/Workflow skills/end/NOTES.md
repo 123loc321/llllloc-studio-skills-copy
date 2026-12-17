@@ -19,3 +19,4 @@ STEP 5: when learn ran in the thread, WRAP-UP and the STEP 3 workflow lesson are
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
 - 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.
 - 6 Dec 2026: STEP 6 runs brain_check.py --sweep, which moves new memory lines to their client or program note (memory split, his go 6 Dec 2026).
+- 14 Dec 2026 (his words: "run at every end session, along with the end skill"): STEP 5 runs llllloc:judge LEARN on the session; paid for by trims in STEP 5 and line 19.

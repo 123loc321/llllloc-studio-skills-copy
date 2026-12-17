@@ -1,4 +1,9 @@
 # llllloc
+
+## Contents
+- Change log, one line per change (dated lines below)
+- History moved out of SKILL.md (13 Dec 2026): the dates and his words each row carried
+
 - 17 Oct 2026 round 19: new row "a design system, or a design or motion job with none yet" loads llllloc:task-design-system first; design row drops "design system"; three lines shortened to stay under 4,000 (3,997 -> 3,999).
 - 2026-10-17 07:45 UTC: reference row adds cinematography. Two date tags removed to stay under 4,000 characters (now 3,988). Started from the installed round 19 copy (design-system row kept). Old copy in Old/261017_before_cinematography. Shipped in Desktop round 20.
 - 2026-10-17 08:03 UTC: reference row adds color-grading and art. Research line lost its date tag and one example word to stay under 4,000 characters (now 3,986). Old copy in Old/261017_before_art_grading. Shipped in Desktop round 21.
@@ -50,3 +55,76 @@ Deep research row: REACH through Ego Lite plus one Perplexity Deep Research. 6,7
 - 261203 outside-rename b: visual-skills row narrowed to film and drama jobs (paid image renders auto-run).
 - 5 Dec 2026: row for llllloc:tool-figcraft (FigCraft, only when he names it).
 - 6 Dec 2026: One friction note line added before the tag-only list (workflow review change 4, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
+- 9 Dec 2026: llllloc:task-judge retired (his words: remove this skill); points to the taste judge in llllloc:task-design. Old copy: Old/261209_before_judge-retire.
+- 2026-12-09 Stageshow skipped on a job where he drops his own references (his words: "Yes, skip it").
+- 2026-12-09: new row Program: Atlas -> llllloc:tool-atlas + atlas (his words: "create skills, hooks, scripts, tools, plugins... whatever the best for this whole process so we can keep fine tuning in the future.")
+- 10 Dec 2026: Image row for `mix` / `remix` (sound talk never counts) loads llllloc:task-design-refs + llllloc:task-design; every task-design row adds llllloc:task-design-refs except a tiny edit (14,724 -> 15,042 chars).
+- 10 Dec 2026: motion rounds pull refs (task-motion rows add references + references-motion), new row for `mix`/`remix` on a motion job. Old: Old/261210_before_motion_pull.
+- 2026-12-11 Rust first: every new app is Rust through llllloc:task-rust-app (his words); new row for llllloc:task-rust-app.
+
+- 2026-12-11 STEP 3 rule 6 and a STEP 2 row load llllloc:task-split (split, split task)
+2026-12-12 | Atlas_Rust row replaces Atlas, the atlas skill dropped (his words 12 Dec 2026)
+2026-12-12 | design rows load llllloc:references + llllloc:references-design (task-design-refs merged, his pick option B); a dropped video loads edit, motion, color-grading and sound together for most videos (his words 15:35); 'reference pair' now 'the reference skills'
+- 2026-12-13: size trim to 16,483 (friction note points to task-learn, video row shortened) after the design merge and the stock row pushed it to 16,719.
+
+## History moved out of SKILL.md (13 Dec 2026, his ok: strip the history, keep the 16,500 limit)
+Each line: the row or rule, then the dates and his words it carried.
+- Names a plugin, panel, app, extension, website, script, or code Claude :: 19 Oct 2026
+- Image: a design system, or a design or motion job with a picked direct :: exploring skips it, 22 Oct 2026
+- Image: his message starts with mix or remix on a design job (more refs :: more refs that combine with a style he likes, 10 Dec 2026, his word
+- Video: his message starts with mix or remix on a motion job (motion re :: motion refs that combine with a motion style he likes, 10 Dec 2026
+- Image: a prompt for any AI model, or an image render on Magnific  :: 3 Dec 2026
+- Words: a hook, a video script, VO text, a caption, a flop review, lear :: 24 Nov 2026
+- Words: a short film, branded film, drama series or episode, screenplay :: 3 Dec 2026 ; 7 Dec 2026, his words ; 7 Dec 2026, his ok
+- Video: a director's plan for a film or AI drama: shot list, blocking,  :: 3 Dec 2026
+- Video: copy, recreate or clone a video or reel 100%, frame by frame, i :: 8 Dec 2026
+- Video: DaVinci Resolve (media pool, timelines, a grade inside Resolve  :: 25 Oct 2026
+- Video: FilmCraft (project bins, sequences, an edit or render inside Fi :: 26 Oct 2026
+- Video: grade, color correct, shot match, LUT, a look, his COLOR app (2 :: 21 Oct 2026
+- Video: a page or wall where many clips play at once (cut breakdown, co :: 26 Oct 2026
+- Program: Magnific (with llllloc:task-prompt + llllloc:task-research),  :: 22 Oct 2026
+- Program: Plasticity, 3D CAD modeling (22 Oct 2026)  :: 22 Oct 2026
+- Program: FigCraft (ArtCraft's open-source Figma clone): a build, edit, :: 5 Dec 2026
+- Program: Capture One: read, edit, grade, crop or rate photos in an ope :: 3 Nov 2026
+- Program: llllloc note (his SiYuan notes app): notes, to-dos, pages, ta :: 8 Nov 2026 ; 9 Nov 2026
+- Program: Atlas_Rust, his library app, and its sorting system: a sort,  :: 9 Dec 2026; Atlas_Rust replaces Atlas, 12 Dec 2026, his words
+- Program: RunningHub (rhTV): a video or image set up or run there, Seed :: 17 Nov 2026
+- Program: ComfyUI or Comfy Cloud: build, check, run or show a workflow, :: 27 Oct 2026
+- Program: a Mac app with no connector or MCP, where Computer use failed :: 3 Dec 2026, his words: only for an app with no connector
+- Program: rclone or Rclone UI: download a Google Drive link, finish a s :: 28 Oct 2026
+- Any job: look inside an app with REA, reverse engineer, decompile (24  :: 24 Oct 2026
+- Code: a new Mac app, menu bar tool or helper, an app rebuild, or "Rust :: every new app is Rust, 11 Dec 2026, his words
+- Any job: a dropped picture, clip, sound, link  :: 21 Oct 2026 ; 12 Dec 2026, his words: recreate it 100%
+- Image: upscale, enlarge, make it 4K, more resolution or real detail on :: 14 Nov 2026
+- Image: bg remove, remove a background, cut out or isolate a part, tran :: 29 Nov 2026
+- Video: key out, remove or cut out the background of a clip, roto, matt :: 7 Dec 2026
+- Any job: learn from a video or a link (learn from, study, lesson, teac :: 26 Oct 2026
+- Deep research: a report across many sources, or "deep research" (22 Oc :: 22 Oct 2026 ; its REACH through Ego Lite, COMMUNITY and one Perplexity Deep Research, 27 Oct 2026 ; 28 Nov 2026
+- Any creative job: a new project starts and has no folder yet, asked or :: 1 Dec 2026, his words: auto do it
+- Any app: the first folder, space, canvas, board or file of a project i :: 1 Dec 2026
+- Video: stock footage or b-roll for shots that have no footage, a foota :: 12 Dec 2026
+- Mac: full disk, clean up, free space, caches, old app versions, leftov :: 5 Nov 2026
+- Mac: slow internet, slow or improve Wi-Fi, laggy internet, a crawling  :: 2 Dec 2026, his words: every time
+- Program: a Claude app mod: a theme, pane, panel, band, status line or  :: 28 Nov 2026
+- Put a site, web game or app online, or update one online (Cloudflare,  :: Cloudflare, his method since 20 Oct 2026
+- Split a job into nested sessions: his word split or split task, or a j :: 11 Dec 2026
+- A tool skill is llllloc:tool-<program>. A row that loads llllloc:task- :: 10 Dec 2026, his `go` ; 10 Dec 2026, his words ; 23 Nov 2026, his words ; 9 Dec 2026, his words: "Yes, skip it"
+- OUTSIDE PLUGINS (3 Dec 2026, his words): skills written by other peopl :: 3 Dec 2026, his words
+- Workflow suggestions queue (18 Nov 2026): "build my review page", "rev :: 18 Nov 2026
+- Friction note (6 Dec 2026): a skill line, path or tool proves wrong mi :: 6 Dec 2026
+- Tag only: i-have-adhd:i-have-adhd (he types /i-have-adhd: answer first :: he types /i-have-adhd: answer first, short, on until "stop adhd mode"; outside plugin, 8 Dec 2026 ; the word `learn` alone, or a deep study of a thread, 22 Oct 2026
+- ## NOT ON THE MAC (29 Oct 2026) :: 29 Oct 2026
+- 3. Route every message, mid-thread too. A new ask, a change of program :: 22 Oct 2026, 3 skips in one thread
+- 5. Every llllloc skill is llllloc:<name> from the plugin (6 Nov 2026). :: 6 Nov 2026
+- 6. His word split or split task, an ask to split a job into nested ses :: 11 Dec 2026, his words
+- Every job reply ends with three lines, one empty line between each, ne :: 18 Oct 2026 ; 23 Nov 2026, his words: so he sees what part of the answer needed the advisor ; "His message arrived at ...", 29 Oct 2026 ; 22 Oct 2026 ; 28 Nov 2026 ; 28 Nov 2026 ; 28 Nov 2026
+- 2026-12-14: rewrite, his ok: history out to the section above, short rows, STEP 3 and 4 moved above the job table (names kept), size rule 7, queue line into the table. 16,483 -> 15493. Route test: 46 of 46 test asks pick the same skills as before.
+- 2026-12-14: gap rows, his yes: task-app-builder, task-plugin-builder, task-retopology rows, Blender in the program row; bug screenshot in a code job is not a reference (T28, also on the design add-on line); anthropic-skills:deep-research full name; outside skills may load the siblings they name. Route test 12 of 12. 15,493 -> 16112.
+- 2026-12-14: TOOL HUNT pointer (core rule 10 V41, his words).
+- 2026-12-14: every ask reloads project and job skills (STEP 1); Advisor line takes the model the hook prints; Stop hook checks left-out skills, router-only work, advisor model. His words: doesn't load correct skills in every message / advisor suppose to be fable 5.2, not opus.
+- 2026-12-14: forced Skill check line (Mock A, his pick) after the router call; the hook prints it and the Stop hook blocks a missing line or an unloaded yes. Dropped from rule 3: (3 skips in one thread, 22 Oct 2026).
+- 14 Dec 2026 (his words: judges auto loaded on design, motion, edit, sound, colour tasks): work he will see adds llllloc:judge + its domain judges; judges do not count in rule 1. Paid for by trims in the tail paragraph and OUTSIDE PLUGINS.
+
+- 15 Dec 2026: tag-only `ponytail:ponytail-task-to-pr` added on his yes (SkillSpector 0/100, text only); the i-have-adhd and task-learn notes shortened to pay for it.
+
+- 15 Dec 2026: STEP 3 rule 2 now names the trigger words a row quotes ("be ambitious", "deep research", his research prompt) as always yes, checked by the hook. Deep research row names his research prompt. Why: a Skill check marked deep-research and task-be-ambitious "no" on his pasted research prompt (his words: "check for this mistake in the workflow setup too, to never make this same mistake again").

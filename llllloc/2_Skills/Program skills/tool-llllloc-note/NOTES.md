@@ -38,3 +38,4 @@
 - 2026-11-24: rename tool path V1 -> V2-INSTALLER (signs the SiYuan 3.8.11 Quick Look add-on with its own entitlements and his team's app group).
 - 2026-11-24: siyuan-update.md: park a stray /Applications/SiYuan.app first, build a test copy with quit/swap/start cut, check version and pluginkit after install.
 - 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 14 Dec 2026: siyuan-update.md step 3, open the app if the command left it closed; keep SiYuan's own download off.

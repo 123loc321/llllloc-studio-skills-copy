@@ -14,6 +14,7 @@ The method is REA's (Reverse Engineer Anything, MIT; running REA itself is `llll
 3. Learn the mechanism, build fresh. Record tokens, timings, easings, breakpoints, layout patterns, library names and versions, then build from scratch, because pasted code from another stack breaks and teaches nothing. A client's own site, code, images, fonts and copy are the material of the job and go in as given. An outside site's assets or code come in when he says so. No legal rule caps a job (his words, 17 Oct 2026).
 4. Summary first, drill second. One overview of the whole page, then only the section, component or interaction he asked about. Repeat nothing: a second question reads the saved capture.
 5. The output is a REBUILD SPEC, not a report. Every line tells the builder what to make, with its number and its source. A line that only works with the reference's own content is a copy, not a spec.
+6. Creator mind, then copy or adapt (hub rules CREATOR MIND and TRANSFER, 14 Dec 2026). Read the builder's rules (timing, easing, layout logic, tokens), each with its evidence. STYLE copies: interaction timing and easing, layout logic, motion tokens, spacing scale. CONTEXT stays his: his stack, content, brand and breakpoints. Report copied, adapted (rule kept, why) and dropped.
 
 ## ROUTE THE TARGET
 
@@ -31,7 +32,7 @@ Run `which node npx python3` first. Each step prints what it found; the raw outp
 
 **A. Stack and rendering.** Globals exist only after the page runs, so detect in a browser, never with curl. One Playwright script: load the page, wait for network idle, then collect `Object.keys(window)` filtered on `React|__NEXT_DATA__|__NUXT__|__sveltekit|astro|gsap|ScrollTrigger|lottie|__THREE__|Lenis|Webflow|Framer|motion`, `<meta name="generator">`, `<html>` attributes (`data-wf-site` is Webflow, `data-framer-hydrate-v2` is Framer), every script URL, the `x-powered-by` and `server` headers, and the `.riv`, `.json`, `.glb`, `.woff2` requests. Fingerprint file for the long tail: enthec/webappanalyzer (the open Wappalyzer data). Escape hatch: `whatweb -a 3 <url>` when installed.
 
-**B. Design tokens.** Default: `npx -y dembrandt <url> --dtcg --save-output` (Playwright rendered; colors, type, spacing, borders, logos, each with a confidence). Escape hatch when it fails: a CDP `DOMSnapshot.captureSnapshot` with `computedStyles` for font-family, font-size, line-height, color, background-color, margin, padding, gap, border-radius, then a histogram of each value to read the type scale, the spacing scale and the color shares. Fonts: `[...document.fonts].map(f => [f.family, f.weight, f.style, f.status])`. Breakpoints: every `@media` width in the collected CSS. Keep the output in DTCG `tokens.json` shape.
+**B. Design tokens.** Default: `npx -y dembrandt@0.47.0 <url> --dtcg --save-output` (Playwright rendered; colors, type, spacing, borders, logos, each with a confidence). Escape hatch when it fails: a CDP `DOMSnapshot.captureSnapshot` with `computedStyles` for font-family, font-size, line-height, color, background-color, margin, padding, gap, border-radius, then a histogram of each value to read the type scale, the spacing scale and the color shares. Fonts: `[...document.fonts].map(f => [f.family, f.weight, f.style, f.status])`. Breakpoints: every `@media` width in the collected CSS. Keep the output in DTCG `tokens.json` shape.
 
 **C. Layout.** Full-page screenshots at 390, 768, 1280 and 1920 px wide, plus the bounding box of each top-level section (`getBoundingClientRect`). Read container width, column count, gutter, section rhythm, sticky and pinned elements.
 
@@ -39,9 +40,9 @@ Run `which node npx python3` first. Each step prints what it found; the raw outp
 
 **E. Interactions.** Hover, focus, scroll and click states captured as screenshots and computed styles before and after. Listener sources with CDP `DOMDebugger.getEventListeners` on the element he asked about. Routing: client side or full page, and what the URL does.
 
-**F. Assets and performance.** `page.on('response')`: list every image, font, video and model with type, size and lazy-loading; download into the job when he asks. `npx -y lighthouse <url> --output=json --only-categories=performance,accessibility` for LCP, CLS, font display and non-composited animations.
+**F. Assets and performance.** `page.on('response')`: list every image, font, video and model with type, size and lazy-loading; download into the job when he asks. `npx -y lighthouse@13.8.0 <url> --output=json --only-categories=performance,accessibility` for LCP, CLS, font display and non-composited animations.
 
-**G. Bundles and source.** Look for `//# sourceMappingURL=` or `<bundle>.map`; with a map, `npx -y source-map-explorer bundle.js bundle.js.map --json` shows the real module tree. Without one: `npx -y webcrack bundle.js -o out/` then `npx -y wakaru out/*.js --unpack -o modules/`. Read for structure, library versions and the mechanism of one effect. Paste from it when he asks; otherwise rebuild.
+**G. Bundles and source.** Look for `//# sourceMappingURL=` or `<bundle>.map`; with a map, `npx -y source-map-explorer@2.5.3 bundle.js bundle.js.map --json` shows the real module tree. Without one: `npx -y webcrack@2.16.0 bundle.js -o out/` then `npx -y wakaru@1.18.0 out/*.js --unpack -o modules/`. Read for structure, library versions and the mechanism of one effect. Paste from it when he asks; otherwise rebuild.
 
 **H. The one effect he asked about.** Isolate it: the element, its classes and styles, the script that moves it, its timing numbers, what triggers it, what it depends on. This is the paragraph the rebuild needs most.
 

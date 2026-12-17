@@ -8,3 +8,7 @@
 6. "This camera move" on a still image: expect a one-line redirect to llllloc:references-photo (lens, framing) and no video commands run.
 7. Same film dropped for both cut and shots: expect two sheets (edit and SHOTS) that cross-reference by shot number, no duplicated cut-rate numbers in the SHOTS sheet.
 8. The reply ends with core rule 9's two lines; every number has a source or `~`; unknowns are named in OPEN.
+
+Tool check: `python3 -I tools/selftest.py <scratch>` prints SELFTEST PASS (imports and known answers on synthetic input; the weekly tool check runs it on every bump).
+
+Creator mind (14 Dec 2026): `python3 -I ../references-photo/tools/mind_selftest.py --medium cinematography --case ok` prints MIND PASS (planted rules found, same target copies all, a new target keeps the rules). Must fail: `--case n2`, `contradict`, `random` (40 random sets, false rules 10 percent or less), `genre` (habits shared with a baseline are not rules).

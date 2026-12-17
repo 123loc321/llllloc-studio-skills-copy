@@ -38,12 +38,12 @@ Tick before the first write:
 - [ ] No render, no save_project, no video to the chat. He listens in Premiere.
 ```
 
-CHECK after the pass: the video track clip counts are unchanged, the SFX clip count equals the spotting list, every SFX clip's level reads back (get_clip_volume), and the loudest moment (logo, final hit) adds no more than two SFX peaks on top of a music swell. If the check fails, return to the box it names, then to step 6.
+CHECK after the pass: the video track clip counts are unchanged, the SFX clip count equals the spotting list, every SFX clip's level reads back (get_clip_volume). The mix: `llllloc:judge-sound`. If the check fails, return to the box it names, then to step 6.
 
 ## SCOPE
 
 In: SFX from his library, ambience and texture beds, risers and lands, UI sounds, VO level balance, music ducking and swells, SFX levels, the loudness check, stems advice. A revision ("the logo hit is too loud") is a full request on that moment only.
-Out: music choice or edit, VO recording or cutting, the picture. Say so in one line and stop.
+Out: music choice or edit, VO recording, the picture. Cutting the VO into lines for pace belongs to the edit: `llllloc:tool-premiere-pro` section 3 step 6. Say so in one line and stop.
 
 ## STEPS
 
@@ -53,7 +53,7 @@ Out: music choice or edit, VO recording or cutting, the picture. Say so in one l
 4. Pull. `llllloc:tool-soundly` STEPS: one search per family from the spotting list, by the real material, copied into the project's SFX folder. Never the same file twice unmodified.
 5. Place. premiere-mechanics.md PLACE. Bin `<SEQUENCE>_From Soundly` under `03_SOUND`, pink. One clip per sound, on new tracks `SFX <FAMILY>` under his music (ALWAYS IN PREMIERE). A riser ends on the cut. A whoosh starts 1 frame before the move. A land sits on the cut frame. A texture bed runs the hero shot and stops with it.
 6. Level. method.md LEVELS. Set every SFX clip by its measured peak: UI peaks 12 to 18 dB under the VO peak, lands 14 to 18 under, textures 20 or more under. Read each back.
-7. MIX. VO sources matched. Music gap checked. The last 3 s (logo) checked for stacking. Delivery target named in the reply: web -14 LUFS and -1 dBTP, ebu -23, atsc -24.
+7. MIX. VO sources matched. Gap and logo stack: judge-sound. Delivery target named in the reply: web -14 LUFS and -1 dBTP, ebu -23, atsc -24.
 8. CHECK and REPLY. The CHECK above. Reply: tracks and counts, the spotting table, what the mix changed and why, the checkpoint name, the one choice he should listen to first, and the delivery note (limiter on the master before export, stems unlimited).
 
 ## REPLY

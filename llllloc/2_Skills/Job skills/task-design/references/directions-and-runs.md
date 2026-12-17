@@ -12,9 +12,10 @@ Half-empty pages are a count problem. When every page ends at 50 percent, MERGE 
 
 Never accept the first arrangement. It is the most probable one, so the most ordinary.
 
-- FOUR, TWO AND TWO (23 Nov 2026, his words: "2 option like how you normally do it, and then 2 more from stageshow"). Two directions are made the usual way below. Two start as a copy of the closest Stageshow gold examples, restyled to the job's colours, fonts and look (SKILL.md RULE 15). Label each sheet USUAL or STAGESHOW <gold name>.
+- THREE, THEN MORE OF HIS PICK (9 Dec 2026, his words: "3 directions, then if i like some direction, i will ask for 2-3 more option for that direction"). Each of the three starts from a different territory: a material, a place, a formal system, a found object. Never three colourways of one layout. One starts as a copy of the closest Stageshow gold example, restyled to the job (SKILL.md RULE 15). Label each sheet with its territory, or STAGESHOW <gold name>. Drop any direction that matches what a fresh helper makes from the bare brief alone: that is the default.
+- HIS 2 OR 3 MORE OPTIONS keep the picked territory and change the layout.
 
-- THE THREE DIALS: VARIANCE (centered and calm, to off-axis, to asymmetric), DENSITY (spacious, to comfortable, to packed), MOTION (still, to one accent move, to scroll-driven). An option set moves ONE dial and holds the other two.
+- THE THREE DIALS: VARIANCE (centered and calm, to off-axis, to asymmetric), DENSITY (spacious, to comfortable, to packed), MOTION (still, to one accent move, to scroll-driven). His 2 or 3 more options move ONE dial and hold the other two.
 - Render before choosing: build each far enough to look at, screenshot every one, put them side by side. A broken option is not an option.
 - Same content on every option, each tagged, one line of trade-off each, and say which you would pick. Vary the ground and the crop first. Eight options on the same white ground read as one.
 - When he answers with criteria instead of a pick ("lean, minimal, easy to edit"), the criteria are the direction. Build the one thing that satisfies every word, render it, say which option it came from.

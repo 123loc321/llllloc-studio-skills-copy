@@ -7,3 +7,5 @@
 - 6 Dec 2026: py-aep joins (his words: "it seem great i maybe we can add it to our workflow"). New section READ AN .AEP WITHOUT AFTER EFFECTS, references/py-aep.md (tests, traps, API), scripts/aep_inventory.py (inventory, self-test).
 - 7 Dec 2026: py-aep may write (his words: "if it better in some command please use it"): next version file, never over the original, file not open in AE, read back.
 - 7 Dec 2026: benchmark py-aep vs connector (his words: "test all the funtions it have, then compare to the connecter mcp ae"): every py-aep call tested, AE 27 opens py-aep files intact; table in references/py-aep.md; verdict keep both.
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

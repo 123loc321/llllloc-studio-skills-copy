@@ -14,3 +14,8 @@
 - 6 Dec 2026: testing.md: plugin eval graders are documented now, three runs per case, real cost of the whole set, a set that always passes is too easy; TESTSET.md: Set 2, T30 to T46, half must load and half must not; SKILL.md: the hook line names the plugin (workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
 - 6 Dec 2026: testing.md gets the When to test line (his ok: no whole-set habit, small test only for an important skill, small fixes ship untested). Old copy: Old/261206_before_test habit.
 - 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.
+- 11 Dec 2026: dropped pictures saved to the job folder by scripts/chat_images.py (session record, mid-turn pictures included), values read by script, never by eye (his words).
+
+- 12 Dec 2026: chat_images.py pointer now names llllloc:references-design (task-design-refs merged).
+- 2026-12-13: size guard SZ1 in validate_skill.py (error over 16,500 characters, warning from 15,500, Python len); audit-checklist H2 drops the old 'router under 4,000' (his ok: keep the 16,500 limit).
+- 261217 marketplace renamed llllloc-brain to llllloc-studio-skills (his pick).

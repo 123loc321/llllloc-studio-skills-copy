@@ -47,9 +47,9 @@ Run the bundled script. Never group captions by hand.
 python3 scripts/build_srt.py INPUT.json --out-dir "OUT_DIR" --name NAME --extend
 ```
 
-It writes `NAME_final.srt` and `NAME_breakdown.md` and prints a fault report. Read the report. It drives the reply.
+It writes `NAME_final.srt`, `NAME_breakdown.md` and a fault report. Then `llllloc:judge-words` checks the SRT.
 
-Options: `--extend` holds a caption that reads too fast into the silence after it, ending at the next caption's real start (use by default). `--fixes fixes.json` applies approved word corrections. `--split 0.0,4.74` cuts named captions in two. `--compare OTHER.json` lists every word two runs disagree on. `--segments` for a source with no words array.
+Options: `--extend` holds a caption that reads too fast into the silence after it, ending 2 frames before the next caption's start (use by default). Every caption ends 2 frames before the next one (`--fps`, default 25; his ok 14 Dec 2026). `--fixes fixes.json` applies approved word corrections. `--split 0.0,4.74` cuts named captions in two. `--compare OTHER.json` lists every word two runs disagree on. `--segments` for a source with no words array.
 
 The three laws, in full in `references/caption-rules.md`:
 

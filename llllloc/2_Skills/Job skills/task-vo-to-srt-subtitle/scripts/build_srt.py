@@ -343,6 +343,7 @@ def main():
     ap.add_argument("--compare", help="a second Whisper JSON of the same audio")
     ap.add_argument("--segments", action="store_true", help="source has no word timings: calculate them (EST)")
     ap.add_argument("--terms", help="glossary file, lines of '- TERM | ...'")
+    ap.add_argument("--fps", type=float, default=25.0, help="frame rate of the film: captions keep 2 frames apart (Netflix, his ok 14 Dec 2026)")
     a = ap.parse_args()
 
     name = a.name or os.path.splitext(os.path.basename(a.input))[0]
@@ -414,6 +415,8 @@ def main():
             if too_fast and nxt > end and nxt - start <= MAX_DUR:
                 end = nxt
                 extended += 1
+        if k + 1 < len(caps):   # 2 frames between captions (Netflix timed text; his words 14 Dec 2026: "2 frame gap is ok")
+            end = min(end, caps[k + 1][0]["start"] - 2.0 / a.fps)
         dur = end - start
         flags = []
         if dur < MIN_DUR:

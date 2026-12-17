@@ -8,3 +8,8 @@ His words: "install this somewhere on my mac so everyjob can pull from it". Used
 - Filming uses his installed Google Chrome, headless. It never opens a page for him to see (core rule 12 still sends his own pages to Ego Lite).
 - A job copies the example it starts from into its own folder (code jobs: next to its source). Nothing job-specific is written in the workspace.
 - npm 11 skips package install scripts (esbuild, fsevents): filming worked without them. If Vite fails to start, report it, never approve scripts without his yes.
+
+## Moved from SKILL.md RULE 15 word for word (9 Dec 2026, size cap)
+
+3. Filming a gold: the shared workspace, `references/stageshow-workspace.md`.
+4. Code (UI, website, app, product demo): the full workflow, its kit, then film and pass `--gate`. Figma, a deck, a poster: rebuild the filmed gold in that program.

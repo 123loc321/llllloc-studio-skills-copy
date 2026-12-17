@@ -2,3 +2,4 @@
 - 26 Oct 2026, round 57: MUST HOLD names ***_FILMCRAFT as the save folder (pointer to files-organize).
 - 261107: brain tidy: moved paths updated (0_MCP, 4_Versions/Core rule, research cache folders).
 - 261107: connectors folder is llllloc/1_Connectors/<group>/<Connector>/ (his words: all connectors in one folder).
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.

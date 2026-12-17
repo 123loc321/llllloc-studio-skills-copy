@@ -22,10 +22,10 @@ Root: `~/Desktop/Claude`, with `llllloc/` (what Claude reads to do a job) and `l
 
 | Part | Where | Cap | A change goes back as |
 |---|---|---|---|
-| The core rule | `llllloc/0_Core rule/Core Rule.md`, copied into `AGENTS.md` by `brain_check.py`; `CLAUDE.md` loads `AGENTS.md` (6 Nov 2026) | WARNING: 3,500 characters and 20 rules (15 Oct 2026). No Claude limit behind them. | The FULL new text in the chat, never a diff. After his yes: old version to `llllloc_workflow/4_Versions/Core rule/` with its date, new text to `Core Rule.md`. |
+| The core rule | `llllloc/0_Core rule/Core Rule.md`, copied into `AGENTS.md` by `brain_check.py`; `CLAUDE.md` loads `AGENTS.md` (6 Nov 2026) | WARNING: 20 rules, and `AGENTS.md` under 200 lines (8 Dec 2026). No character cap: Claude sets none. | The FULL new text in the chat, never a diff. After his yes: old version to `llllloc_workflow/4_Versions/Core rule/` with its date, new text to `Core Rule.md`. |
 | Router | skill `llllloc:router` | No own cap (10 Nov 2026) | Commit and push, the plugin syncs (`llllloc:task-skill-creator` DELIVER) |
 | Project skills | `llllloc:project-creatives`, `-code`, `-workflow`, and `llllloc:task-sending-files` | No own cap (10 Nov 2026). Top rules first | Commit and push, the plugin updates from GitHub (`llllloc:task-skill-creator` DELIVER) |
-| Skills | the `llllloc` plugin from GitHub (marketplace `llllloc-brain`, git source, auto-update, 6 Nov 2026), master `llllloc/2_Skills/<group>/<name>/`. Never a copy in `~/.claude/skills/` and never the same marketplace name twice on one Mac | HARD: description under 1,024 characters (enforced). SKILL.md under 16,500 characters, so all of it comes back after compacting (5,000 tokens per skill, 25,000 for all). | Commit and push through `llllloc:task-skill-creator` DELIVER (6 Nov 2026). |
+| Skills | the `llllloc` plugin from GitHub (marketplace `llllloc-studio-skills`, git source, auto-update, 6 Nov 2026), master `llllloc/2_Skills/<group>/<name>/`. Never a copy in `~/.claude/skills/` and never the same marketplace name twice on one Mac | HARD: description under 1,024 characters (enforced). SKILL.md under 16,500 characters, so all of it comes back after compacting (5,000 tokens per skill, 25,000 for all). | Commit and push through `llllloc:task-skill-creator` DELIVER (6 Nov 2026). |
 | Skill kits and versions | `llllloc/2_Skills/<group>/<name>/` and its `Old/` | A file over 100 lines opens with a contents list | Edit in place. Old versions go to `Old/`. |
 | Program how-tos | `llllloc/4_Lessons/Programs/<Program>/` | Same | Edit in place |
 | Workflow lessons | `llllloc_workflow/1_Lessons/Lessons_Workflow.md` | One short dated section per lesson. Sections over 30 days old move to `llllloc_workflow/5_Old reports/` (21 Oct 2026) | Append only |
@@ -90,7 +90,7 @@ Each finding ends in one of three ways only (21 Oct 2026): a lesson line or a qu
 The current best way to run the llllloc workflow inside its Claude project. HEALTH measures against this list. Only `llllloc:task-workflow-update` adds, changes or removes a line, each with its date and source (14 Oct 2026).
 
 From the review of 15 Oct 2026 (Anthropic docs and two studies):
-- The always-on text is the core rule only: under 3,500 characters and 20 rules. Full compliance falls from 94 percent at 10 rules to 24 percent at 40 (arXiv 2607.19257). Hard stops first, because the last rules in a block fail about three times more often (arXiv 2507.11538).
+- The always-on text is the core rule only: 20 rules at most, `AGENTS.md` under 200 lines, no character cap (8 Dec 2026: the docs target 200 lines per file, and adherence falls with rule count, not length, code.claude.com/docs/en/memory, arXiv 2607.19257). Full compliance falls from 94 percent at 10 rules to 24 percent at 40 (arXiv 2607.19257). Hard stops first, because the last rules in a block fail about three times more often (arXiv 2507.11538).
 - Task rules are skills, not plain files: a skill has a trigger and stays in context once loaded (code.claude.com/docs/en/skills). The router loads one per thread.
 - Compacting: core rule 13. After compacting, the skill list comes back and each loaded skill keeps its first 5,000 tokens, 25,000 for all: keep skills short, top rules first (Claude Code 2.1.304, code.claude.com/docs/en/skills). A thread over 200K tokens that sits idle about an hour is summarized in the Code tab; `idleCompaction: false` turns that off (2.1.314, 10 Nov 2026).
 - A core change reaches new sessions only: `CLAUDE.md` and its imports load at session start (code.claude.com/docs/en/memory, 29 Oct 2026).
@@ -103,7 +103,7 @@ From the review of 17 Oct 2026 (speed):
 
 From the review of 18 Oct 2026 (ambition and parallel threads):
 - Aim higher, not bigger: the goal behind the ask, the top expert's method from the rawest material, other fields' methods, never their voice (felixrieseberg.com, 13 Oct 2026). Core rule 11 holds it, `llllloc:task-be-ambitious` the full method. A judge needs real proof, or it gives an opinion (promptedbyeric.substack.com, 16 Oct 2026).
-- Parallel threads pay only for parts that share no file and no choices. Multi-agent work costs about 15 times the tokens of a chat (anthropic.com/engineering/multi-agent-research-system). The rules: `llllloc:project-workflow` SPLIT.
+- Parallel threads pay only for parts that share no file and no choices. Multi-agent work costs about 15 times the tokens of a chat (anthropic.com/engineering/multi-agent-research-system). The rules: `llllloc:task-split`.
 
 From the review of 21 Oct 2026 (memory, caps, tests):
 - The memory index holds one short line per memory, about 150 characters, and every memory file is listed. Claude loads its first 200 lines or 25 KB and cuts from the bottom, where the newest lines sit (code.claude.com/docs/en/memory, 10 Nov 2026).
@@ -122,6 +122,11 @@ From the review of 10 Nov 2026 (Fable 5.2, platform.claude.com/docs, Prompting C
 From the review of 6 Dec 2026 (skill libraries and tests):
 - A similar skill that wins over the right one (shadowing) costs more than a long skill list: results fell up to 21 percent at 202 skills, and the extra context did almost no harm (arXiv 2605.24050, two older models). HEALTH runs `shadow_check.py`.
 - A test set where both versions pass every case is too easy. Cases come from real misses, run three times each, and a set that passes 70 to 90 percent teaches more (uber.com/blog/optimizing-ubers-agent-skills, 23 Nov 2026). The method: `llllloc:task-skill-creator` `testing.md`.
+
+From the review of 11 Dec 2026 (split task, report in `llllloc_workflow/5_Old reports/2026-12-11_Lead session orchestrator/`):
+- Split by context, never by steps of one chain: sequential phases of the same work lose context at each handoff, and multi-agent work uses 3 to 10 times the tokens (claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them, 23 Jan 2026). DOCS.
+- The speed-up of a split is capped by its longest chain of waiting parts (Amdahl's law; Google/MIT 180-setup study: +81% on parallel tasks, -39 to -70% on sequential planning, arXiv 2512.08296). Each split plan card shows its own ceiling. DOCS.
+- A nested session started on his own message needs no click (his Mac, pilot 11 Dec 2026); a start on a turn the app began is refused, so the next wave goes by message to an idle lane, or as a card he clicks. TESTED.
 
 From the Anthropic docs:
 - Skill size, description and test rules have one home: `llllloc:task-skill-creator` THE RULES ON ONE SCREEN.

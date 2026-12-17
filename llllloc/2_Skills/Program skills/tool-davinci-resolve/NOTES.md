@@ -1,3 +1,5 @@
 - 27 Oct 2026 (a client grade V3.0 thread): new GRADE TREE section: no node API, CopyGrades across timelines then put values back, ApplyGradeFromDRX fails, groups, SetCDL/SetLUT with RefreshLUTList, ExportCurrentFrameAsStill, a modal window blocks every UI call, render steps with sharpening check.
 - 261107: brain tidy: moved paths updated (0_MCP, 4_Versions/Core rule, research cache folders).
 - 261107: connectors folder is llllloc/1_Connectors/<group>/<Connector>/ (his words: all connectors in one folder).
+- 261212: GRADE TREE step 2: ApplyGradeFromDRX works now (MCP 5.14, Resolve 21.1.1, 24 of 24 in the references-color-grading calibration); ExportLUT needs the Color page. His words: "finish this". Old copy: Old/261212_before_drx_works.
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.

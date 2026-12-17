@@ -1,96 +1,118 @@
 ---
 name: references-color-grading
-description: 'Reads the colour grade of a still or a video the way a senior colourist would: the contrast curve with its toe and shoulder, black level and highlight roll-off, the split tone (shadow hue against highlight hue), saturation by luminance zone, skin placement on the vectorscope, the film stock or print family it sits in (print emulation, bleach bypass, teal and orange, halation), SDR or HDR, log or graded, and how the look holds or drifts across shots. Measures with ffmpeg scopes and signalstats, ffprobe colour fields and a Lab read in Python. Writes a grade sheet with a node order for DaVinci or Lumetri, a LUT when a before and after exist, and prompt lines. Loads with llllloc:references, which holds the shared rules and the dossier. Runs when the user types its name or when the router picks it for a dropped look with this grade, this colour, this film look, match this, LUT, or a colour reference for a film or image. One still''s light and lens are llllloc:references-photo; the cut is llllloc:references-edit.'
+description: 'Reads the colour grade of a photo, still or video the way a senior colourist would, as numbers per zone, hue and shot: tone curve (black and white points, toe, shoulder, mid slope), shadow, mid and highlight tint, saturation by luma and the six vectors, palette, skin on the vectorscope from a detected face, key-to-fill, white balance in Kelvin, memory colours, grain, halation, vignette, sharpening, SDR or HDR, log or graded, scene looks and drift across shots. A before and after gives the exact grade as ASC CDL and a LUT proved in delta E 2000. Writes the shared grade.json, a grade sheet, numbers for DaVinci (measured maths), Premiere, Final Cut, Photoshop, Lightroom, Capture One and more, and prompt lines. Loads with llllloc:references. Use when he types its name or the router picks it for a dropped look: this grade, this colour, film look, match this, LUT. Light and lens of a still: llllloc:references-photo; the cut is llllloc:references-edit; grading his footage is llllloc:task-colorist.'
 ---
 
-# llllloc:references-color-grading (17 Oct 2026, his words: "should i add one for colorgrading reference as well" then "Option A")
+# llllloc:references-color-grading (rebuilt 12 Dec 2026, his words: "the value of each element in the image, skin tone, light, brightness, contrast level, saturation, hue ... the tone of shadow, highlight and midtone ... analyse and identify them perfectly"; core goal: "recreate any type of video ref i gave you 100% down to the smallest detail")
 
-A grade is a curve and a colour system, applied to every shot. It is read as numbers on scopes first, then as the colourist's decisions: where the blacks sit, how the highlights roll off, which hues live in the toe and the shoulder, where the skin sits, what was taken out. The output is a grade sheet: a new film or image can be graded or prompted to the same system. A still's light, lens and composition: `llllloc:references-photo`. The shot's camera: `llllloc:references-cinematography`. The cut: `llllloc:references-edit`. Shared rules, modes, the dossier and the reply: `llllloc:references`.
+A grade is a set of decisions: where black and white sit, how the toe and shoulder bend, which tint lives in each zone, how saturation falls with brightness, where skin sits, what texture is laid on top, and how all of it holds across shots. This skill measures every one of them with tools, writes them as numbers with their error, and hands them to `llllloc:task-colorist`, which grades his footage to them and proves the match. Shared reference rules, the six passes and the dossier: `llllloc:references`.
 
 ## TOP RULES
 
-1. Scopes before adjectives. "Moody" and "cinematic" are not findings; "blacks lifted to Y 28 of 255, highlights rolling off from the 90th percentile at 196 to a max of 221, shadows at hue 215° and highlights at 48°, a 167° split" is.
-2. Read the curve as a shape: toe, midtone slope, shoulder, where it clips. Then the colour on top of it: the split tone, the saturation by zone, the cast. A look is the curve plus the split; the palette of the scene is the art direction, not the grade.
-3. Skin is the anchor. Report where skin sits (luminance range and vectorscope angle against the skin line) before anything else, because every other choice is made around it.
-4. Mechanism transfers, material by ownership. The curve, the split, the saturation map, the stock family, the grain and halation recipe all transfer to new footage. His own and a client's footage and stills are graded as given; an outside reference supplies its system, its images come in when he says so. No legal rule caps a job (his words, 17 Oct 2026).
+1. Numbers, not adjectives. "Moody" is not a finding; "black 0.1 IRE with 14.7 percent crushed, white 82 IRE rolled off, mids tint Lab hue 166 C 2.5, skin 116.5 deg (6.5 under the 123 line)" is. Every number carries its tool; `~` is by eye; `unknown` is a field nothing could read.
+2. The honest limit, said in every sheet (Perplexity report and selftest, 12 Dec 2026): from one graded picture no tool gets the exact grade back, because the scene's own colours and the grade are mixed in the pixels. A before and after (PAIR) gives the grade exactly. A single reference gives TARGETS: numbers to reach on the scopes of the new footage. Transfer onto other footage is an estimate and, on different content, measured worse than doing nothing.
+3. Grade colour lives in the near-neutral pixels. Tints are read on the lowest-chroma third of each zone, never on the mean: the mean is the set's palette (art direction), not the grade.
+4. Skin is the anchor. Faces are found by Apple Vision (its landmarks detector when glasses or a visor hide the eyes); skin is read inside the face, following the face's own hue under coloured light, as vectorscope angle against the 123 deg line, IRE, chroma and spread. A 5 deg move is already large. Skin without a face is marked `~` and never drives drift.
+5. Pipeline first. Video: SDR or HDR, range, primaries, transfer, bit depth and log tells from the probe; HDR frames are code values, never SDR nits. Photo: the embedded profile (Display P3, Adobe RGB) is converted to sRGB by ColorSync and decoded with the sRGB curve, never read raw (selftest: a P3 JPEG read unconverted is off by dE 1.7); HEIC, PSD and camera raw files read too (raw = the camera's default render, not a graded reference); camera data (lens, ISO, white balance) from exiftool.
+6. Read texture on FULL sources only. A web re-encode erases grain (selftest: 4.84 to 2.02 code values at crf 28) and smears halation; colour, tone and skin survive it (split within 2.2 deg, skin within 0.3 deg).
+7. A stock name is never a guess. The look bank names a family only when the nearest look is within distance 4.0 and leads by a margin of 2.0; else write the measured tells (crushed or lifted toe, rolled shoulder, saturation by zone, split pair, mono) and `unknown` for the stock.
+8. Use the shared timeline. Shots come from `timeline/cuts.json` of `llllloc:references-edit`, keyed by its ids; this skill writes only `timeline/grade.json`. Job material stays in the job (H10), never under `llllloc/`.
+9. Read the colourist's mind, then copy or adapt (14 Dec 2026, his words: "dont just copy and paste 100% blindly, think about the mindset, the pattern, thinking ... of the creators of the ref, and apply it to my work smoothly ... while preserving the original style, spirit"). Every FULL read ends with `grade_profile.py`: the grade as RELATIONS (skin and subject against ground, curve, saturation by zone, who carries the colour, FIXED or matched per shot, habit per scene type); a RULE only when it beats chance (sign test p < 0.05) or 3+ shots agree with no counter-case, else it follows the material. His footage gets the look through `adapt.py`: copy 100% by default, adapt only where the footage differs or a copy would break it, and report COPIED, ADAPTED (rule kept, why) and DROPPED.
 
-## MEASURE (run first, raw output to `_batches/`)
+## THE FILES
 
-```
-brew install ffmpeg; pip install opencv-python-headless numpy scikit-image scikit-learn colour-science    # once (core rule 1: no ask, name it in the reply)
-ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,color_range,color_space,color_transfer,color_primaries,bits_per_raw_sample -of default=nw=1 <file>   # tv or pc range, bt709 or bt2020, smpte2084 (PQ) or arib-std-b67 (HLG) = HDR, 10-bit
-ffprobe -v error -show_frames -read_intervals "%+#1" -select_streams v -show_entries frame=side_data_list -of json <file> | grep -i -A3 "mastering\|light level"   # HDR mastering and MaxCLL when present
-ffprobe -f lavfi -i "movie=<file>,signalstats=stat=brng" -show_entries frame=pkt_pts_time:frame_tags=lavfi.signalstats.YMIN,lavfi.signalstats.YLOW,lavfi.signalstats.YAVG,lavfi.signalstats.YHIGH,lavfi.signalstats.YMAX,lavfi.signalstats.UAVG,lavfi.signalstats.VAVG,lavfi.signalstats.SATAVG,lavfi.signalstats.HUEAVG,lavfi.signalstats.BRNG -of csv=p=0 > signal.csv   # per frame, average per shot
-ffmpeg -ss <t> -i <file> -frames:v 1 -vf "waveform=mode=column:intensity=0.1:graticule=green:flags=numbers:scale=ire" wf_<n>.png     # one per key shot
-ffmpeg -ss <t> -i <file> -frames:v 1 -vf "vectorscope=mode=color3:graticule=color:flags=name+white:intensity=0.1" vs_<n>.png
-ffmpeg -ss <t> -i <file> -frames:v 1 -vf "histogram=display_mode=parade:levels_mode=logarithmic" hist_<n>.png
-python3 - <<'EOF'   # the grade as numbers, one frame or still (run on 3 to 10 frames per shot and average)
-import cv2, numpy as np
-from skimage.color import rgb2lab, rgb2ycbcr
-from sklearn.cluster import KMeans
-im = cv2.imread("<frame>"); rgb = cv2.cvtColor(cv2.resize(im, (480, int(im.shape[0]*480/im.shape[1]))), cv2.COLOR_BGR2RGB)/255.
-lab = rgb2lab(rgb); L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]; C = np.hypot(a, b)
-p1, p25, p50, p75, p99 = np.percentile(L, [1, 25, 50, 75, 99])
-print(f"L: black p1 {p1:.1f}  mid p50 {p50:.1f}  white p99 {p99:.1f}  range {p99-p1:.1f}  mid slope {(p75-p25)/50:.2f}  (toe lifted if p1 > 6, shoulder soft if p99 < 92)")
-def hue(mask): return (np.degrees(np.arctan2(b[mask].mean(), a[mask].mean())) % 360, C[mask].mean())
-sh, hi = hue(L < np.percentile(L, 10)), hue(L > np.percentile(L, 90))
-print(f"split tone: shadows hue {sh[0]:.0f}° C {sh[1]:.1f}  highlights hue {hi[0]:.0f}° C {hi[1]:.1f}  split {abs((hi[0]-sh[0]+180)%360-180):.0f}°  (teal/orange ~ shadows 200-260°, highlights 40-80°)")
-print("chroma by zone:", " ".join(f"L{lo}-{hi_} {C[(L>=lo)&(L<hi_)].mean():.1f}" for lo, hi_ in ((0,25),(25,50),(50,75),(75,101))))
-print(f"cast: mean a {a.mean():+.1f} (red+/green-)  mean b {b.mean():+.1f} (yellow+/blue-)")
-ycc = rgb2ycbcr(rgb); skin = (L > 35) & (L < 75) & (a > 8) & (a < 30) & (b > 10) & (b < 40)
-if skin.sum() > 200: print(f"skin: {skin.mean()*100:.0f}% of frame  L {L[skin].mean():.0f}  vectorscope angle {np.degrees(np.arctan2(ycc[...,2][skin].mean()-128, ycc[...,1][skin].mean()-128))%360:.0f}° (skin line ~123°)")
-km = KMeans(6, n_init=4, random_state=0).fit(lab.reshape(-1, 3)[::10]); sh_ = np.bincount(km.labels_)/km.labels_.size
-from skimage.color import lab2rgb; print("palette:", " ".join(f"#{''.join(f'{int(v*255):02X}' for v in np.clip(lab2rgb(c.reshape(1,1,3))[0,0],0,1))} {s*100:.0f}%" for c, s in sorted(zip(km.cluster_centers_, sh_), key=lambda t: t[0][0])))
-g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(float); print(f"grain: shadow noise {cv2.Laplacian(g, cv2.CV_64F)[g < 60].std():.1f}  highlight noise {cv2.Laplacian(g, cv2.CV_64F)[g > 180].std():.1f}")
-EOF
-```
-
-- Per shot: average the signalstats keys between cut points (shot list from `llllloc:references-edit` or `scenedetect`). Plot YAVG, YLOW, YHIGH, SATAVG, UAVG, VAVG per shot. A step shared by every shot after a cut cluster is a scene-level look change; one shot more than about 1.5 MAD from its scene's median is a match issue, and say which.
-- Readings: YMIN near 16 with YLOW close to it is crushed; YLOW well above 16 is lifted or milky. YMAX at 235 with YHIGH close to it is clipped; YMAX under 235 with a soft YHIGH is a roll-off. BRNG above 0 on a tv-range file is out of legal. UAVG above 128 leans blue, VAVG above 128 leans red or magenta.
-- Log tell: histogram bunched in the middle, YMIN far above 16, YMAX far below 235, SATAVG very low, `color_transfer` unset or bt709. S-Log3 puts 18 percent grey near 41 percent; ARRI LogC4 near 28 percent. A graded Rec.709 file uses the 16 to 235 span with a visible toe and shoulder.
-- Halation: a red or orange fringe only around clipped highlights (CineStill 800T, or a Resolve halation node); bloom is a neutral glow. Gate weave is a slow 1 to 3 px drift of the whole frame.
-- A before and after of the same frame: `pip install lut-estimator` fits a 3D LUT and writes a `.cube`; or a 3x3 matrix plus per-channel curve in numpy, exported as `LUT_3D_SIZE 33` (red fastest). Apply with `ffmpeg -vf "lut3d=file=look.cube:interp=tetrahedral"`. From one graded image alone no tool recovers the LUT: the sheet carries the system instead, and says so.
-
-## THE PRO READ
-
-| Field | What to write |
+| File | Read when |
 |---|---|
-| PIPELINE | SDR or HDR (PQ or HLG, MaxCLL when present), range, primaries, bit depth, log or graded, the likely camera log when the footage is flat. |
-| CURVE | Black point, white point, midtone slope, toe shape (crushed, straight, lifted, milky), shoulder (hard clip, soft roll-off, where it starts), the contrast in one line, from L percentiles and YLOW, YHIGH. |
-| SPLIT TONE | Shadow hue and chroma, highlight hue and chroma, the split in degrees, the midtone cast; named when it is a known pair (teal and orange, cyan shadows with warm highlights of a print emulation, cool and clean, warm and dense). |
-| SATURATION | Chroma by luminance zone, the saturation curve shape (pulled in shadows, held in mids, pulled in highlights), the one hue allowed to stay strong, global saturation against the scene's palette. |
-| SKIN | Luminance range, vectorscope angle against the skin line, consistency across faces, whether skin was isolated (secondary) from the look. |
-| STOCK FAMILY | The family the look sits in with its tells: print emulation (dense blacks, neutral highlights, S curve with split in toe and shoulder, gamut compression), bleach bypass (high contrast, low saturation, dark shadows, grain), lifted film, digital clean, HDR bright. Name it as a family, never a certainty, with `~`. |
-| TEXTURE | Grain amount and where it lives (shadow noise against highlight noise), grain size, halation, bloom, softening, gate weave, vignette. |
-| ACROSS SHOTS | The scene-level looks as time ranges, how the system changes between scenes (warmer, denser, desaturated for the turn), the match issues by shot. |
-| WHAT MAKES IT LAND | The three to five choices with their numbers (Cullen Kelly: a look is a curve, a split and a saturation map, held). Also what reads generic: one orange and teal on everything, a LUT on log with no balance first, lifted blacks with no reason, saturation pulled everywhere. |
+| [method.md](method.md) | Before the first read: every field, its maths and thresholds, the grade.json schema, the limits with their measured numbers, the checks |
+| [programs.md](programs.md) | Before writing the sheet: how each number goes into DaVinci (house tree), Lumetri, ASC CDL, a .cube and a prompt, with its proof level |
+| [TESTS.md](TESTS.md), [NOTES.md](NOTES.md) | When this skill changes: the tests, and one line per past change |
+| `tools/` | `setup_read.py` copies them into the job. Each file says its use in its first lines |
 
-## THE GRADE SHEET
+Tools (`T` = `$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-color-grading/tools`): `setup_read.py` (probe, shots or a photo, 16-bit frames, venv), `read.py` (one shot or still), `read_all.py` (every shot in parallel, then scenes and family), `texture.py`, `shots.py` (scene looks, drift), `pair.py` (CDL + LUT from a before and after), `apply.py` (estimate onto a base + RECREATE check), `grade_profile.py` (the colourist's mind), `adapt.py` (copy or adapt onto his footage), `grade_only.py` (every still and video not the reference's source), `judge.py` (`llllloc:judge-colour`), `nodes.py` (numbers for every app), `maps.py` (a colourist's analysis maps, MATCH or MISS per map against ours: method.md MAPS), `resolve_primaries.py` + `resolve_measured.json` (Resolve's wheel maths, measured), `family.py` + `looks.py` + `bank.json` (look bank), `gradelib.py` (shared maths), `selftest.py`. The venv: `setup_read.py` builds the shared `~/.venvs/references-color-grading` once per Mac (hashed lock `tools/requirements-lock.txt`, `lockvenv.py`) and links it as `<work>/.venv`. Never matplotlib: it breaks colour-science on his Mac. Never `pip install` into it by hand: a bump goes through the weekly tool check. Also `brew install ffmpeg exiftool` (sips and Apple Vision are built into macOS).
 
-The dossier (`llllloc:references`) carries what recurs across his references. The sheet is the usable part, written to the job's `*_CLAUDE/2_References/GRADE_<name>.md` (or beside the dossier when no job is named):
+## DEPTH (pick before reading)
+
+| Tier | For | Reads | Time |
+|---|---|---|---|
+| SKIM | a photo or still, a pulled ref, one shot | `setup_read.py` (converts the photo's profile), `read.py --transfer srgb` for a photo, `nodes.py` | about 5 to 20 s |
+| FULL | his dropped video, the hero ref of a job | `setup_read.py` + `read_all.py` (every shot, texture, scenes, drift, family), `nodes.py` on each scene look's hero shot, RECREATE check | about 1.5 min for a 90 s clip of 33 shots |
+
+## THE READ
+
+Copy this checklist into the status list and tick it:
+
+```
+- [ ] 1 Setup: probe, shots (timeline/cuts.json or own), 16-bit frames, venv
+- [ ] 2 Read every shot (read_all.py): tone, zones, saturation, palette, memory colours, skin, light, texture
+- [ ] 3 Scene looks and drift (shots.py), family tells (family.py)
+- [ ] 4 Contact sheet and maps.py sheet of each hero shot opened: every number checked by eye
+- [ ] 5 PAIR when a before and after exist (pair.py); else RECREATE check on a base (apply.py)
+- [ ] 6 Program numbers per scene look (nodes.py, programs.md)
+- [ ] 7 Colourist mind: grade_profile.py, its rules checked against the contact sheet, MIND written in the sheet
+- [ ] 8 Sheet and grade.json written, research done, dossier and index updated
+```
+A number that fails the contact-sheet check (step 4): go back to step 2 for that shot (more frames, a cleaner frame) or name it as a miss; never keep it.
+
+1. Setup. `python3 -I "$T/setup_read.py" <file> "<job>/*_CLAUDE/2_References/_batches/<source>/grade_read" --timeline "<job>/*_CLAUDE/2_References/<ref>/timeline" --per-shot 3`. No `cuts.json` yet: it detects cuts itself into `grade_cuts.json` and says so. Frames land in `_batches/<source>/Claude screenshots/grade/shot_<id>_<s>s.png`, kept.
+2. Read. In the work folder: `.venv/bin/python read_all.py --timeline <ref>/timeline --workers 8`. It writes `grade_<id>.json` per shot, `timeline/grade.json` and `family.json`.
+3. Look. Build and open the contact sheet (method.md, CHECK): each tile shows black, white, chroma and skin. A number that disagrees with the picture is a tool miss: name it, never keep it.
+4. Hero shots. For each scene look pick the shot with a face and the widest frame. `nodes.py --entry grade_<id>.json --out GRADE-NODES_<name>_<look>.md`.
+5. PAIR (his own footage before and after, or a reference with its ungraded plate): `pair.py --before b*.png --after a*.png --out <folder> --holdout last`. Gives the CDL, the luma curve, the saturation map and a proved `.cube` (held-out delta E 2000 mean and p95).
+6. RECREATE check (no pair): `apply.py --ref <hero frame> --base <a neutral frame of his footage> --out <png> --mode anchors --cube <estimate.cube> --json <report>`. Same scene: `--mode full`. It prints the recreated numbers next to the untouched base. Ship the estimate only where it beats untouched; else the TARGETS carry the look.
+
+## COLOURIST MIND AND APPLY TO HIS FOOTAGE (14 Dec 2026)
+
+- Profile: `.venv/bin/python grade_profile.py --work <grade_read> --name <ref> --timeline <ref>/timeline` (a still: `--frames <png> --transfer srgb`). Writes `timeline/grade_profile_<name>.json`, prints the rules. Subject masks come from Apple Vision (people and products), skin from the face. One picture gives "observed once", never a rule.
+- Status per key: RULE (relation beats chance) and FIXED (the colourist locked it, spread under its scale) are copied; MATCHED PER SHOT keeps the footage's own value inside the reference's per-shot range; FOLLOWS THE MATERIAL is left as the footage has it and listed as dropped. A scene type (night or low key, day exterior, interior, product) with 2+ shots gives its own habit.
+- Apply: `.venv/bin/python adapt.py --profile <json> --target <his frame> --out <job>/*_CLAUDE/3_Design/<ref>_on_<shot> --name <shot>`. Order: tone, look (zone tints, saturation), skin angle, then the separation rule under a soft subject mask (1.5 stops at most). A target that is a reference shot's source (structure, brightness order, relations, pair-fit residual: method.md): copied 100%. A wide-spread RULE holds its direction only. Then a MAPS CHECK on the hero shot fixes what the colourist held. It writes the picture, a global .cube, the relation table, the three lists and the local step as numbers for DaVinci, Lightroom, Capture One, Photoshop and Premiere.
+- GRADE ONLY (his method, approved 14 Dec 2026): another set, or unsure, takes the grade keys only, through `grade_only.py` (stills, and `--video` with one grade and one exact .cube per shot, one skin level per scene): black, white, roll-off, shadow density, contrast (follow the reference, a bit past it if better), brightness, saturation per element, skin hue, the deep-shadow cast when it holds. Never the backdrop colour, the light or web grain. Why and how: method.md.
+
+## LIMITS (measured, 12 Dec 2026, selftest and two real reads)
+
+- PAIR: held-out LUT delta E 2000 mean 0.13, p95 0.36; CDL parameters exact; luma curve within 0.003; saturation map within 0.07. Colours the pictures never had: mean 4.5, p95 13.9 (the cube falls back to its CDL part there).
+- One graded picture: split hue within 9 deg, skin angle within 0.8 deg (L within 2.6), toe and shoulder right only with a true black and white in frame. Family: 3 of 13 (rule 7).
+- Estimate on the same scene: pixel delta E 3.5 (untouched 6.5). On different content: worse than untouched (8.6 against 6.8 on the true grade). This is why TARGETS lead.
+- Colourist mind and grade only (selftest, method.md): own source back at dE 0.07; a relight is not taken for it; relations held where a plain copy misses; one scene's skin within 0.2 deg and 0.1 L.
+- Photo: Display P3 JPEG within dE 0.7 of its sRGB original after conversion, HEIC within 1.3 (codec loss).
+- Resolve: Lift, Gamma, Gain, Saturation, Temp, Tint and CDL maths measured from Resolve itself (programs.md); Lumetri, Camera Raw, Capture One and Final Cut slider maths are not published and not measured yet, so their sliders stay TARGETS.
+
+## OUTPUT (in the job, never in `llllloc/`)
+
+- `<job>/*_CLAUDE/2_References/GRADE_<name>.md`, the sheet:
 
 ```markdown
-# GRADE <name>                <date> · built by llllloc:references-color-grading
-## PIPELINE      SDR/HDR, range, primaries, bit depth, log or graded
-## CURVE         black, white, mid slope, toe, shoulder (numbers with source)
-## COLOUR        split tone, cast, chroma by zone, skin placement, palette hexes
-## FAMILY        stock or print family with its tells, marked ~
-## TEXTURE       grain, halation, bloom, vignette
-## ACROSS SHOTS  the looks by scene, the match issues
-## NODE ORDER    for DaVinci: CST in (log to DaVinci Wide Gamut or ACEScct) > balance (offset) > primary contrast and saturation > secondary skin > look (curves, split tone) > print emulation > grain and halation > CST out. For Lumetri: Basic (white balance, tone, blacks and whites) > Curves (RGB, hue vs sat) > Color Wheels (shadow and highlight tint for the split) > HSL Secondary (skin) > Creative (Faded Film, Look LUT) > Vignette. Each step with its target number from above.
-## LUT           the .cube when a before and after exist, else "system only"
-## PROMPT LINES  for llllloc:task-prompt: the curve in words (dense blacks, soft highlights), the split in two hues, the saturation map, skin warm and held, the texture; no stock name unless he asks
-## OPEN          frames not measured, family not sure, skin not found
+# GRADE <name>          <date> · llllloc:references-color-grading · source grade FULL|SKIM
+## PIPELINE      SDR/HDR, range, primaries, transfer, bit depth, log tell
+## LOOKS         each scene look: time range, shots, hero shot
+## TONE          black and white IRE, toe and shoulder words + indexes, mid slope, contrast, crush and clip percent
+## ZONES         shadows, mids, highlights: tint a b (hue, C) as RGB offset and wheel angle, chroma, neutral CCT
+## SATURATION    chroma by luma, six vectors (hue offset, chroma), colourfulness, palette with shares, harmony
+## SKIN          angle against 123, IRE, chroma, spread, key-to-fill stops and side, per look
+## LIGHT         neutral CCT and Duv, dynamic range, practicals, memory colours (sky, foliage, whites, neutrals)
+## TEXTURE       grain (std, size, mono or colour, by zone), halation radius and colour, bloom, vignette, sharpening, CA
+## FAMILY        measured tells; stock only over the 2.0 margin, marked ~
+## ACROSS SHOTS  drift by shot with cause
+## MIND          the rules with their evidence (RULE, FIXED, MATCHED PER SHOT, follows the material), habits per scene type; on an apply: COPIED, ADAPTED, DROPPED
+## TRANSFORM     PAIR: CDL + cube with its proof | else: TARGETS, and the estimate cube only if it beat untouched
+## PROGRAMS      from GRADE-NODES: DaVinci house tree, Lumetri, prompt lines
+## OPEN          every unknown by name
 ```
+
+- `<ref>/timeline/grade.json` (schema in method.md): one entry per shot keyed by the cuts.json id, scene looks, drift.
+- `GRADE-NODES_<name>_<look>.md`, `.cube`, `.cdl` beside the sheet. Raw reads stay in `_batches/<source>/grade_read/`.
+
+## SHARED TIMELINE (with edit, sound and motion)
+
+Run order when the four load: `llllloc:references-edit` makes `cuts.json` first, then sound, colour and motion side by side. This skill reads `cuts.json` (and `clock.json` when it needs frame times), writes `grade.json`, and never measures cuts, beats or motion itself, except its own minimum `grade_cuts.json` when edit has not run.
 
 ## RESEARCH (with `llllloc:task-research`)
 
-The colourist and the facility (credits, Shots, LBB, the DP's interview), the DP's intent (the camera, the lenses, the log), the look's trade name and lineage (print emulation and the stocks it imitates, bleach bypass, the CineStill halation, a known LUT family), the colourist's own breakdown or talk (Mixing Light, Lowepost, Cullen Kelly, the SMPTE print-stock article, a Resolve or Lumetri tutorial that rebuilds it), whether it is durable or a trend of the year, what breaks when copied (a LUT on unbalanced log, split tone with no skin secondary, grain added before the shoulder). Cache: `llllloc/5_Research cache/jobs/reference-analysis.md`.
-
-## WHAT TRANSFERS, WHAT DOES NOT
-
-Transfers: the curve shape, the black and white placement, the split tone, the saturation map, the skin placement, the stock family and its node order, the texture recipe, the way the look changes between scenes. Does not, from an outside reference: its footage, its palette as art direction (the colours of the set and costumes are a design choice, not the grade), unless he asks. From his own or a client's footage: everything.
+The colourist and facility (credits, Shots, LBB), the DP's camera and log, the look's lineage (print emulation, bleach bypass, CineStill halation, a known LUT family), the colourist's own breakdown (Mixing Light, Lowepost, Cullen Kelly), durable or trend, what breaks when copied. Cache: `llllloc/5_Research cache/jobs/reference-color-grading-tools.md`, the Perplexity report in `5_Research cache/perplexity/`.
 
 ## HAND-OFF
 
-`llllloc:tool-premiere-pro` builds the NODE ORDER in Lumetri on his footage; a `.cube` goes in as a Look or an Input LUT. `llllloc:task-prompt` uses PROMPT LINES for an image or video prompt. `llllloc:tool-magnific` uses the curve and split for an upscale's colour. `llllloc:task-colorist` owns the grading itself (21 Oct 2026); this skill only reads. The same film often loads `llllloc:references-cinematography` (the shot) or `llllloc:references-edit` (the cut), and the sheets cross-reference by shot number.
+`llllloc:task-colorist` grades his footage to the TARGETS (house tree, `davinci-tree.md`) and proves the match with this skill's `read.py` on its result. `llllloc:tool-davinci-resolve` sets a cube with `SetLUT` or a CDL with `SetCDL`. `llllloc:tool-premiere-pro` loads the cube as a Lumetri Look by hand. `llllloc:task-prompt` takes PROMPT LINES, numbers and words only. A client's own footage goes in as given; an outside reference gives its system.
+
+## THE REPLY
+
+Line one in bold: the look in one sentence with its key numbers. Then the strongest finding with its number and tool, the looks across shots, PAIR proof or the honest limit, what research added with links, the misses by name, the file cards (`llllloc:task-sending-files`).

@@ -13,12 +13,13 @@ A person in a reference is read as what is there: the geometry of the pose, the 
 2. Measure first, then one neutral word. Shoulder to hip ratio and face measures from landmarks, then a plain descriptor (slim, athletic, broad, soft, hourglass). Loaded words give caricature in a prompt.
 3. Hair and clothes by their trade names. Hair type 1A to 4C, length by the body landmark it reaches, cut, part, finish, colour technique. Garments by silhouette, fit, fabric, construction and closure. A guessed brand or a vague "nice dress" sends the next skill nowhere.
 4. One attribute per source. When several references come in, the sheet says which gives the pose, which the hair, which the wardrobe. Mixing them in one prompt blends them.
+5. Creator mind, then copy or adapt (14 Dec 2026, his words: understand the creator's mind; copy 100%, but when the target differs, apply their rules smoothly and keep the style and spirit). A set read ends in the stylist, casting and movement director's rules, each tested against chance; a new target gets the rules, never the pixels. STYLE copies: pose energy, styling logic, expression range. CONTEXT stays his: his talent, body, wardrobe, culture, brand (hub TRANSFER).
 
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-pip install mediapipe rtmlib py-feat transformers torch pillow opencv-python-headless     # once (core rule 1: no ask, name it in the reply); py-feat needs Python 3.11+
-python3 - <<'EOF'   # pose: joint angles, tilts, weight share (MediaPipe, 33 landmarks; model file pose_landmarker_heavy.task)
+python3 -I "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-people/tools/lockvenv.py" "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-people/tools"   # once per Mac, skipped after: ~/.venvs/references-people on Python 3.12 (mediapipe, rtmlib, onnxruntime, py-feat, transformers, torch, pillow, opencv; exact versions in tools/requirements-lock.txt). Run Python as ~/.venvs/references-people/bin/python
+~/.venvs/references-people/bin/python - <<'EOF'   # pose: joint angles, tilts, weight share (MediaPipe, 33 landmarks; model file pose_landmarker_heavy.task)
 import math, mediapipe as mp
 from mediapipe.tasks import python; from mediapipe.tasks.python import vision
 opts = vision.PoseLandmarkerOptions(base_options=python.BaseOptions(model_asset_path="pose_landmarker_heavy.task"))
@@ -33,8 +34,8 @@ print("shoulder tilt", tilt(11,12), "hip tilt", tilt(23,24), "contrapposto", til
 m=(P[23].x+P[24].x)/2; dL,dR=abs(P[27].x-m),abs(P[28].x-m); print("weight L share ~", round(dR/(dL+dR+1e-9),2))
 print("shoulder:hip width", round(abs(W[11].x-W[12].x)/(abs(W[23].x-W[24].x)+1e-9),2), "min visibility", round(min(l.visibility for l in P),2))
 EOF
-python3 -c "from feat import Detectorv2; f=Detectorv2(device='cpu').detect('<file>', data_type='image'); print(f.aus.round(2)); print(f.poses); print(f[['valence','arousal']])"   # expression as action units, head pose
-python3 - <<'EOF'   # garments: masks per garment, then zero-shot labels per crop
+~/.venvs/references-people/bin/python -c "from feat import Detectorv2; f=Detectorv2(device='cpu').detect('<file>', data_type='image'); print(f.aus.round(2)); print(f.poses); print(f[['valence','arousal']])"   # expression as action units, head pose
+~/.venvs/references-people/bin/python - <<'EOF'   # garments: masks per garment, then zero-shot labels per crop
 from transformers import pipeline; pipe = pipeline("zero-shot-image-classification", model="patrickjohncyh/fashion-clip")
 print(pipe("<crop>", candidate_labels=["slip dress","A-line midi skirt","oversized blazer","tailored blazer","wide-leg trousers","straight jeans","trench coat","bomber jacket","knit polo"])[:3])
 print(pipe("<crop>", candidate_labels=["satin","crepe","denim","tweed","leather","jersey","poplin","linen","sequin","lace"])[:3])
@@ -78,6 +79,10 @@ The dossier (`llllloc:references`) carries what recurs across his references. Th
 ## PROMPT LINES  shot and camera height, body position, weight, hands, head and gaze in degrees, one micro-gesture; each garment's construction; "preserve silhouette, length, colour, seams"; which reference gives which attribute
 ## OPEN          joints not visible, fabric not sure
 ```
+
+## CREATOR MIND, THEN COPY OR ADAPT (14 Dec 2026)
+
+Method, traits, nulls and checks: [method.md](method.md). The tools are shared in `references-photo/tools/`: `still_traits.py` measures each picture, `creator_mind.py profile` writes `timeline/people_profile_<name>.json` (the rules that beat chance, against a genre baseline of other makers when one exists, with counter-cases), `creator_mind.py fit` takes them to a new target. First the style check (`references-art/tools/csd_style.py coherence`: does the set hold one style beyond other makers?). Input: 3 or more pictures from one editorial, campaign or look book; one picture gives choices, never a rule. Copy 100% by default. Adapt only what the target changes (aspect, subject, facing, source colour, scale). Every use writes the three lists (copied, adapted, dropped) at the head of the PROMPT LINES, casting brief or pose plan, and the sheet gets a MIND section. Check: `mind_selftest.py --medium people`.
 
 ## RESEARCH (with `llllloc:task-research`)
 

@@ -1,3 +1,9 @@
+## FROM SKILL.md 0b (moved here 12 Dec 2026 to keep SKILL.md under 16,500 characters)
+
+His rule (7 Dec 2026): the creator's own tool comes first where it is faster or better. py-premiere reads a saved `.prproj` with no Premiere: inventory, sequences, clips, markers, keyframes, offline media, captions (the connector cannot read captions), a batch over many projects, any read while Premiere is closed or busy. The connector keeps the open project: unsaved work, custom track names, untouched Motion and Opacity values, pixels, renders, and every sequence version (4b). Writes: py-premiere for markers, bins, imports, effect values or keys across many files, or with Premiere closed. Imports still get the pink label and bin rules (2, 4b). Only on a file not open in Premiere, saved as the next version file beside it, never over the original. Read it back. Premiere 2027 opens py-premiere files intact (tested 7 Dec 2026). Indexes are 0-based; caption-track writes are not yet seen in Premiere. Install once: `uv tool install py-premiere`. Run:
+`~/.local/share/uv/tools/py-premiere/bin/python "$HOME/Desktop/Claude/llllloc/2_Skills/Program skills/tool-premiere-pro/scripts/prproj_inventory.py" <file.prproj>... [--sequence "<name>"] [--json <out>]`
+Tests, the comparison and traps: `references/py-premiere.md`.
+
 # py-premiere: reading and writing .prproj files without Premiere (7 Dec 2026)
 
 Contents: 1 What and where. 2 When to use it. 3 What it reads right (tested). 4 Writes (tested). 5 Against the connector. 6 Traps. 7 API in six lines.

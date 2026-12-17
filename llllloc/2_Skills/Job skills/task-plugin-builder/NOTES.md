@@ -7,3 +7,4 @@ Old app words fixed after the move to the Claude Code project (workflow audit, h
 
 - 261110: the old `.skill` file delivery line now names commit and push (workflow update, his yes).
 - 14 Nov 2026: icons are Phosphor first (master rule ICONS in task-design references/craft-library.md); his words in Your words.md.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.

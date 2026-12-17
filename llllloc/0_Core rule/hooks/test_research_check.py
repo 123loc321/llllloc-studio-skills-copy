@@ -52,3 +52,21 @@ assert "section 0" in s(tool("Write", file_path="/job/5_Prompts/A_V1.html"), tex
 assert "Core rule 9" in s(tool("Skill", skill="llllloc"), text("No lines.")), "the Loaded check still works"
 assert run("stop-check", [HUMAN, tool(NODE, **PROMPT)], stop_hook_active=True) == "", "blocks once only"
 print("all research hook checks passed")
+
+# trigger words (15 Dec 2026): his research prompt or "be ambitious" makes the skill a yes, hook-checked
+PASTED = {"type": "user", "origin": {"kind": "human"}, "message": {"content": "Act as an elite strategic consultant ... Be ambitious."}}
+ROUTE = tool("Skill", skill="llllloc:router")
+END = text("Done.\n\n**Skill check:** none\n\n**Loaded:** `core` `llllloc:router`\n\n**Time:** `1 min 0 s`")
+out1 = run("stop-check", [PASTED, ROUTE, *[SEARCH]*5, END])
+assert "anthropic-skills:deep-research" in out1 and "llllloc:task-be-ambitious" in out1, "trigger skills not loaded are blocked"
+both = [tool("Skill", skill="anthropic-skills:deep-research"), tool("Skill", skill="llllloc:task-be-ambitious")]
+assert "trigger words" not in run("stop-check", [PASTED, ROUTE, *both, *[SEARCH]*5, END]), "loaded trigger skills pass"
+echo = run("router-echo", [], prompt="go deep research this, be ambitious")
+assert "TRIGGER WORDS" in echo and "anthropic-skills:deep-research" in echo, "the per-message notice names them"
+assert "TRIGGER WORDS" not in run("router-echo", [], prompt="fix the title"), "plain message, no notice"
+for msg, k in (("split", "llllloc:task-split"), ("Split task", "llllloc:task-split"), ("end", "llllloc:end"),
+               ("learn", "llllloc:task-learn"), ("do REA motion on this reel", "llllloc:task-rea-motion")):
+    assert k in run("router-echo", [], prompt=msg), msg
+for msg in ("split the clip at 2s", "the end card", "learn from this video"):
+    assert "TRIGGER WORDS" not in run("router-echo", [], prompt=msg), msg
+print("trigger word checks passed")

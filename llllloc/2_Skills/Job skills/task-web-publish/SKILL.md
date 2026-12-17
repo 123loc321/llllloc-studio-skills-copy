@@ -33,7 +33,7 @@ His words, 20 Oct 2026: "please remember this website publishing method, we will
    - New site: open `dash.cloudflare.com/<account id>/pages/new/upload` (the sidebar moved, use the address), type the project name, **Create project**, put the zip into the file input that takes `.zip`, wait for "N/N files uploaded", **Deploy site**. The link is `https://<name>.pages.dev`.
    - Update: open the project, **Create deployment**, the same zip input, deploy. The link stays the same. This path is not yet written in the lesson: write it there after the first run.
    - Not logged in, or a page that differs: read the page, fix this step (skill-creator REFINE), go on. A login page: ask him to sign in, then go on.
-4. **Check it live.** First the gate: `curl` the live link with no cookie returns 401 and the password page. Then open it in Ego Lite, enter the password, and click every tab and main button. A fail: fix, go back to step 1.
+4. **Check it live.** First `llllloc:judge-code` on the live link (CD-20, CD-21). Then open it in Ego Lite, enter the password, and click every tab and main button. A fail: fix, go back to step 1.
 5. **Save and reply.** The link and the date go to the job's map row (core rule 16) and the job's STATE file. The reply gives the live link first, then the folder's Mac path (`llllloc:task-sending-files`). The reply says the site asks for the shared password. An email-code lock instead, only on his ask:
    - Lock: **Zero Trust**, **Access**, **Applications**, **Add an application**, **Self-hosted**. Domain `<name>.pages.dev`, subdomain `*`. Policy **Allow**, **Emails ending in** `@<your-domain>` plus the client's domain. Visitors get a one-time code by email. Free up to 50 people.
 

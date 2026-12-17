@@ -6,3 +6,4 @@
 - 14 Nov 2026: icons are Phosphor first (master rule ICONS in task-design references/craft-library.md); his words in Your words.md.
 - 2026-12-01: pointer row for a new Figma file or folder.
 - 2026-12-01: pointer to app-homes.md.
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.

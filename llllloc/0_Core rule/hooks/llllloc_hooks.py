@@ -15,6 +15,12 @@ every folder on every Mac. A hook lives in the plugin or in a settings file, nev
   stop-check     Stop         a reply that loaded the router ends with the Loaded and Time lines (rule 9),
                               and a prompt turn shows its research, files new findings and has a Research line.
                               Silent while a background helper is still out: that reply is a status note (10 Nov 2026).
+                              Also blocks a Loaded line that leaves out a called skill, router-only job work, and an
+                              Advisor line with the wrong model or a false `not called` (14 Dec 2026, his words).
+                              And a message that asks for research (his pasted prompt, 'deep research') gets a
+                              RESEARCH ASKED notice, and its reply is blocked under 5 web reads with no helper or Ego round.
+                              Forced SKILL CHECK (his pick Mock A, 14 Dec 2026): a **Skill check:** line before job work,
+                              every yes skill loaded, else the reply is blocked.
   router-echo    UserPromptSubmit  core rule 9 reminder with the arrival time of his message. Silent when the
                               "message" is a helper report or a system notice, not his words (10 Nov 2026).
                               Also names the client and program notes whose words are in his message
@@ -207,7 +213,7 @@ def turn_entries(transcript):
     with open(transcript) as f:
         for line in f:
             try:
-                lines.append(json.loads(line))
+                lines.append(json.loads(line, strict=False))  # 15 Dec 2026: raw control chars in a line dropped task notices
             except ValueError:
                 pass
     start = 0
@@ -232,6 +238,39 @@ def helpers_out(entries):
     return started > back
 
 
+# 14 Dec 2026, his words "why you skip this when i asked for it": his pasted research prompt or a research ask
+# is never answered with "not run". Narrow on purpose: his prompt's own opening, or the words below.
+RESEARCH_ASK = re.compile(r"elite strategic consultant|deep research|research (it|this|deeply|more)|do (the |more |full )?research|search the (web|internet)", re.I)
+
+
+# 15 Dec 2026, his words "check for this mistake in the workflow setup too": a Skill check marked deep-research and
+# be-ambitious "no" although his pasted research prompt says "deep, exhaustive research" and "Be ambitious.".
+# A row's own trigger words in his message make that skill a yes, never judged away.
+TRIGGER_SKILLS = (
+    (re.compile(r"elite strategic consultant|deep[ -]research", re.I), "anthropic-skills:deep-research"),
+    (re.compile(r"elite strategic consultant|be ambitious|aim higher", re.I), "llllloc:task-be-ambitious"),
+    # his one-word commands (core rule 15) and REA motion: the whole message, so "split the clip" never counts
+    (re.compile(r"^\s*split( task)?\s*[.!]?\s*$", re.I), "llllloc:task-split"),
+    (re.compile(r"^\s*end\s*[.!]?\s*$", re.I), "llllloc:end"),
+    (re.compile(r"^\s*learn\s*[.!]?\s*$", re.I), "llllloc:task-learn"),
+    (re.compile(r"\brea motion\b", re.I), "llllloc:task-rea-motion"),
+)
+
+
+def triggered(words):
+    w = re.sub(r"<system-reminder>.*?</system-reminder>", "", words or "", flags=re.S).strip()
+    return [skill for rx, skill in TRIGGER_SKILLS if rx.search(w)]
+
+
+def research_asked(words):
+    return bool(RESEARCH_ASK.search(re.sub(r"<system-reminder>.*?</system-reminder>", "", words or "", flags=re.S)))
+
+
+def human_words(entries):
+    content = ((entries[0] if entries else {}).get("message") or {}).get("content")
+    return content if isinstance(content, str) else " ".join(b.get("text", "") for b in content or [] if isinstance(b, dict))
+
+
 NOT_HIS_WORDS = ("<agent-message from=", "[Subagent hand-back]", "<task-notification>", "[SYSTEM NOTIFICATION", "<side-sessions-event")
 
 
@@ -244,10 +283,47 @@ def router_echo(data):
     print("llllloc core rule 9 (hook, 29 Oct 2026): your first tool call for this message is a Skill call on llllloc:router. "
           "Then follow router STEP 4 for the Loaded and Time lines. His message arrived at "
           + time.strftime("%H:%M:%S %Z, %d %b %Y") + ": use this as his message's sent time for the Time line.")
+    adv = advisor_name(data.get("transcript_path", ""))
+    if adv:  # 14 Dec 2026: a reply wrote its own model (Opus 5.5) on the Advisor line instead of the advisor's
+        print("The advisor in this session is " + adv + ": the **Advisor:** line names " + adv + ", never your own model.")
+    print("SKILL CHECK (his pick, 14 Dec 2026): after the router call and before any job tool, write one line "
+          "**Skill check:** with every skill the router's rows fit for this message, each `name` yes or no, joined by ` · `. "
+          "Then call Skill on every yes, then work. A chat with no work may write **Skill check:** none.")
+    if not re.match(r"\s*just do it\b", words, re.I):  # 15 Dec 2026, his words: "if there's a better way ... tell me first"
+        print("BETTER WAY (core rule 11, 15 Dec 2026): write his ask as a neutral question in the checklist and answer it. "
+              "A better method or a wrong fact you can prove goes in one **Better way:** line under line one: wait for his pick "
+              "when his way costs real work or reaches a client, else do it his way. Taste is his, never invent an objection, and when he is right say why.")
+    if triggered(words):
+        print("TRIGGER WORDS (15 Dec 2026): his message carries a router row's own trigger words, so these are yes in the "
+              "Skill check, never no: " + ", ".join(triggered(words)) + ".")
+    if research_asked(words):
+        print("RESEARCH ASKED (core rule 10, 14 Dec 2026): this message asks for research. Before the reply: web searches or research helpers, "
+              "the community round through Ego Lite, and the TOOL HUNT, with his research prompt word for word. Local logs or files never replace it. "
+              "The Stop hook blocks a reply with no search.")
     notes = memory_notes(words)
     if notes:
         print("Client and program notes for this message (memory, read the ones the job needs): "
               + ", ".join(os.path.join(brain_dir(), "llllloc", "9_Memory", n) for n in notes))
+
+
+def advisor_name(transcript):
+    """'Fable 5.2' from the session log's advisorModel, else settings.json advisorModel. None when unknown."""
+    raw = None
+    if transcript and os.path.isfile(transcript):
+        with open(transcript, errors="ignore") as f:
+            for line in f:
+                m = re.search(r'"advisorModel":\s*"([^"]+)"', line)
+                raw = m.group(1) if m else raw
+    if not raw:
+        try:
+            raw = json.load(open(os.path.join(HOME, ".claude", "settings.json"))).get("advisorModel")
+        except (OSError, ValueError):
+            return None
+    m = re.match(r"(?:claude-)?([a-z]+)(?:-(\d+)-(\d+))?", raw or "")
+    return m and (m.group(1).capitalize() + (" %s.%s" % (m.group(2), m.group(3)) if m.group(2) else ""))
+
+
+WORK_TOOL = re.compile(r"^(Edit|Write|NotebookEdit|mcp__(?!ccd_|llllloc-progress|visualize).*)$")
 
 
 def plain(text):
@@ -290,6 +366,19 @@ def research_done(entries):
     return done
 
 
+def research_reads(entries):
+    """Web reads this turn; a research helper or an Ego round counts as a full round (5)."""
+    n = 0
+    for b in assistant_blocks(entries):
+        if b.get("type") not in ("tool_use", "server_tool_use"):
+            continue
+        name, text = b.get("name", ""), json.dumps(b.get("input") or {})
+        if (name == "Agent" and re.search("research", text, re.I)) or (name == "Bash" and "ego-browser" in text):
+            return 5
+        n += bool(WEB_TOOL.search(name) or name in ("web_search", "web_fetch"))
+    return n
+
+
 def is_prompt_tool(name, tool_input):
     return bool(PROMPT_TOOL.search(name) and PROMPT_FIELD.search(json.dumps(tool_input or {})))
 
@@ -329,18 +418,56 @@ def prompt_problems(entries, last_text):
 def turn_texts(path):
     entries = turn_entries(path)
     routed, advised, last_text = False, False, ""
-    called = set()
+    called, worked, check = set(), False, None
     for b in assistant_blocks(entries):
         if b.get("type") == "tool_use" and b.get("name") == "Skill":
             called.add(str((b.get("input") or {}).get("skill", "")))
+        if b.get("type") == "tool_use" and WORK_TOOL.match(b.get("name", "")):
+            worked = True
         if b.get("type") == "tool_use" and b.get("name") == "Skill" and "llllloc" in str((b.get("input") or {}).get("skill", "")):
             routed = True
         if b.get("type") in ("server_tool_use", "tool_use") and b.get("name") == "advisor":
             advised = True
         if b.get("type") == "text" and b.get("text", "").strip():
             last_text = b["text"]
-    turn_texts.called = called
+            check = re.search(r"\*\*Skill check:\*\*([^\n]*)", last_text) or check
+    turn_texts.called, turn_texts.worked, turn_texts.advised = called, worked, advised
+    turn_texts.check = check and check.group(1)
     return entries, routed, advised, last_text
+
+
+def loaded_line_problems(text, transcript):
+    """14 Dec 2026, his words: skills skipped on follow-ups, Loaded line short, Advisor line named Opus not Fable."""
+    problems = []
+    m = re.search(r"\*\*Loaded:\*\*([^\n]*)", text)
+    named = set(re.findall(r"`([^`]+)`", m.group(1))) if m else set()
+    called = getattr(turn_texts, "called", set())
+    left_out = sorted(called - named)
+    if left_out:
+        problems.append("Router STEP 4: this message called " + ", ".join(left_out) + " but the Loaded line leaves it out. "
+                        "List every Skill call of this message.")
+    if called <= {"llllloc:router"} and getattr(turn_texts, "worked", False):
+        problems.append("Router STEP 3 rule 3: this message did job work but loaded only the router. Load the job skills STEP 2 names "
+                        "(every ask, follow-ups too: memory load-skills-every-ask), check the work against them, then reply.")
+    # Forced skill check, his pick Mock A (14 Dec 2026): every fitting skill marked yes or no before the work,
+    # then a Skill call per yes (measured 100% vs 59% for a plain reminder, scottspence.com).
+    check = getattr(turn_texts, "check", None)
+    # 15 Dec 2026, his "fix it then": the app saves text written before a tool call about 1 s late, and sometimes
+    # never (4 lines lost on 2.1.346, tested on his Mac). stop_check re-reads once; a still-missing line is only a
+    # fault when no job skill was loaded, because Skill calls are always saved.
+    if check is None and getattr(turn_texts, "worked", False) and called <= {"llllloc:router"}:
+        problems.append("Router STEP 3: this message did job work with no **Skill check:** line. Write it (every fitting skill `yes` or `no`), "
+                        "load every yes skill, check the work against them, then reply.")
+    yes = re.findall(r"`([^`]+)`\s*yes", check or "")
+    if sorted(set(yes) - called):
+        problems.append("Router STEP 3: the Skill check marked " + ", ".join(sorted(set(yes) - called)) + " yes but never loaded it. Load it now.")
+    a = re.search(r"\*\*Advisor:\*\*([^\n]*)", text)
+    adv = a and advisor_name(transcript)
+    if adv and adv not in a.group(1):
+        problems.append("Router STEP 4: the Advisor line must name the advisor model of this session, " + adv + ", not your own model.")
+    if a and "not called" in a.group(1) and getattr(turn_texts, "advised", False):
+        problems.append("Router STEP 4: this message called the advisor, so the Advisor line lists each call, never `not called`.")
+    return problems
 
 
 def uncalled(text):
@@ -354,6 +481,40 @@ def closing_ok(text, advised):
     return "**Loaded:**" in text and "**Time:**" in text and (not advised or "**Advisor:**" in text)
 
 
+def answering_helper(entries):
+    """True when the newest message in this turn came from a helper or a task notice, not from him."""
+    for o in reversed(entries):
+        kind = (o.get("origin") or {}).get("kind")
+        if o.get("type") == "user" and kind:
+            return kind in ("peer", "task-notification")
+    return False
+
+
+def status_line_problems(text, transcript):
+    problems = []
+    if uncalled(text):
+        problems.append("Router STEP 4: the Loaded line names " + ", ".join(uncalled(text)) + " but this message never called it.")
+    a = re.search(r"\*\*Advisor:\*\*([^\n]*)", text)
+    adv = a and advisor_name(transcript)
+    if adv and adv not in a.group(1):
+        problems.append("Router STEP 4: the Advisor line must name the advisor model of this session, " + adv + ", not your own model.")
+    return problems
+
+
+def better_way_log(text):
+    """15 Dec 2026: log-only count of **Better way:** lines (core rule 11). Never blocks; he marks each one in week 1."""
+    m = re.search(r"(?m)^\*\*Better way:\*\*([^\n]*)", text or "")
+    if not m or not brain_dir():
+        return
+    try:
+        folder = os.path.join(brain_dir(), "llllloc_workflow", "1_Lessons", "Better way log")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "better_way.jsonl"), "a") as f:
+            f.write(json.dumps({"t": __import__("time").strftime("%Y-%m-%d %H:%M"), "line": m.group(1).strip()[:300], "right": None}) + "\n")
+    except OSError:
+        pass
+
+
 def stop_check(data):
     # 28 Nov 2026 (queue Q46 Q50 Q60 Q62 Q70 Q113): the transcript is often read before the final reply is written,
     # so an earlier progress note looked like the last text. Prefer the reply the hook input carries, then re-read once.
@@ -363,16 +524,45 @@ def stop_check(data):
     if not path or not os.path.isfile(path):
         return
     entries, routed, advised, last_text = turn_texts(path)
-    if helpers_out(entries):
-        return
     given = (data.get("last_assistant_message") or "").strip()
+    research = []
+    if research_asked(human_words(entries)) and research_reads(entries) < 5:
+        research = ["Core rule 10: he asked for research in this message, but fewer than 5 web reads ran and no research helper or Ego round. "
+                    "One docs page is not research. Run it now (llllloc:task-research, his prompt word for word), then fix the reply with what it found."]
+    missing = [k for k in triggered(human_words(entries)) if k not in getattr(turn_texts, "called", set())]
+    if routed and missing:
+        research.append("Router STEP 3 rule 2: his message carries the trigger words of " + ", ".join(missing) +
+                        ", so the Skill check marks it yes. Load it now, check the work against it, then fix the reply.")
+    better_way_log(given or last_text)
+    if helpers_out(entries):
+        # a status note needs no lines, but lines it does carry must be true, and asked research still runs (14 Dec 2026)
+        text = given or last_text
+        check = status_line_problems if answering_helper(entries) else loaded_line_problems  # 15 Dec 2026
+        wrong = research + ((routed and closing_ok(text, False) and check(text, path)) or [])
+        if wrong:
+            out({"decision": "block", "reason": " ".join(wrong)})
+        return
+    if routed and turn_texts.check is None and getattr(turn_texts, "worked", False):
+        import time
+        time.sleep(2)  # 15 Dec 2026: let the app finish saving the Skill check line
+        entries, routed, advised, last_text = turn_texts(path)
     if given:
         last_text = given
     elif routed and last_text and not closing_ok(last_text, advised):
         import time
         time.sleep(1.5)
         entries, routed, advised, last_text = turn_texts(path)
-    problems = prompt_problems(entries, last_text)
+    problems = prompt_problems(entries, last_text) + research
+    if answering_helper(entries):
+        # 15 Dec 2026, his "Fix it here": a reply to a helper report or task notice still ends with the lines, but its
+        # Loaded line may list fewer skills; it must never name an uncalled one or the wrong advisor model.
+        if routed and last_text and not closing_ok(last_text, False):
+            problems.append("Core rule 9: this reply loaded the llllloc router but does not end with the **Loaded:** and **Time:** lines of router STEP 4. Add them now.")
+        elif routed and last_text:
+            problems += status_line_problems(last_text, path)
+        if problems:
+            out({"decision": "block", "reason": " ".join(problems)})
+        return
     if routed and last_text and not closing_ok(last_text, advised):
         problems.append("Core rule 9: this job reply loaded the llllloc router but does not end with the **Loaded:**, **Advisor:** and **Time:** lines of router STEP 4. Add them now."
                         if advised else
@@ -385,6 +575,8 @@ def stop_check(data):
     if routed and last_text and closing_ok(last_text, advised) and uncalled(last_text):
         problems.append("Router STEP 4: the Loaded line names " + ", ".join(uncalled(last_text)) +
                         " but this message never called it. List only this message's Skill calls, or call it now and check the work against it.")
+    if routed and last_text and closing_ok(last_text, advised):
+        problems += loaded_line_problems(last_text, path)
     if problems:
         out({"decision": "block", "reason": " ".join(problems)})
 
@@ -405,7 +597,7 @@ def git_pull(data):
         print("llllloc: this Mac is not set up for this brain folder yet. Before the job, say so in one line and follow SETUP.md.")
     if not os.path.isdir(os.path.join(brain, ".git")):
         print("llllloc: local copy with no GitHub link, nothing to pull. The skills come from the llllloc plugin that "
-              "SETUP.md turned on: the shared GitHub repo 123loc321/llllloc-skills (auto-update), or this folder.")
+              "SETUP.md turned on: the shared GitHub repo 123loc321/llllloc-studio-skills-copy (auto-update), or this folder.")
         return
     def git(*a):
         return subprocess.run(["git", "-C", brain, *a], capture_output=True, text=True, timeout=15)
@@ -440,9 +632,24 @@ def core_rule(data):
     print("llllloc core rule (printed by the llllloc plugin, because this folder is not the brain folder):\n\n" + text[:9000])
 
 
+ATLAS_HEALTH = "~/Desktop/PERSONAL PROJECT/CODE/Apps/ATLAS FEED/_CLAUDE/5_Tests/sorter-dryrun/feeder_health.py"
+
+
+def atlas_feed(data):
+    """SessionStart (startup): one line only when his 10:30 Atlas feeder failed or found nothing for days (9 Dec 2026,
+    his words: report "no need"). Silent when all is well and on any Mac without the ATLAS FEED folder (llllloc:tool-atlas)."""
+    import subprocess
+    script = os.path.expanduser(os.environ.get("LLLLLOC_ATLAS_HEALTH", ATLAS_HEALTH))
+    if not os.path.isfile(script):
+        return
+    r = subprocess.run([sys.executable, "-I", "-B", script], capture_output=True, text=True, timeout=8)
+    if r.stdout.strip():
+        print(r.stdout.strip()[:400])
+
+
 MODES = {"delete-guard": delete_guard, "skills-guard": skills_guard, "chmod-command": chmod_command,
          "after-compact": after_compact, "stop-check": stop_check, "research-guard": research_guard,
-         "git-pull": git_pull, "core-rule": core_rule, "router-echo": router_echo}
+         "git-pull": git_pull, "core-rule": core_rule, "router-echo": router_echo, "atlas-feed": atlas_feed}
 
 if __name__ == "__main__":
     try:

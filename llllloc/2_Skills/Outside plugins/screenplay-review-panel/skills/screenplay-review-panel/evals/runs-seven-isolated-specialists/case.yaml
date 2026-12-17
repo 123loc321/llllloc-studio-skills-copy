@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: runs-seven-isolated-specialists
+expected_outcome: |
+  With intake already answered and the briefs approved, the orchestrator launches exactly
+  seven specialist subagents in parallel, one per lens, each pointed at its own guide only,
+  none given the writer's intent. It saves each subagent's returned review verbatim to its
+  own file, records the agent IDs, then sends the same debate instruction to all seven and
+  saves each one's reply verbatim. The orchestrator does not write or summarise any review
+  or reply itself, and stops before the walkthrough.
+context:
+  scaffold_script: place-files.sh

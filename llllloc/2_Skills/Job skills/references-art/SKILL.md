@@ -13,12 +13,13 @@ A drawn or painted picture is read as decisions: what shapes were chosen, how th
 2. Measure what can be measured, then read the rest by eye and mark it `~`. Line width, value shares, palette, hue spread, edge ratio and the medium score come from the commands below. Appeal, intent and lineage are read by eye.
 3. Values before colour. The notan (two values) and the three to five value groups decide whether a piece reads; the palette sits on top. A piece that fails in two values is not saved by its colours.
 4. Mechanism transfers, material by ownership. Shape family, line rules, value grouping, gamut, rendering and proportion all transfer to a new subject. His own and a client's characters, art, logos and books go into the work as given; an outside artist's subject and characters come in when he says so. No legal rule caps a job (his words, 17 Oct 2026).
+5. Creator mind, then copy or adapt (14 Dec 2026, his words: understand the creator's mind; copy 100%, but when the target differs, apply their rules smoothly and keep the style and spirit). A set read ends in the illustrator's rules, each tested against chance; a new target gets the rules, never the pixels. STYLE copies: line and shape language, value plan, palette roles. CONTEXT stays his: his subject and format; a trait that only worked on the reference's subject is dropped (hub TRANSFER).
 
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-pip install opencv-python-headless numpy scikit-image scikit-learn open_clip_torch torch pillow     # once (core rule 1: no ask, name it in the reply)
-python3 - <<'EOF'   # values, palette, gamut, edges, line width, halftone, one picture
+python3 -I "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-art/tools/lockvenv.py" "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-art/tools"   # once per Mac, skipped after: ~/.venvs/references-art from tools/requirements-lock.txt (exact versions, hashes: opencv, numpy, scikit-image, scikit-learn, open_clip_torch, torch, pillow). Run Python as ~/.venvs/references-art/bin/python
+~/.venvs/references-art/bin/python - <<'EOF'   # values, palette, gamut, edges, line width, halftone, one picture
 import cv2, numpy as np
 from skimage.morphology import skeletonize
 from sklearn.cluster import KMeans
@@ -37,7 +38,7 @@ w = 2 * dt[sk]; print(f"line: ink {bw.mean()/2.55:.0f}% of picture, width median
 F = np.abs(np.fft.fftshift(np.fft.fft2(g.astype(float) - g.mean()))); cy, cx = np.array(F.shape)//2; F[cy-8:cy+8, cx-8:cx+8] = 0; py, px_ = np.unravel_index(F.argmax(), F.shape)
 print(f"halftone/screen: peak at {np.hypot(py-cy, px_-cx):.0f} cycles, angle {np.rad2deg(np.arctan2(py-cy, px_-cx)):.0f}°, strength {F.max()/F.mean():.0f}x (above ~40x is a real screen)")
 EOF
-python3 - <<'EOF'   # medium and stylization by zero-shot CLIP
+~/.venvs/references-art/bin/python - <<'EOF'   # medium and stylization by zero-shot CLIP
 import open_clip, torch; from PIL import Image
 m, _, pre = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k"); tok = open_clip.get_tokenizer("ViT-B-32")
 def score(labels):
@@ -84,6 +85,10 @@ The dossier (`llllloc:references`) carries what recurs across his references. Th
 ## BRIEF LINES      for llllloc:task-art-direction or llllloc:task-design: the shape rules and value rules a new piece must keep
 ## OPEN             medium not sure, lines not measured, artist not found
 ```
+
+## CREATOR MIND, THEN COPY OR ADAPT (14 Dec 2026)
+
+Method, traits, nulls and checks: [method.md](method.md). The tools are shared in `references-photo/tools/`: `still_traits.py` measures each piece, `creator_mind.py profile` writes `timeline/art_profile_<name>.json` (the rules that beat chance, against a genre baseline of other makers when one exists, with counter-cases), `creator_mind.py fit` takes them to a new target. First the style check (`references-art/tools/csd_style.py coherence`: does the set hold one style beyond other makers?). Input: 3 or more pieces by one artist or one production; one piece gives choices, never a rule. Copy 100% by default. Adapt only what the target changes (aspect, subject, facing, source colour, scale). Every use writes the three lists (copied, adapted, dropped) at the head of the PROMPT LINES and BRIEF LINES, and the sheet gets a MIND section. Check: `mind_selftest.py --medium art`.
 
 ## RESEARCH (with `llllloc:task-research`)
 

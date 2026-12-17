@@ -3,3 +3,10 @@
 - 6 Dec 2026: branches only on his word (VERSIONS 8).
 - 6 Dec 2026: core rule 1 changed (installs and tests need no ask, his words 6 Dec 2026); the line that cited it follows. Old copy: Old/261206_before_installs no ask.
 - 7 Dec 2026: CLI path now the one inside FigCraft.app (0.20.0 ships it there); daily check auto-upgrades the cask when FigCraft is closed (his words: set things up so these are auto run). Old in Old/261207_before_cli_in_app.
+- 7 Dec 2026: kept 0.20.0 for the FIGMA REPLACEMENT TEST (his words: "Keep 0.20.0"); FigCraft auto-updates daily, so START 1 notes the version instead of requiring one.
+- 10 Dec 2026: START 0 SYNC THE TAB: check the tab before a CLI write (inspect_ui dirty), and after it file.open; stale gets file.revert, then checked again. Needs AI agents folders = ~/Desktop/Claude. His words: fix this issue once and for all.
+- 10 Dec 2026: VERSIONS 1: every fix round before handoff is duplicated too; a rebuilt round keeps the round before in a red DRAFTS section. VERSIONS 9: GROUP BY TYPE with a pixel check. His words.
+- 11 Dec 2026: SYNC THE TAB gets (c) no tab-changing command in the open app, fonts checked by CLI, and (d) a refused revert means writing to the next version name and opening that, never asking him to click Don't Save (his words).
+- 11 Dec 2026: board rows (a piece = one design with its screens in one section, past versions full size in their row, short names, read-back check with go-back) and every build writes a new numbered file that is opened (no write over the open file, no revert), from his notes 14:09-14:26.
+- 11 Dec 2026: ONE FILE PER PIECE (his words): dirty check by inspect_document; clean tab = same file + file.open + proof; dirty tab = read his edits, save_file, build; no numbered copies, no revert; app batch for small edits.
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.

@@ -1,6 +1,6 @@
 ---
 name: task-app-builder
-description: "Builds websites and apps in code so they run smooth, fast and at award level: landing pages, campaign microsites, portfolios, brand sites, app screens, dashboards, tools. Also fixes the code of an existing site or app. Runs when the user types its name or when /llllloc:router picks it for one request. Never on its own. Design is not decided here: llllloc:task-design-system writes the DesignSystem_Name_V1 file and llllloc:task-design sets the direction and the visitor mode first, and this skill builds on them. Holds the build rules for SHOWPIECE and PRODUCT pages, accessibility, motion performance, page speed and metadata, then passes the 100-point APP GATE at 88 or more."
+description: "Builds websites and apps in code so they run smooth, fast and at award level: landing pages, campaign microsites, portfolios, brand sites, app screens, dashboards, tools. Also fixes the code of an existing site or app. A native Mac app is llllloc:task-rust-app. Runs when the user types its name or when /llllloc:router picks it for one request. Never on its own. Design is not decided here: llllloc:task-design-system writes the DesignSystem_Name_V1 file and llllloc:task-design sets the direction and the visitor mode first, and this skill builds on them. Holds the build rules for SHOWPIECE and PRODUCT pages, accessibility, motion performance, page speed and metadata, then hands the build to llllloc:judge-code."
 license: "Merged work. Sources: MIT (awwwards-ui-skill, ui-skills), Apache 2.0 (frontend-design, now in llllloc:task-design). See licenses/."
 ---
 
@@ -49,20 +49,9 @@ A site with marketing pages and an app uses both, page by page. Unsure: build th
 - Public page: run `references/metadata.md` before it ships.
 - Look at it: if a browser or screenshot tool exists, render at 375, 768 and 1440 wide. Test with keyboard only. Test with reduced motion on.
 
-## STEP 4 — THE APP GATE
+## STEP 4 — THE JUDGE
 
-Score out of 100. Ship at 88 or more. Below 88: fix, then score again. If 88 is not honestly possible, name the shortfall. The design itself is checked by `llllloc:task-design` RULE 1 and RULE 11, not here.
-
-| ID | Points | Pass evidence |
-|---|---:|---|
-| SYSTEM-01 | 12 | Every color, size, space and radius comes from the DesignSystem file. No stray hardcoded value. |
-| MOTION-01 | 12 | Matches the mode. SHOWPIECE: the signature moment eased and staggered, two depth techniques, no layout shift. PRODUCT: no decorative motion, feedback 200ms or less. |
-| PERF-01 | 16 | Speed targets met or measured. Compositor-only animation, one frame loop, heavy code deferred, WebGL disposed. |
-| A11Y-01 | 16 | Semantic HTML, names, keyboard reach, visible focus, AA contrast, `aria-hidden` decoration, reduced-motion fallback. |
-| RESP-01 | 12 | Holds at 375, 768 and 1440. `dvh` and safe areas used. No overflow. |
-| STATE-01 | 12 | Hover, focus, active, disabled, loading, empty and error all exist. |
-| CODE-01 | 10 | No console errors, no dead handlers, no specificity clashes, no sideways page scroll. |
-| SHIP-01 | 10 | Title, description, social card, favicon. Metadata rules pass. |
+Before he sees it: `llllloc:judge` with `llllloc:judge-code` (its CHECKLIST holds the old APP GATE rows as yes or no).
 
 ## STEP 5 — REPORT
 
@@ -71,8 +60,7 @@ Short, in the user's language. Lead with the result.
 ```
 BUILD: SHOWPIECE | PRODUCT
 DESIGN SYSTEM: <file name read>
-APP GATE: NN/100
-<one line of evidence per gate row>
+JUDGE: code PASS | FAIL (R<n>)
 TRADE-OFFS: <any deliberate cut, for example no WebGL on a corporate page>
 ```
 

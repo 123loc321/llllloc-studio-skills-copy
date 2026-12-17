@@ -7,7 +7,9 @@ description: "Design craft and visual judgment on any design task in any program
 
 Craft that holds on every project in every program. A job's numbers live in its project folder. A program's mechanics live in its own skill or lessons folder (RULE 6). Runs only when he types its name or `/llllloc:router` picks it. His art notes open only through `/fundamental`. One exception: `llllloc/6_Fundamental knowledge/visual-library/MASTER-STYLE-PROFILE.md` may be read on any design job.
 
-THE SPINE OF A DESIGN JOB, in order: RULE 6 read, RULE 13 research, RULE 0 direct, RULE 4 four rendered directions (two usual, two from Stageshow) and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `stageshow:stageshow` is the base (RULE 15) and `impeccable:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
+THE SPINE OF A DESIGN JOB, in order: RULE 6 read, REFERENCES FIRST, RULE 13 research, RULE 0 direct, RULE 4 three rendered directions and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `stageshow:stageshow` is the base (RULE 15) and `impeccable:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
+
+REFERENCES FIRST (10 Dec 2026, his `go`): `llllloc:references` + `llllloc:references-design` load with this skill on every round but a tiny edit. It owns the pull (his dropped refs, else Pinterest and Atlas at the same time, Pinterest leads, nothing auto-saved into Atlas), MIX on his word `mix`, THE REFERENCE GATE (every ref, the DesignSystem file, the client's samples and the last version opened at full size and named before the first element moves) and the ratio sheet.
 
 ## READ ONE FILE PER STEP
 
@@ -69,17 +71,19 @@ BEST NEXT REVISION: <one specific move>
 
 "Nothing remains weak" means you did not look.
 
+BEFORE HANDOFF: `llllloc:judge` with `llllloc:judge-design` runs the measure ([references/design-lint.md](references/design-lint.md)), the fresh reader and the taste judge. No extra re-check round after it (10 Dec 2026).
+
 ## RULE 2 — LOOK AT THE PICTURE, NOT AT THE NUMBERS
 
 Every build ends with a screenshot, a render or an export at final size. Open a reference plate full size before describing it. Position display type by its ink, not its box. Proof the WORST case: the brightest plate, the longest body, the widest ratio, the most items.
 
-## RULE 3 — DESIGN THE RUN, NOT THE PAGE. RULE 4 — FOUR DIRECTIONS, RENDERED, THEN HE PICKS
+## RULE 3 — DESIGN THE RUN, NOT THE PAGE. RULE 4 — THREE DIRECTIONS, RENDERED, THEN HE PICKS
 
-Never accept the first arrangement. Render four directions, he picks: two made the usual way, two copied from the closest Stageshow gold examples and restyled to the job (RULE 15, his words 23 Nov 2026). Read `references/directions-and-runs.md` in full before any option set and before any run of more than three pages.
+Never accept the first arrangement. Render three directions, each from a different territory, never three colourways. One starts from the closest Stageshow gold example, restyled to the job (RULE 15), unless he dropped his own references. He picks. When he likes one, he asks for 2 or 3 more options of that direction (9 Dec 2026, his words). Read `references/directions-and-runs.md` in full before any option set and before any run of more than three pages.
 
 ## RULE 5 — HOW A TOOL BEHAVES IS A FACT, NOT A GUESS
 
-A picker, a panel, a menu, a setting, an API: open it and look, or read the vendor docs plus one practitioner thread, then write the answer into the program folder (RULE 9). A typographic constant is also a fact: measure it with a hidden probe node. Never repair a guess with another guess. When he says the fix did not work, the cause was wrong. `llllloc:task-research` owns the procedure.
+A picker, a panel, a setting, an API or a typographic constant: open it, read the docs or measure it with a hidden probe node, then write it into the program folder (RULE 9). When he says a fix did not work, the cause was wrong. `llllloc:task-research` owns the procedure.
 
 ## RULE 6 — WHERE THE KNOWLEDGE LIVES. Read before you build.
 
@@ -100,17 +104,17 @@ Read `references/craft-library.md` in full before any build. It holds the style 
 
 ## RULE 8 — WORKING WITH `llllloc:task-prompt`
 
-When a design needs an AI-generated element, the direction is decided here first. This skill writes the ART DIRECTION LOCK (subject, framing, light, color roles, texture, what is banned) and hands it to `llllloc:task-prompt`. Never the reverse. When the project owns an art direction deck, that deck is the lock.
+An AI-generated element is directed here first: this skill writes the ART DIRECTION LOCK (subject, framing, light, color roles, texture, what is banned) and hands it to `llllloc:task-prompt`. A project's art direction deck is the lock.
 
 ## RULE 9 — THE FOLDERS LEARN. THIS FILE DOES NOT.
 
 After every request, without asking, write what was learned to the folder that owns it: this job's numbers, recipes and mistakes to its `DESIGN-SYSTEM.md`, his instruction as one short dated rule to its `VISUAL-PREFERENCES.md` and his exact words to its `FEEDBACK-LOG.md`, a program's behavior to `llllloc/4_Lessons/Programs/<Program>/`, a model's behavior to `llllloc/4_Lessons/Prompts/<Model>/PROMPT-EXPERIENCE.md`. One line in the reply. The handoff is `/end`'s job.
 
-This skill changes only when he says so in words, never on its own after a task (10 Sep 2026): "update the skill", "this holds everywhere". Then project RULE 7. Only universal craft belongs here. A lesson that names a file id, a hex, a coordinate or one program's API goes to a folder. A folder fact that is wrong is fixed in place, both dates kept, the old value said out loud.
+This skill changes only on his words ("update the skill", "this holds everywhere"), never on its own after a task (10 Sep 2026). Then project RULE 7. A lesson that names a file id, a hex, a coordinate or one program's API goes to a folder. A wrong folder fact is fixed in place, both dates kept, the old value said out loud.
 
 ## RULE 10 — ROUTING
 
-Any other job (`dataviz` for a chart, `llllloc:task-plugin-builder` for a panel, `llllloc:references` for dropped references) loads on his tag or through `/llllloc:router`, never from here. `llllloc:task-research` is the one exception: it runs with this skill on every design turn (RULE 13).
+Other jobs load through `/llllloc:router` or his tag, never from here. `llllloc:task-research` is the one exception (RULE 13).
 
 ## RULE 11 — THE DESLOP PASS. Runs last, on everything.
 
@@ -129,26 +133,30 @@ Same file. On every design, only what matters goes on screen (27 Sep 2026). Remo
 The router loads `impeccable:impeccable` (Paul Bakaus, Apache 2.0) with this skill on every design job. It is a second pair of eyes, not a second boss.
 
 1. Before any build, read its `reference/craft-floor.md`: the quality floor and the bans. Its anti-patterns join the RULE 11 pass. Missing (`ls <impeccable folder>/reference/craft-floor.md` fails): say "impeccable files missing" in the reply, never go on in silence (24 Oct 2026, only SKILL.md had reached the threads).
-2. A named fix reads one command file of its `reference/`: critique, polish, typeset, layout, colorize, bolder, quieter, distill, clarify or animate. Only the one the job needs.
-3. Any HTML, CSS or app code, a print poster in HTML too: run `sh <impeccable folder>/scripts/impeccable context --target <file>` once, and `sh <impeccable folder>/scripts/impeccable detect --json <file>` once on the finished pages. Always start it with `sh`: an uploaded skill loses the run permission, so a direct call fails with "Permission denied" (chain test, 16 Oct 2026). Its PRODUCT.md and DESIGN.md come from the brief and the DesignSystem file, never from an interview before work (core rule 14).
-4. Anything with no code (Figma, a deck, a poster in a design app, a key visual, a board): its principles and reference files only. Skip its engine, `init`, `live` and `generate`.
+2. A named fix, any HTML or app code, a job with no code, and the check before handoff: read [references/impeccable-steps.md](references/impeccable-steps.md).
 5. When it disagrees, his words and locked numbers win, then this skill, then impeccable. Say which rule you set aside.
-6. Before handoff, always: `detect` came back clean (point 3, code only) and `references/deslop-and-trim.md` was read and applied (RULE 11, RULE 12). A job without both is not finished (chain test, 16 Oct 2026: one run skipped the deslop pass).
 
 ## RULE 15 — STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
 
-The router loads `stageshow:stageshow` (MIT) on every design job, in every program.
+The router loads `stageshow:stageshow` (MIT) on every design job, in every program, except a job where he drops his own references: then no Stageshow and no gold direction (his words, 9 Dec 2026).
 1. Before any build, read its `references/craft.md` and `references/framing.md`. Missing: say "stageshow files missing".
-2. Two of the four RULE 4 directions start as a copy of the closest gold example in `examples/`. Copy its layout, crop, hierarchy, spacing and motion, never its look: colours, fonts, icons, radius and surfaces take the job's direction, DesignSystem file and brand (his words: "must modify its color, font, appearance to follow the current direction of the job").
-3. Filming a gold: the shared workspace, `references/stageshow-workspace.md`.
-4. Code (UI, website, app, product demo): the full workflow, its kit, then film and pass `--gate`. Figma, a deck, a poster: rebuild the filmed gold in that program.
+2. One of the three RULE 4 directions starts as a copy of the closest gold example in `examples/`. Copy its layout, crop, hierarchy, spacing and motion, never its look: colours, fonts, icons, radius and surfaces take the job's direction, DesignSystem file and brand (his words: "must modify its color, font, appearance to follow the current direction of the job").
+3. Filming a gold, and code against print: [references/stageshow-workspace.md](references/stageshow-workspace.md).
 5. Order when they disagree: his words and locked numbers, the job's DesignSystem file and brand, this skill, Stageshow, then impeccable. Say which rule you set aside.
+
+## RULE 16 — FIX THE SYSTEM, NOT THE FRAME (9 Dec 2026, his ok: 7 rounds of "update the other frames too")
+
+A fix he gives on one frame is a fix to the job.
+1. Make it in the component, style or variable, and in the DesignSystem file when it changes a value.
+2. Apply it to every frame of the same kind in the job.
+3. Export all of them as one contact sheet, each frame's name above it, and look. A frame that still differs: go back to step 2.
+A fix that truly belongs to one frame only: say so in the reply.
 
 ## DELIVERY
 
 A design version is parked visibly, never hidden, and the reply says where to look. Files and sending: `llllloc:task-sending-files` and the core hard stops.
 
-A client storyboard deck (the whole film as slides for him to present) follows `llllloc/7_Templates/client-storyboard-deck/how-to-build-a-client-storyboard-deck.md`, every project. His rule, 27 Sep 2026: the frame's VO words sit centered over the picture, and no frame number or timing tag goes on the slide.
+A client storyboard deck: [references/job-files.md](references/job-files.md).
 
 SOURCES and licenses: `references/sources.md`.
 

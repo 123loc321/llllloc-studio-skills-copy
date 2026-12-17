@@ -113,11 +113,11 @@ Never in the box: the tag shape (the platform sets it, section 6), a vague quant
 
 **THE REPLY ON A PROMPT TURN** is the code blocks, or the deck card plus its full path from `/Users/` or `/Volumes/` down, one line saying what it is, and the Research line (section 0). One more line only for a fact that changes how he uses the work: a count you assumed, a conflict with the deck, a step he must take, a credit spend, damage to his board. Nothing else travels: no other research trail, no lessons, no storyboard, no description of the picture, no verification log, no companion file. The handoff waits for `/end`.
 
-**SECOND PASS** before shipping: check section 0 ran this turn, from the cache or a search, for every model, and every new finding is filed. It did not: go back to section 0. Check each model got its own fitted prompt. Cut every generic line. Run the section 5 count. Run the section 6 check. Check every name is unique, versioned, and free of variables. Check every number in a SPEC came from a live source. Check no line inside a code block passes 72 characters.
+**SECOND PASS** before shipping: section 0 ran this turn for every model and its findings are filed (else go back to section 0). Then `llllloc:judge-prompt` checks the prompts.
 
 ## 10. THE DECK (three prompts or more)
 
-Read `references/deck.md` in full before you build a deck: start from a delivered deck, swap by name, check the classes, gate once, name it, deliver it. The shell `assets/deck-shell.html` is prebuilt and locked. Never open it. Never restyle it. Its font license: `assets/IBMPlexMono-LICENSE.txt`.
+Read `references/deck.md` in full before you build a deck: start from a delivered deck, swap by name, name it, then `llllloc:judge-prompt` gates it before delivery. The shell `assets/deck-shell.html` is prebuilt and locked. Never open it. Never restyle it. Its font license: `assets/IBMPlexMono-LICENSE.txt`.
 
 ## 11. TONE
 

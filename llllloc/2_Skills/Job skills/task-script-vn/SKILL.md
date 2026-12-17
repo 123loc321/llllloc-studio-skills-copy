@@ -42,7 +42,7 @@ Copy this checklist into the work and tick it.
 - [ ] 4 Openings
 - [ ] 5 Hook gate
 - [ ] 6 Body
-- [ ] 7 Critique
+- [ ] 7 Judge
 - [ ] 8 Vietnamese anti-AI pass and timing
 - [ ] 9 Deliver
 ```
@@ -53,7 +53,7 @@ Copy this checklist into the work and tick it.
 4. **Openings.** Write 3 to 6 openings, each a different hook type, each as a frame timeline ([hooks.md](hooks.md)).
 5. **Hook gate.** Run the 8-point check in [hooks.md](hooks.md) on each opening. A miss: rewrite and check again. Pick the strongest and give one line on why.
 6. **Body.** Write it with [body.md](body.md): every spoken line has its own visual. Split long written sentences into short spoken clauses.
-7. **Critique.** Score it with [critique.md](critique.md). A 0 on Clarity, Proof, Payoff, or Voice and making stops the script: go back to step 4 or 6.
+7. **Judge.** `llllloc:judge-words` checks the script ([critique.md](critique.md) is its eye pass).
 8. **Vietnamese anti-AI pass and timing.** Run [slop.md](slop.md). Count the syllables (tiếng) at the speed in [voice.md](voice.md), or at the sheet's measured speed, and mark the time as counted, not read aloud. Over the target length: cut lines, never speed up the read. Well under it: never pad with words. Fill with motion beats that show proof, or offer a shorter cut.
 9. **Deliver.** OUTPUT below.
 

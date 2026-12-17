@@ -18,7 +18,7 @@ On his Mac, one shell call, every source:
 ffmpeg -i "<file>" -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input Integrated|Input True Peak"
 ```
 Effective loudness of a clip = file LUFS + clip Volume dB. `get_clip_volume` reads a clip's dB. Premiere stores Volume > Level as a number: dB = 20 x log10(value / 0.1778). So 0.1778 is 0 dB, 0.2884 is +4.2 dB, 0.0262 is -16.6 dB.
-`analyze_loudness(media_path, target_lufs, max_true_peak_dbfs)` measures a rendered file (EBU R128). Use it on the last render to know where his mix stands, and on the export after.
+`analyze_loudness(media_path, target_lufs, max_true_peak_dbfs)` measures a rendered file (EBU R128). Use it on the last render to know where his mix stands; export: judge-sound.
 The timeline mix cannot be measured without a render. Track faders and the master are invisible to the MCP: a render that reads -13.4 LUFS from sources that sum lower means a fader is up. Keep every change relative.
 
 ## Place

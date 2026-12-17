@@ -7,9 +7,9 @@ when sharing with my friend, i want them to be able to customize things based ow
   python3 -I make_it_mine.py --name "Mira Tran" --prefix mira [--github-user mira-t] [--dry-run]
 
 Every "llllloc" in every text file and every file or folder name becomes the prefix: skills load as
-"<prefix>:<skill>", the folders become <prefix>/ and <prefix>_workflow/, the marketplace <prefix>-brain.
-Kept as they are, so the weekly upstream check still finds Loc's updates: the public repo 123loc321/llllloc-skills
-and the Drive folder *llllloc_System_Template. Loc's private repo 123loc321/llllloc becomes <github-user>/<prefix>.
+"<prefix>:<skill>", the folders become <prefix>/ and <prefix>_workflow/, the marketplace <prefix>-studio-skills.
+Kept as they are, so the weekly upstream check still finds Loc's updates: the public repo 123loc321/llllloc-studio-skills-copy
+and the Drive folder Claude-copy. Loc's private repo 123loc321/llllloc becomes <github-user>/<prefix>.
 Writes MINE.json beside this script. Runs once, only on a copy with no .git (never on Loc's own brain).
 """
 import argparse, datetime, json, os, re, sys
@@ -17,8 +17,8 @@ import argparse, datetime, json, os, re, sys
 KIT = os.path.dirname(os.path.abspath(__file__))
 BRAIN = os.path.dirname(os.path.dirname(os.path.dirname(KIT)))
 FROM = "llllloc"
-UPSTREAM = "https://github.com/123loc321/llllloc-skills.git"
-KEEP = ("123loc321/llllloc-skills", "llllloc-skills", "llllloc_System_Template", "Loc's shared llllloc", "Loc's llllloc")  # Loc's places, never renamed
+UPSTREAM = "https://github.com/123loc321/llllloc-studio-skills-copy.git"
+KEEP = ("123loc321/llllloc-studio-skills-copy", "llllloc-studio-skills-copy", "123loc321/llllloc-skills", "llllloc-skills", "llllloc_System_Template", "Loc's shared llllloc", "Loc's llllloc")  # Loc's places, never renamed
 RESERVED = {"claude", "anthropic", "claude-code", "official", "plugins", "skills", "agents", "mcp"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 

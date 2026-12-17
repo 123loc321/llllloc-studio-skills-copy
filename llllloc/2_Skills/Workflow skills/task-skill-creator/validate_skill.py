@@ -54,6 +54,9 @@ TOC_MIN_LINES = 100
 TOC_SEARCH_LINES = 50
 # Claude Code skills page: after compaction only the first 5,000 tokens of a skill stay.
 COMPACT_KEEP_TOKENS = 5000
+# House rule H2 (llllloc): SKILL.md under 16,500 characters by Python len, a warning from 15,500.
+SKILL_MAX_CHARS = 16500
+SKILL_WARN_CHARS = 15500
 # Rough average for English text. Good enough to say which line the cut falls near.
 CHARS_PER_TOKEN = 4
 # Descriptions shorter than this are almost always vague ("Helps with documents" is 20).
@@ -107,7 +110,7 @@ JS_EXTS = {".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".jsx", ".tsx"}
 BACKUP_RE = re.compile(r"\.(?:bak|orig|old|backup)(?:$|[._-])|~$|[._-]backup\b|\bbackup[._-]", re.I)
 
 RULE_ORDER = ["FM1", "FM2", "FM3", "FM4", "FM5", "DS1", "DS2", "DS3", "DS4",
-              "ST1", "ST2", "ST4", "ST5", "ST6", "ST7", "CT3", "CT9", "WF1",
+              "ST1", "SZ1", "ST2", "ST4", "ST5", "ST6", "ST7", "CT3", "CT9", "WF1",
               "SC5", "NM2", "NM4", "HK1", "STYLE"]
 MECHANICAL_RULES = [r for r in RULE_ORDER if r != "STYLE"]
 LEVEL_ORDER = {"ERROR": 0, "WARN": 1, "NOTE": 2}
@@ -919,6 +922,16 @@ def check_skill_body(rep, root, skill_md, lines, body_start):
     if body_lines > BODY_MAX_LINES:
         rep.add("WARN", "ST1", "SKILL.md", [], "SKILL.md body is %d lines. Keep it under %d and move detail into "
                 "reference files that SKILL.md links." % (body_lines, BODY_MAX_LINES))
+    try:
+        total = len(Path(skill_md).read_text(encoding="utf-8"))
+    except (OSError, TypeError):
+        total = sum(len(l) + 1 for l in lines)
+    if total > SKILL_MAX_CHARS:
+        rep.add("ERROR", "SZ1", "SKILL.md", [], "SKILL.md is {:,} characters. The house cap is {:,}: cut or move "
+                "detail into a linked file, history into NOTES.md.".format(total, SKILL_MAX_CHARS))
+    elif total > SKILL_WARN_CHARS:
+        rep.add("WARN", "SZ1", "SKILL.md", [], "SKILL.md is {:,} characters, {:,} under the {:,} cap. A new rule "
+                "here must be paid for by a cut.".format(total, SKILL_MAX_CHARS - total, SKILL_MAX_CHARS))
     budget = COMPACT_KEEP_TOKENS * CHARS_PER_TOKEN
     chars, cut_line = 0, None
     for idx, row in enumerate(body):

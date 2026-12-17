@@ -10,8 +10,8 @@ PATHS (29 Oct 2026). Scratch body (`$SCRATCH`): the session scratchpad. Deck (`$
 
 1. START FROM A DELIVERED DECK. `cp` the newest deck in the project's `5_Prompts/` folder, or the newest one in this thread, to the new name. Change three things only: the `<h1>`, the SPEC values, and the prompt text inside each `<pre>`. No deck yet: `python3 "$SKILL_DIR/scripts/build-deck.py" --starter <body.html>` writes the card patterns to copy from, then `python3 "$SKILL_DIR/scripts/build-deck.py" --body <body.html> --out <deck path>` builds it.
 2. SWAP BY NAME. The string `<pre class="prompt-text">` also sits inside the shell's CSS. Anchor every match on the prompt name, assert one match, and print the first line of each block you captured.
-3. CHECK THE CLASSES. One line of python: every `class="..."` in the body appears in the shell's CSS. An unknown class is invented markup and a dead COPY button.
-4. GATE ONCE. `python3 "$SKILL_DIR/scripts/test-deck.py" <file> > /tmp/gate.txt 2>&1 || true`. Read FAIL and PASS there. One run. Needs playwright: ask first, then `uv run --with playwright`. Not run: open the deck in the built-in browser pane, one screenshot per card group, fix overflow before sending (21 Nov 2026).
+3. CLASSES: `llllloc:judge-prompt` DK-02.
+4. GATE: `llllloc:judge-prompt` DK-01 runs `scripts/test-deck.py`. Its UNKNOWN: open the deck in the built-in browser pane, one screenshot per card group.
 5. LOOK, then OPEN. Screenshot the top 1000 px and read the PNG. Then send the file card AND open the deck in his browser at once, unasked: `open -a "ego lite" "<deck path>"` (24 Nov 2026, his words: always auto open it in my current browser). The scratch body stays.
 
 Body rules:

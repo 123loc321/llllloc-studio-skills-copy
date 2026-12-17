@@ -1,11 +1,11 @@
 ---
 name: project-creatives
-description: "The task rules for every creative job in llllloc: how a project opens, the project folder shape, lanes, how each task runs. Loaded by /llllloc:router once per thread when a message names a project, a client, a film, a design, a prompt or slides."
+description: "The task rules for every creative job in llllloc: how a project opens, the project folder shape, lanes, how each task runs. Loaded by /llllloc:router on every ask when a message names a project, a client, a film, a design, a prompt or slides."
 ---
 
 # llllloc:project-creatives (15 Oct 2026; project folder FOLDERS v15, 16 Oct 2026)
 
-Loads once per thread. Compacting: core rule 13.
+Loads on every ask, follow-ups too (14 Dec 2026). Compacting: core rule 13.
 
 ## 1. THE START OF A JOB
 1. Read only the project's row in `llllloc/3_Project maps/Project map_Creatives.md`. Take the folder path and every link from that row. Never build a Figma or Magnific URL from an ID. No row and a new project: `llllloc:task-create-new-project-folder` now, unasked (1 Dec 2026, his words).
@@ -23,7 +23,7 @@ Research for THIS project is filed in `*_CLAUDE/2_Research/RESEARCH.md`, one dat
 - A prompt, a design, a motion job: the research pass first, every time, never skipped, cache first. A revision searches only its new question.
 - A job inside a program (Premiere, Figma, MOTION, Cavalry, Magnific, After Effects, Illustrator): list `llllloc/4_Lessons/Programs/<Program>/` first and read the matching how-to. It holds what the tool does on his Mac.
 - A file job: the calls that touch the file, plus the delivery calls (`llllloc:task-sending-files`). Nothing else.
-- No check-back agent, except `llllloc:task-judge` when he types or names it.
+- No check-back agent, except the judges: `llllloc:judge` runs before he sees the work (14 Dec 2026, his words).
 - Any job that makes something gets the time and research it needs. Speed never cuts quality.
 - SCRIPT WHAT REPEATS (2 Dec 2026): a step that runs a second time in a job becomes a script in the job's Scripts folder that prints one line and reads back its change. The next round runs it.
 - LOOK SMALL (2 Dec 2026): a picture Claude reads is first scaled to 1000 px long side (`sips -Z 1000`) or cropped to the part to check. Full size only for a pixel check.

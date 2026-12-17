@@ -28,7 +28,7 @@ CHECK: `api.getMagicEasing` is "None" on every key of the comp, and a mid-move v
 
 ## VERSIONS: DUPLICATE, NEVER OVERWRITE (3 Oct 2026)
 - The first call of every change round duplicates the comps he has seen (`api.duplicate(compId,false)`, 450 layers copy fine). Then edit the copies. He caught one round built on a version he had seen.
-- Name: `<Video>_CAV_V<n>` (his naming rule, 18 Oct 2026, `llllloc:task-files-organize` THE RENDER RULE). The copy takes the next number. The comps he saw keep their names and move to `**_EXPORT/<Video>/OLD VERSIONS/<version>/`.
+- Name: `<Video>_CAV_V<n>` (his naming rule, 18 Oct 2026, `llllloc:task-files-organize` THE RENDER RULE). The working one takes the next point number (`llllloc:task-files-organize` THE VERSION COUNT). The comps he saw keep their names and move to `**_EXPORT/<Video>/OLD VERSIONS/<version>/`.
 - A new look on the same 3D build: a new final comp that references the same 3D comp. A change to the 3D build: duplicate the 3D comp too. A duplicated final comp still points at the old 3D comp: `api.createCompReference(newComp)`, move it to the back, delete the copied reference.
 - Removing layers inside a version is fine only when he asks for that change.
 
@@ -65,7 +65,7 @@ A look that only resembles Figma fails. On 9 Oct a `glowFilter` stood in for Fig
 ## RENDER AND FPS METHODS
 - Render folder: `1_VISUAL ASSET/Transfer render/From Cavalry/`, or `4_RENDERS/` only when Cavalry is the last app. Owner `llllloc:task-files-organize` THE RENDER RULE (18 Oct 2026). Element sizes come from Figma `get_metadata` (owner `llllloc:task-motion` R35, SIZE FROM FIGMA).
 - Render item: `api.addRenderQueueItem(comp)`, `api.setGenerator(item,"generator","renderQuicktime"|"renderPNG")`, then `filePath`, `fileName`, `frameRangeMode` 0 (comp start/end; 1 playback range, 2 custom `frameRange`, 3 current frame). `filePath` is a path on his Mac. ProRes 4444: `generator.codec` 2, `generator.proResCodec` 4. MP4: `generator.mp4Quality` 4 (Custom) and `generator.mp4Bitrate` in Mbps.
-- Before a render that replaces a file, move the old file into an `OLD VERSIONS` or `_DELETE` folder. Check the result with ffprobe (frames, fps, size) and one frame grab.
+- Before a render that replaces a file, move the old file into an `OLD VERSIONS` or `_DELETE` folder. Then `llllloc:judge-motion` on the render.
 - New fps: set comp `fps`, `endFrame`, `playbackEnd`, and set each FRAME behaviour `value` to old/new fps so frame math stays. Then `api.setOutFrame(layer, end)` on every layer, all depths: out-frames stay at the old end and the picture goes black.
 - ProRes 4444 does not write the comp background color into alpha: a background-only comp renders transparent. Use a solid shape for a background.
 - Split layers for an edit: one comp per layer (background, subject with alpha, graphic with alpha), each a duplicate with the other layers hidden.

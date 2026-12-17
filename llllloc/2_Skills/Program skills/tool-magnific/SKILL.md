@@ -1,6 +1,6 @@
 ---
 name: tool-magnific
-description: "How Magnific is driven on every job: a space, board, node, reference plate, style frame or generation. Runs when the user types its name or when /llllloc:router picks it for one request. Owns board rules, the default render (the 3-node draft lineup: Seedream 5.5 1K, GPT 2.6 Sunburst Low 1K, Nano Banana 2.1 1K), plate uploading and naming, the @file name tag, reference wiring, the fresh-prompt version rule, the download command (Mac plus Figma), the new-prompt-new-node rule, space creation, the image auto-run rule and the no-video rule."
+description: "How Magnific is driven on every job: a space, board, node, reference plate, style frame or generation. Runs when the user types its name or when /llllloc:router picks it for one request. Owns board rules, the default render (the 3-node draft lineup: Seedream 5.5 1K, GPT 2.6 Sunburst Low 1K, Nano Banana 3 1K), plate uploading and naming, the @file name tag, reference wiring, the fresh-prompt version rule, the download command (Mac plus Figma), the new-prompt-new-node rule, space creation, the image auto-run rule and the no-video rule."
 ---
 
 # llllloc:tool-magnific
@@ -52,7 +52,7 @@ A plate reaches a generator only through a connection. Magnific's guide (`guides
 
 Name shape: `CODE-CAT-NN_Word`, ASCII, 22 characters or fewer. `CODE` is the project code. `CAT` is the moodboard category: LT light, CG grade, CO costume, CA cast, EN environment, EL element or product, CM camera, TX texture. Example: `HXL-LT-06_Lighting`. Past 22 characters the name truncates inside the mention. Use the same name the plate carries in his moodboard folder.
 
-## RULE 4 — THE 3-NODE DRAFT LINEUP (13 Nov 2026; SD 1K 27 Nov)
+## RULE 4 — THE 3-NODE DRAFT LINEUP (13 Nov 2026; SD 1K 27 Nov; NB3 12 Dec)
 
 Every image frame runs on these three draft nodes, unasked (his words, 13 and 27 Nov 2026). One panel per frame, three nodes in it, left to right in this order:
 
@@ -60,15 +60,16 @@ Every image frame runs on these three draft nodes, unasked (his words, 13 and 27
 |---|---|---|
 | Seedream 5.5 | `seedream-5-5` | 1K (no quality switch). 2K only for a final or on his word. |
 | GPT 2.6 Sunburst | `gpt-2-6` | Variant sunburst, Quality Low, 1K, Thinking HIGH (his fix 13 Nov 2026). |
-| Nano Banana 2.1 | `imagen-nano-banana-2-1` | 1K |
+| Nano Banana 3 | `imagen-nano-banana-3` | 1K (beta) |
 
+- NEWEST MODEL FIRST (12 Dec 2026, his words: "replace nano banana 2.1 with it ... always do that from now on"). Before the first node of a turn, `images_models_list`: a lineup model that carries `replacedBy` is swapped for its replacement, here and on every node, and the reply names the swap. Nano Banana 3 replaced 2.1 this way.
 - Another model, size or quality only when he names it, for that job only. "GPT only" or "chat gpt low 2k" means one GPT 2.6 node, Low, 2K.
 - Each node gets its OWN prompt, written for that model in `llllloc:task-prompt` (19 Oct 2026, his words). Content locked across the nodes, shape fitted to each.
-- The model goes in `data.mode` as its slug, never `auto`. Naming traps: `imagen-nano-banana-2` is Nano Banana PRO, `-2-flash` the old NB2, `gpt-2-mini` the old GPT 2.5 — all out. Read the model back on the node.
+- The model goes in `data.mode` as its slug, never `auto`. Naming traps: `imagen-nano-banana-2` is Nano Banana PRO, `-2-flash` the old NB2, `-2-1` the old NB2.1, `gpt-2-mini` the old GPT 2.5 — all out. Read the model back on the node.
 - Variants (Sunburst, Flare) exist only on the GPT 2.5 and 2.6 family; GPT 2 has none. "GPT" or "chat gpt" with no number means GPT 2.6.
 - QUALITY AND VARIANT ARE SET AT CREATE TIME (20 Oct 2026): a GPT node made without them runs at Medium (G1 Run GPT v2, he caught it). Every GPT create call carries `data: {mode: "gpt-2-6", variant: "sunburst", quality: "low", resolution: "1k", thinkingLevel: "high"}`. The read-back shows neither quality nor variant, so the check is the create call: one missing, build the node again. After the run, read `metadata.variant` with `creations_get`. A duplicated node inherits its source's settings: check every copy.
 - Aspect ratio: whatever HE set on his own node. Never change it. If the deck wants another shape, say so in one line. He crops in post.
-- The cost line: `SD5.5 1K + GPT 2.6 Sunburst Low 1K + NB2.1 1K, <n> frames, <n> nodes, <n> credits`.
+- The cost line: `SD5.5 1K + GPT 2.6 Sunburst Low 1K + NB3 1K, <n> frames, <n> nodes, <n> credits`.
 
 ## RULE 5 — PICK THE PLATES BY EYE, NEVER BY FILE NAME
 

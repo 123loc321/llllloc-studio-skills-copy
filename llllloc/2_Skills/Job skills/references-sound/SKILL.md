@@ -1,65 +1,113 @@
 ---
 name: references-sound
-description: 'Reads a sound reference (a music track, a mix, sound design, VO, a film''s soundtrack, SFX) the way a senior sound designer and mix engineer would: layers, tempo and key, tonal balance, stereo width, dynamics and loudness, reverb, transients, sync points to picture, measured with ffmpeg, librosa, essentia and demucs before judged. Loads with llllloc:references, which holds the shared rules and the dossier. Runs when the user types its name or when /llllloc:router picks it for a dropped audio or a film with a mix to analyze or learn from, a sound or music feel to follow, or ''is this good'' on a mix. The picture cut of the same film is llllloc:references-edit.'
+description: 'Reads the sound of a video or audio reference (ad, brand film, trailer, reel, music video, track, mix) the way a music editor, a sound designer and a re-recording mixer would, so the music edit, the SFX and the mix can be rebuilt exactly: which songs and where each starts and ends, how the song was cut, looped, faded and switched (edit points to the millisecond on the bar grid), tempo, beats, sections, key, VO, music and effects stems with levels in LUFS, VO over music and ducking, every SFX hit with its class, layer stack and offset to the cut and beat, VO words and pace, loudness against delivery targets. Measured with BandIt Plus, Demucs, Beat This!, Shazam, Whisper and a known-answer self-test. Loads with llllloc:references and shares one timeline folder with references-edit, -motion and -color-grading. Use when he types its name, or when /llllloc:router picks it for a dropped video or audio whose sound he wants read, copied, matched or learned from.'
 ---
 
-# llllloc:references-sound (split from llllloc:references, 17 Oct 2026)
+# llllloc:references-sound (rebuilt 12 Dec 2026, his words: "be more detail, analyze more in the detail of even the smallest point of the ref", "to be able to recreate the any type of video ref i gave you 100% down to the smallest detail")
 
-Sound is read as layers in time: what plays, how loud, where in the stereo field, with what tone, and when it lands against the picture. The output is a palette and a spotting logic a mix can be built on. Shared rules, modes, the dossier and the reply: `llllloc:references`.
+A soundtrack is a set of decisions: which music, cut where, how loud against the voice, which hit on which frame, built from which layers. This skill measures each decision with a tool and writes a sound spec that `llllloc:task-sound-design` and Premiere can rebuild for new footage. Shared reference rules, the six passes and the dossier: `llllloc:references`.
 
 ## TOP RULES
 
-1. Loudness is measured, never felt. Integrated LUFS, loudness range and true peak from `ebur128` before any word about "punchy" or "quiet".
-2. Tempo gets a cross check. Beat trackers return half or double tempo often: check the histogram and a hand count of 8 bars.
-3. Layers are listed by hearing them apart. Separate the stems first (demucs), then list every element in order of level. "Music and some effects" is not a read.
-4. A feel transfers: tempo, layer logic, tone, width, the hit anatomy. A client's track, VO and stems are the material of the job and go in as given. An outside track's melody or signature sound comes in when he says so; otherwise the prompt names the technique, because an artist's name alone gives a generic copy.
+1. Numbers, not words. "Music sits 6.7 dB under the VO, no ducking, cut on the downbeat of bar 9", never "the music is low". Every number carries its tool; `~` marks a number by ear, `unknown` a field nothing could read.
+2. Split before you list. Layers come from stems (`stems.py`: speech, music, effects), never from the mix by ear alone. But a stem is an estimate: a quiet stem reads loud (bleed), and a hit on the beat often lands in the MUSIC stem. Levels come from `levels.py`, with the error bars in [method.md](method.md): on a real film a separated layer's level is off by about 1.2 dB (median; 3.5 dB at the 90th percentile).
+3. Two trackers for tempo, every time. Beat This! and librosa must agree or sit at 2x / 0.5x; the octave call is printed. Beat-grid gaps (music drops out) are not tempo changes. Every flag in `beats.json` `confidence` goes into the reply: a flagged grid or key is never written as fact.
+4. The edit map needs the original. With his licensed copy of the song, `edits.py --original` finds every cut, loop and switch to a few ms (selftest: 1 to 2 ms). Without it, only loops and grid breaks can be seen: say so. A repeated chorus is the same audio twice: an edit between two copies cannot be seen and changes nothing.
+5. Hits are read against the picture. Sound uses references-edit's `cuts.json` (never re-detects cuts) and reports each hit's offset in ms and frames, sound early negative.
+6. Stack counts are estimates. On clean effects the selftest counts 4 of 4 stacks; on a separated stem 0 to 1 of 4. Confirm hero hits by ear on the effects stem and say which counts are heard and which are measured.
+7. Grade the source. His WAV or a client's stems: FULL. Any AAC or MP3 (web, Atlas, Pinterest): SKIM, highs and stereo detail are the codec's. Always read the decoded WAV with `av_offset_s`, never a raw stream time.
+8. Privacy and licences: only the MUSIC stem goes to Shazam, never the VO or a client's unreleased audio. Essentia models, madmom models and the AcoustID free key are non-commercial: allowed (`llllloc:task-research` TOOL HUNT). Job material stays in the job (H10), never under `llllloc/`.
+9. Never re-tune a threshold to make a read pass, never chase. A miss is named with its time and its cause.
+10. Read the creator's mind, then copy or adapt (14 Dec 2026, his words: "dont just copy and paste 100% blindly, think about the mindset, the pattern ... and apply it to my work smoothly ... while preserving the original style, spirit"). Every FULL read ends with `sound_profile.py`: the music editor's, sound designer's and mixer's rules, each tested against chance on a fixed list (a rule needs p under 0.05 and 3 or more cases, else "follows the material"). A new job is built with `fit.py`: copy 100% by default, adapt only when the target differs (length, song, picture, VO) or an exact copy hurts the flow, and report COPIED, ADAPTED (the rule kept, and why) and DROPPED (why). STYLE: relations (VO over music, ducking, SFX per cut, edits on bars); CONTEXT stays his unless genre and tempo match: loudness target, song (hub TRANSFER).
 
-## MEASURE (run first, raw output to `_batches/`)
+## THE FILES
 
-```
-ffmpeg -i <file> -vn -ac 2 -ar 48000 ref.wav                                                   # the film's track as a wav
-ffmpeg -nostats -i ref.wav -af ebur128=peak=true -f null - 2>&1 | tail -12                      # I (LUFS), LRA (LU), true peak (dBTP)
-uv run --with demucs demucs -n htdemucs ref.wav       # separated/htdemucs/ref/{drums,bass,other,vocals}.wav (core rule 1: no ask, name it in the reply)
-python3 - <<'EOF'
-import librosa, numpy as np
-y, sr = librosa.load("ref.wav", sr=None, mono=True)
-tempo, beats = librosa.beat.beat_track(y=y, sr=sr); print("tempo", float(np.atleast_1d(tempo)[0]), "beats", len(beats))
-on = librosa.onset.onset_detect(y=y, sr=sr, units="time"); print("onsets per 10 s", np.histogram(on, bins=np.arange(0, len(y)/sr + 10, 10))[0].tolist())
-print("centroid Hz", round(float(librosa.feature.spectral_centroid(y=y, sr=sr).mean())), "rms dB", np.round(librosa.amplitude_to_db(librosa.feature.rms(y=y)[0]), 1)[::sr//512*5].tolist())
-L, R = librosa.load("ref.wav", sr=None, mono=False)[0]; print("stereo correlation", round(float(np.corrcoef(L, R)[0, 1]), 2))
-EOF
-python3 -c "import essentia.standard as es;p=es.MusicExtractor()('ref.wav')[0];print(p['rhythm.bpm'],p['tonal.key_edma.key'],p['tonal.key_edma.scale'],p['rhythm.danceability'])"
-```
-
-Reverb tail on an isolated hit: `pyroomacoustics.experimental.rt60.measure_rt60(h, fs, decay_db=60)`. Stereo correlation: +1 mono, 0 wide, below 0 out of phase. Install lines: `pip install librosa essentia pyroomacoustics` (core rule 1: no ask, name it in the reply). No `essentia` wheel: key and scale are `~` by ear, say so.
-
-## THE PRO READ
-
-| Field | What to write |
+| File | Read when |
 |---|---|
-| SPEC | Length, sample rate, channels, format, the measured I, LRA and true peak. |
-| LAYERS | Every element you can hear, from the stems, in order of level: VO, music parts, hero FX, textures, ambience, UI sounds. Which are hero moments, which routine. |
-| TEMPO AND KEY | BPM with its cross check, time feel, key and scale, where the tempo or key changes. |
-| TONE | Where the energy sits (lows, mids, highs, the centroid), what is cut to make room, how VO sits against music. |
-| SPACE | Stereo placement and width (the correlation), reverb and depth, dry versus wet elements, how wide the hero is. |
-| DYNAMICS | Loudness range, tension and release across sections, the onsets per 10 s series, side-chain or ducking, silence before a hit. |
-| TRANSIENTS | Hits, risers, whooshes, ticks: their count, length, how they are built (layered sub, body, click, air), the tail length. |
-| SYNC | Which sounds land on which cuts or moves, in seconds, and the offset (sound ahead or behind picture). |
-| STRUCTURE | Sections as time ranges: intro, build, drop or reveal, outro, with what the music does to the picture. |
-| WHAT MAKES IT LAND | The three to five choices, each with its number. |
+| [method.md](method.md) | Before the first measure: the pro checklist (22 fields), the timeline files and their schemas, every tool, error bars, licences, escape hatches, sources |
+| [programs.md](programs.md) | Before writing the spec: how each number goes into Premiere, DaVinci Fairlight, Soundly, and a music or SFX prompt |
+| [helper-brief.md](helper-brief.md) | Before handing a part (a song edit, an SFX pass, a VO pass) to a helper |
+| [TESTS.md](TESTS.md) | When this skill changes |
+| [NOTES.md](NOTES.md) | Before changing a tool: what changed and why, one line per change |
+| `tools/` | Run from this folder with the shared venv. Each file says its use in its first lines |
 
-## THE SPOTTING LOGIC
+Tools (`T` = `$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-sound/tools`, `PY` = `$HOME/.venvs/references-sound/bin/python`): `setup_read.py` (venv, mix.wav), `loudness.py`, `stems.py`, `music.py`, `chords.py`, `songid.py`, `edits.py` (edit points and crossfades), `levels.py`, `space.py` (reverb, saturation), `sfx.py`, `vo.py`, `recreate.py`, `sound_profile.py` (the creator's rules), `fit.py` (the rules on a new job), `selftest.py`, `selftest_mind.py`, `common.py`. First run: `python3 -I "$T/setup_read.py" <video> <timeline>` builds the shared venv once per Mac (Python 3.12, exact versions with hashes from `tools/requirements-lock.txt` through `lockvenv.py`; later runs skip it) and downloads BandIt Plus (149 MB) to `~/.cache/references-sound/`. Never `pip install` into it by hand: a bump goes through the weekly tool check. Also `brew install ffmpeg`. The lock holds numpy scipy soundfile librosa pyloudnorm, torch, audio-separator, beat-this, shazamio, mlx-whisper, torchcodec, lv-chordia and the BandIt Plus needs. msclap (`sfx.py --clap`) has its own locked venv `~/.venvs/references-sound-clap` (`tools/clap/`, built on the first `--clap`), because it needs numpy below 2 and librosa below 0.11 (14 Dec 2026).
 
-The dossier carries the recipe. A film reference also gets a spotting table in `_batches/`: `time | picture event | sound | kind (hero, routine, music in, music out, silence) | intent`. This is the shape `llllloc:task-sound-design` spots a new film with.
+## THE SHARED TIMELINE
+
+One folder per reference: `<job>/*_CLAUDE/2_References/<ref name>/timeline/`. On most video references four skills load together (edit, sound, colour, motion): edit writes `cuts.json` first, then sound, colour and motion run side by side. Sound writes `audio/mix.wav`, `audio/source.json`, `audio/stems/`, `beats.json`, `sections.json`, `loudness.json` and its reads in `audio/read/`. All sound times are seconds on the wav clock (`clock: "wav"`); wav time + `av_offset_s` = video time. Schemas: [method.md](method.md), THE SHARED TIMELINE. A file that exists is used, never remade; a missing one is made at its minimum and named.
+
+## DEPTH (pick before measuring)
+
+| Tier | For | Runs | Time (89 s clip, M3 Max) |
+|---|---|---|---|
+| SKIM | a pulled ref, a quick "what is this sound" | setup, loudness, stems, music, levels, sfx (no stacks named as fact) | not timed (the FULL run below minus the music stems, vo, songid) |
+| FULL | his dropped refs, a ref to copy, a client job | all tools, `--music-stems`, `edits.py --original` when he has the song, `sfx.py --clap`, vo, songid, recreate, then the hero hits by ear | 8.9 min measured (89 s AAC clip) plus listening |
+
+A long film: read the part that carries the sound (`--start --end`). Helpers take parts with [helper-brief.md](helper-brief.md): one for the song edit, one for SFX, one for VO and mix, all in one tool block after the shared setup and stems.
+
+## THE READ
+
+Copy this checklist into the status list and tick it:
+
+```
+- [ ] 1 Setup: mix.wav, source grade, venv (setup_read.py); cuts.json from references-edit if it exists
+- [ ] 2 Loudness, tone, width of the mix (loudness.py), ffmpeg agrees
+- [ ] 3 Stems (stems.py, --music-stems on FULL), null residual under -30 dB
+- [ ] 4 Music: grid, sections, key (music.py on the music stem), song ID (songid.py), edit map (edits.py, --original when he has the song)
+- [ ] 4b Chords (chords.py on the music stem)
+- [ ] 5 Mix: level ladder and ducking (levels.py), loudness of each stem, reverb and saturation per layer (space.py)
+- [ ] 6 SFX: events, classes, stacks, sync, on-beat sweeteners (sfx.py), hero hits checked by ear
+- [ ] 7 VO: words, pace, tone (vo.py)
+- [ ] 8 Creator mind: sound_profile.py, every test printed, the rules checked by ear and written as MIND in the sheet
+- [ ] 9 Checks passed or the miss named (CHECK), research done, files written, dossier updated
+```
+
+1. Setup. `python3 -I "$T/setup_read.py" <video> "<job>/*_CLAUDE/2_References/<ref>/timeline" --full`. Then `cd "$T"` and run every tool with `$PY <tool>.py <timeline>`.
+2. `loudness.py` on the mix, then `--file audio/stems/<stem>.wav --name <stem>` per stem after step 3.
+3. `stems.py --music-stems`. A null residual over -30 dB: the split does not add up, say so and read layers by ear.
+4. `music.py --file <timeline>/audio/stems/music.wav` (the mix when there is no VO). `songid.py`. `edits.py` (`--original <his copy>` per song found). Check: the two trackers agree or the octave call is right by ear (count 8 bars).
+5. `chords.py`. `levels.py`: ladder, VO over music, music in gaps against under VO, ducking verdict. `space.py`: RT60, pre-delay and wet class per layer, clipping and the harmonic profile.
+6. `sfx.py --clap`: the spotting table. Listen to every hero hit on the effects stem and the music stem around it; write what you hear beside the measured stack.
+7. `vo.py` (`--lang` when not English).
+8. `sound_profile.py <timeline> --name <name>` (`--original-timeline` when the original song was read: then the edit is stored in bars and section roles). Check each rule against what you heard, then write MIND in the sheet (CREATOR MIND below).
+9. CHECK below. If a check fails, return to the step it belongs to (step 3 for the split, step 4 for the grid, step 6 for a hit), never refit to pass.
+
+## CHECK (outside proof)
+
+- Loudness: ffmpeg ebur128 agrees within 0.3 LU (printed by loudness.py).
+- Split: null residual under -30 dB (stems.py). Levels: the self-test error bars (method.md, ERROR BARS) go beside every per-layer dB.
+- Edit map: each edit point heard at its time (the jump is audible on the music stem), and with the original the kept runs line up to the sample.
+- Rebuild: `recreate.py --stems audio/stems` (and `--truth <stems>` when the client sent stems): LUFS and 7-band differences printed.
+- Tools: `$PY "$T/selftest.py" <scratch> --tier both` after any tool change: tier 1 prints SELFTEST PASS (17 checks), tier 2 prints the separation error bars. `$PY "$T/selftest_mind.py" <scratch>`: SELFTEST MIND PASS (refit returns the edit, new length and new song keep the rules, random hits give no rule).
+
+## CREATOR MIND (`sound_profile.py`)
+
+Writes `timeline/sound_profile_<name>.json` beside references-edit's `editor_profile_<name>.json`. MUSIC: songs and why (tempo against the cut rate, key, the lift's place in the runtime, energy per section), start and end habits, the edit in musical units, and the tests: edits leave and enter the original song on its downbeats and 4-bar phrases (binomial, its own grid), edits on the film's downbeats, edits and section changes on a picture cut (circular-shift test). SFX: hits on picture cuts (circular shift, 10,000 shifts), hits on beats, the offset to the cut, the share of cuts with a hit, whoosh lead, layers by class, silence before hits, risers into changes. MIX: integrated loudness, true peak, the loudness curve in tenths, VO over music, music in gaps, ducking. Gates: a flagged grid makes beat tests `~`; no VO means no SFX habits (the effects stem holds music); edits known only from Shazam are "not testable". Method and limits: [method.md](method.md), SOUND MIND AND FIT.
+
+## APPLY TO A NEW JOB (`fit.py`)
+
+`$PY "$T/fit.py" <sound_profile.json> --music <song> --length <s> --out <job>/*_CLAUDE/3_Design/<name>_sound_fit [--cuts <new cuts.json>]`. The song gets its own read; the reference's units are found again in it (same song and length = the same edit); the length is reached in whole bars (cut whole middle blocks, loop a vamp when short, keep the opening and ending); every edit lands on a downbeat with the reference's crossfade, the splice aligned by waveform within 20 ms. It renders `music_fit.wav`, writes `beats.json` and `sections.json` on the film clock for references-edit `fit.py --beats`, and a cue sheet (edits, hits on the new cuts, risers, silences, mix targets) with COPIED, ADAPTED and DROPPED. Self-check: length within one beat, every edit on a downbeat (30 ms).
+
+## OUTPUT (in the job, never in `llllloc/`)
+
+- `<job>/*_CLAUDE/2_References/SOUND_<name>.md`: the read, in the 22 fields of method.md's checklist: source and grade; MUSIC (songs, grid, shape, cut-down with every edit point, start, end, switches, hit points, genre and mood by ear); SFX (spotting table, families and density, stacks of the hero hits, sync, silences, sweeteners); MIX (loudness against targets, ladder, ducking, tone, space); VO; MIND (each rule with its test, the habits, what follows the material); what makes it land (3 to 5 choices, each with its number); checks; unknowns.
+- `<job>/*_CLAUDE/3_Design/SOUND-SPEC_<name>.md`: the rebuild sheet: one row per music edit (`t | bar.beat | kind | crossfade | what hides it`), one row per SFX hit (`t | frame | class | layers with band and level | offset to cut | level vs music`), the level ladder in LUFS and dB, ducking settings, the delivery target, then the program lines from [programs.md](programs.md).
+- `timeline/sound_profile_<name>.json` (the rules) and, on a new job, `<job>/*_CLAUDE/3_Design/<name>_sound_fit/` (music_fit.wav, beats.json, sections.json, CUE_<name>.md with the three lists).
+- Raw reads stay in `timeline/audio/read/`, stems in `timeline/audio/stems/`, kept for good. Universal lessons go to the SOUND dossier (`llllloc:references`): only what recurs across jobs.
 
 ## RESEARCH (with `llllloc:task-research`)
 
-The composer, sound designer, mix house or library and their stated process; the technique name (side-chain pump, riser into silence, granular texture, foley layering); the delivery target of the medium (web minus 14 LUFS minus 1 dBTP; EBU minus 23; ATSC minus 24; Netflix minus 27 dialog gated); whether it is durable or a trend; what breaks when copied (every cut gets a sound, risers bury VO). Cache: `llllloc/5_Research cache/jobs/sound/_TOPICS.md` (then one topic file) and `jobs/ai-audio-prompts.md`.
+The composer or music supervisor, the sound designer or mix house and their stated process; the song and its original (title, artist, label, licence route); the technique names (button, ring-out, pre-lap, riser into silence, suckback, braam, sub drop, sidechain pump); the delivery target of the medium; durable or trend; what breaks when copied (every cut gets a sound, risers bury the VO). Cache: `llllloc/5_Research cache/jobs/sound/_TOPICS.md`, then the one topic file (`reading-a-reference.md` for tools and accuracy).
 
 ## WHAT TRANSFERS, WHAT DOES NOT
 
-Transfers: the layer logic, the level ladder, the width plan, the spotting rule, the tempo feel, the tone balance, the hit anatomy. Does not: the track itself, its melody, its stems, its VO, a signature sound.
+Transfers: the edit logic (cut on downbeats, loop the 2-bar vamp under the VO, button on the last hit), the level ladder, the ducking settings, the spotting rule (what gets a hit and how early the whoosh starts), the stack recipe of a hit, the tempo against the cut rate, the tone balance, the loudness target. Does not: an outside track, its melody, its stems, its VO, a signature sound, unless he says so. A client's own music, VO and stems go in as given.
 
 ## HAND-OFF
 
-`llllloc:task-sound-design` builds the palette and spots the film from the layer list and the spotting table; `llllloc:tool-premiere-pro` places it. `llllloc:task-prompt` AUDIO writes music or SFX prompts from TEMPO, TONE and STRUCTURE as intent, never as a track name. A film with a cut also loads `llllloc:references-edit`.
+`llllloc:task-sound-design` builds the palette and spots the new film from SOUND-SPEC; `llllloc:tool-soundly` finds each layer by class and band; `llllloc:tool-premiere-pro` places music edits, clip gains, keyframed ducks and crossfades ([programs.md](programs.md)). `llllloc:task-prompt` AUDIO writes music or SFX prompts from tempo, key, sections and stacks as intent, never a track or artist name. The cut is `llllloc:references-edit`; the grade `llllloc:references-color-grading`; the motion `llllloc:references-motion`.
+
+## THE REPLY
+
+Line one in bold: the sound in one sentence with its key numbers (songs, BPM, the VO-over-music dB, the hit count). Then the strongest finding with its number and tool, the edit map in one line, what research added with links, the checks and their numbers, the misses and unknowns, the file cards (`llllloc:task-sending-files`).

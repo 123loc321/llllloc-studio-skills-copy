@@ -1,60 +1,110 @@
 ---
 name: references-edit
-description: 'Reads a cut reference (a film, ad, music video, trailer, social cut, any edited video file or link) the way a senior editor would: the cut list, average and median shot length, cutting rate over time, cut types (hard, match, J and L cuts, smash), speed ramps and holds, story structure as time ranges with shot counts, grade and camera per shot, measured with ffmpeg, TransNetV2 and PySceneDetect before judged. Loads with llllloc:references, which holds the shared rules and the dossier. Runs when the user types its name or when /llllloc:router picks it for a dropped video to analyze, break down or learn from, a pace or structure to follow in an edit, or ''is this good'' on a cut. Pure animation or motion graphics with no live cut is llllloc:references-motion; the sound of the film is llllloc:references-sound.'
+description: 'Reads a cut reference (film, ad, music video, reel, social cut) the way a senior editor would, frame by frame, so the edit can be recreated exactly: every cut to the frame (hard, dissolve with length and curve, dip, wipe, whip, jump, flash, inverted and light-leak frames), the pace of every frame and second, shot length patterns (ratios, runs, motifs, beats per shot), what each shot is (size, camera move, shake, subject), why each shot sits where it does (cut on action, eye trace, graphic and colour match, scale, direction, callbacks, pattern breaks), every cut against beat, downbeat, hits and words, ramps and freezes, then an OTIO, FCP XML and EDL timeline and a cut table, proven by a frame-by-frame recreate check. Loads with llllloc:references. Use when he types its name, or when /llllloc:router picks it for a dropped video to break down or learn from, a pace, cut or music sync to follow, or is this good on a cut. Motion graphics alone: llllloc:references-motion; the mix: llllloc:references-sound.'
 ---
 
-# llllloc:references-edit (split from llllloc:references, 17 Oct 2026)
+# llllloc:references-edit (rebuilt 12 Dec 2026 on the references-motion model, his words: "recreate any type of video ref i gave you 100% down to the smallest detail")
 
-An edit is read as rhythm and structure: how long shots hold, where the pace rises and falls, how one shot becomes the next, and what the structure does to the viewer at each second. Shared rules, modes, the dossier and the reply: `llllloc:references`.
+An edit is a chain of decisions: where each shot starts and ends to the frame, how it joins the next, how long it holds against the music, and why that piece of footage sits there. This skill measures every decision with tools, names the device behind each cut, and writes a spec plus a timeline an editor (or `llllloc:tool-premiere-pro`) rebuilds from. Shared reference rules, the six passes and the dossier: `llllloc:references`.
 
 ## TOP RULES
 
-1. Never say "fast paced". Say ASL, median shot length and the cutting rate per 10 seconds, from the cut list. Report ASL and median together: two cuts can share a median and differ a lot in ASL (Salt, Cinemetrics).
-2. Never state the frame rate from memory. Read `r_frame_rate` (nominal) and `avg_frame_rate` (phone captures can be variable).
-3. A dissolve or a fade is not a cut. Two shot finders run together (MERGE): TransNetV2 finds the dissolves and fades, PySceneDetect the hard cuts in fast photo montages. Mark gradual transitions as their own type. Counting a fade as three cuts ruins the ASL.
-4. The structure is written as time ranges with shot counts, not as adjectives: 0 to 3 s hook (2 shots), 3 to 14 s build (9 shots), 14 to 22 s turn (3 shots), 22 to 30 s payoff and logo (2 shots).
-5. What transfers from an outside reference is the rhythm, the cut logic and the structure. The client's own footage, music and brand are the material of the job and go in as given; an outside reference's footage comes in when he says so.
+1. Numbers, not words. Never "fast paced": ASL and MSL together, cuts per second, shot lengths in frames and in beats. A cut is `f412 (13.747 s), dissolve 12 f linear, centre on the downbeat -0.3 f`.
+2. One clock for all four video skills. Frames are 0-based, fps is a rational (`30000/1001`), a cut is the first frame of the new shot, a dissolve's edit is its centre, a flat flash frame is its own shot; an inverted or light-leak frame is an effect on the shot it shows. This skill makes `timeline/cuts.json` FIRST; sound, colour and motion read it and never detect cuts again (method.md, CUTS.JSON).
+3. Proposers propose, the frames decide. TransNetV2, PySceneDetect and our own signals only propose; `edit_cuts.py` confirms each on its own frames. Every cut only one proposer found, and every jump, whip, wipe and morph, gets an eye check on the cut sheet before the read is written.
+4. Why, not only what. Every cut gets its devices (`cutlogic.py`), then the read says why this footage sits here, in Murch's order: emotion, story, rhythm, eye trace, 2D plane, 3D space. A device the tools name is a candidate until the eye confirms it.
+5. Music in signed frames. Each cut's offset to the nearest beat and downbeat, the share on the beat against the share chance gives, and whether the editor cuts early. Beats come from `timeline/beats.json` (references-sound) when it exists.
+6. Estimates say so. Shot size, angle, depth, saliency, ramp speed and beats estimated here are `~`, with their error where it was measured. An export is "not import-tested" until it was opened in Premiere or Resolve.
+7. Prove it outside. The RECREATE check rebuilds the cut from the exported timeline and diffs it frame by frame (CHECK). A fit that only agrees with itself proves nothing.
+8. What transfers is the rhythm, the cut logic, the structure and the sync rule. The client's own footage, music and brand go in as given; an outside reference's footage comes in when he says so.
+9. Read the editor's mind, then reuse it (12 Dec 2026, his words: "understand the editor mind of the ref clips ... and be able to replicate it in any type of edit job"). Every FULL read ends with `profile.py`: what triggers each cut (beat, downbeat, word or phrase edge, action, or the picture, each tested against chance), the sections and their entry devices, the rhythm in beats, the holds, what follows what. A new edit of any length is built from it with `fit.py`, never from a glance. STYLE copies: what triggers a cut, the rhythm pattern and its variation, entry devices, hold ratios. CONTEXT stays his unless it matches: runtime, footage amount and variety, genre, VO; check that his footage has the coverage the pattern needs (hub TRANSFER).
+10. Job material stays in the job (references rule H10), never under `llllloc/`.
 
-## MEASURE (run first, raw output to `_batches/`)
+## THE FILES
+
+| File | Read when |
+|---|---|
+| [method.md](method.md) | Before the first measure: the cuts.json contract, every tool and its traps, the professional fields with their sources, the checks, escape hatches |
+| [handoff.md](handoff.md) | Before writing the spec for a rebuild: Premiere, Resolve, OTIO, EDL, beat markers, what survives each route |
+| [helper-brief.md](helper-brief.md) | Before handing a section of a long film to a helper |
+| [TESTS.md](TESTS.md) | When this skill changes |
+| [NOTES.md](NOTES.md) | Before changing a tool: what changed when, and why |
+| `tools/` | Each file says its use in its first lines. `T` = `$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-edit/tools` |
+
+Tools: `setup_edit.py` (folders, venv, audio), `features.py` (decode once: every per-frame signal), `edit_cuts.py` (the cut list), `sync.py` (music and words), `timefx.py` (ramps, freezes, duplicated and blended frames), `pace.py` (curves and rhythm), `shots.py` (what each shot is), `cutlogic.py` (why), `export.py` (OTIO, FCP 7 XML, FCPXML, EDL, an After Effects script, cut table, match back), `recreate.py` (the frame diff), `report.py` (edit.json and the draft sheet), `profile.py` (the editor's rules), `fit.py` (those rules on a new length, music or VO), `selftest.py` with `synth.py`. Needs `brew install ffmpeg`, `uv tool install transnetv2-pytorch==1.0.5`, `uv tool install "scenedetect[opencv]==0.7.2"`; `setup_edit.py` builds the shared venv `~/.venvs/references-edit` once per Mac (Python 3.12, uv, exact versions with hashes from `tools/requirements-lock.txt` through `lockvenv.py`; later runs skip it). Never `pip install` into it by hand: a bump goes through the weekly tool check.
+
+## THE SHARED TIMELINE
+
+One folder per reference, shared by the four video skills: `<job>/*_CLAUDE/2_References/<ref name>/timeline/`. Edit writes `cuts.json`, `shots/` (key frames), `edit.json`, `edit_<name>.otio/.xml/.edl`, `cut_table_<name>.csv`, and `audio/mix.wav` only when sound has not. Raw reads go to `2_References/_batches/<ref name>/edit_read/`, cut sheets to `_batches/<ref name>/Claude screenshots/edit/` (kept for good). When all four skills load: edit's cuts first, then sound, colour and motion side by side; edit's `sync.py` then reads sound's `beats.json`.
+
+## DEPTH (pick before measuring)
+
+| Tier | For | Runs | Time |
+|---|---|---|---|
+| QUICK | a pace or rhythm question, a pulled ref | setup, features, edit_cuts, sync, pace | about 1 min per minute of 1080p |
+| FULL | his dropped refs, a rebuild, a client job | every tool, the eye pass, research, the read | add the eye pass and the writing |
+| LONG | over 3 min or over 150 shots | FULL, with helpers per section after the shared steps (helper-brief.md) | split by section |
+
+## THE READ
+
+Copy this checklist into the status list and tick it:
 
 ```
-ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=r_frame_rate,avg_frame_rate,nb_read_frames,duration,width,height -of default=noprint_wrappers=1 <file>
-uv tool install transnetv2-pytorch; uv tool install "scenedetect[opencv]"      # once; TransNetV2 1.0.5 (weights inside), PySceneDetect 0.7.2
-transnetv2_pytorch <file> --device cpu --output transnet_shots.csv --no-progress-bar     # always cpu: on the Apple GPU (mps) the cut count changes
-scenedetect -q -i <file> -o out detect-adaptive list-scenes -s -f pyscene.csv save-images -o out -n 1     # adaptive only: detect-threshold adds false cuts
-ffmpeg -i <file> -vf "freezedetect=n=0.003:d=0.5" -f null - 2>&1 | grep freeze                            # holds and freeze frames
-ffmpeg -i <file> -vf mpdecimate -loglevel debug -f null - 2>&1 | grep -c "drop pts"                       # duplicated frames: periodic drops mean slow motion by duplication
-ffmpeg -i <file> -vf "fps=1,scale=160:-1,drawtext=text='%{pts\:hms}':fontsize=14:x=4:y=4:fontcolor=white:box=1:boxcolor=black@0.5,tile=6x5:padding=2:margin=2" -frames:v 1 -update 1 sheet.png
-ffmpeg -ss <seconds> -i <file> -frames:v 1 -update 1 frame.png                                            # one exact frame, -ss before -i
+- [ ] 1 Setup and features: folders, venv, probe (rational fps, VFR, start times), decode once
+- [ ] 2 Cuts: edit_cuts.py, then the eye pass on the cut sheet; FALSE ones removed with --eye
+- [ ] 3 Music and time: sync.py (beats.json first), timefx.py
+- [ ] 4 Pace and rhythm: pace.py
+- [ ] 5 Shots and logic: shots.py --ocr, cutlogic.py, eye check of the top devices on the key frames
+- [ ] 6 Export and RECREATE check (export.py, recreate.py), numbers in the sheet
+- [ ] 7 The read written: structure, why each footage sits here, what makes it land; research; dossier
+- [ ] 8 Editor mind: profile.py, its rules checked against the read and written as EDITOR MIND in the sheet
 ```
 
-MERGE (28 Oct 2026 test, our 87 s WESTPOINT film: 29 cuts shared to the frame; TransNetV2 alone lost 3 of 33 hard cuts, PySceneDetect alone lost 8 of 8 dissolves and added 7 false cuts). Keep every cut either list has. Match by seconds within 2 frames, never by frame number: PySceneDetect counts frames from 1, TransNetV2 from 0. Every cut only one tool found gets a frame pair (1 frame before and after, 5 before and after) and a look: TRUE, DISSOLVE or FALSE. Drop the FALSE ones and say how many.
+1. `python3 -I "$T/setup_edit.py" <video> "<job>/*_CLAUDE/2_References/<ref name>"`. It prints the work folder; run every other tool as `<work>/.venv/bin/python "$T/<tool>.py" <work>` (`.venv` links to the shared locked venv). A VFR warning: read cut times per frame, never from a rate.
+2. `features.py`, then `edit_cuts.py`. Open every `cut_sheet_*.jpg` (last frame before | first frame after). Write a verdict for each edit on `eye_check` and each suspicious one: `{"412": "FALSE", "530": "DISSOLVE"}`, rerun with `--eye <that json>`. A frame the sheet cannot settle: grab frames 2 before and after with `common_edit.one_frame`.
+3. `sync.py` (add `--words` for VO), `timefx.py`. Reverse motion is by eye.
+4. `pace.py`. Open `pace.png`.
+5. `shots.py --ocr`, `cutlogic.py`. Open the key frames of the top cuts: confirm or strike each device. Shot size with no face, angle and the 180 line are by eye (method.md, SHOTS).
+6. `export.py` (`--match <rushes>` when his or the client's source files exist), `recreate.py`, `report.py`. A differing run outside a known reason: go back to step 2 for that edit.
+7. Write the READ sections of `EDIT_<name>.md` (THE PRO READ), research, dossier (`llllloc:references`).
+8. `profile.py` writes `timeline/editor_profile_<name>.json` and prints the rules. Check each against what you saw, then write EDITOR MIND in the sheet (method.md, EDITOR MIND AND FIT).
 
-From the merged list: ASL = mean of Length (seconds), MSL = median, cuts = shots minus 1, cutting rate = shots per 10 s bin, shortest and longest shot. J and L cuts: the signed offset in ms between each picture cut and the nearest audio onset (`librosa.onset.onset_detect` on the extracted audio); over two frames is a split edit. Match cuts: last frame of one shot against first of the next (HSV histogram similarity above 0.8 is a candidate, then confirm by eye). A link rather than a file: ask for the file, or for his yes to fetch it; never download from a site that forbids it.
+## CHECK (the outside proof)
 
-## THE PRO READ
+- Tools: `python3 -I "$T/selftest.py" <empty scratch folder>` after any tool change: known cuts, a dissolve, flashes, a jump, a ramp, a freeze and a click track. Last run 12 Dec 2026 (and repeated by an outside check): every edit at 0 frames, dissolve 12 of 12 frames, worst beat offset error 0.24 f, ramp within 1 f and 2 percent, recreate 0 differing frames outside the ramped shot and 42 of 60 inside it (a flow-read ramp drifts about 2 source frames: exact remaps need rushes).
+- RECREATE: `recreate.py` rebuilds the exported OTIO and diffs every frame. With matched rushes a wrong cut, in-point or dissolve length shows as differing frames. On the reference alone every frame matches by construction: it proves frame count, no drift and a clean OTIO, nothing about cut positions, so the eye pass of step 2 is the proof there. Say which one ran.
+- Real reads, 12 Dec 2026: his Atlas creator vlog (59 s, 1420 frames) in 76 s of tools plus an eye pass on all 53 proposed edits (2 struck): 51 transitions with 3 inverted frames and 5 light-leak flashes named, cut timing at chance against beats and word edges. The Westpoint spot (87 s, graphics and live action) in 107 s, where glows and flares first read as dissolves (now a light change, method.md CUTS); its final 51-transition list is not eye-checked. Recreate on both ran on the reference alone (proves frame count and a clean OTIO only). Not yet in the known-answer clip: other dissolve lengths, eased dissolves, the inverted and light-leak effect rules.
+- Real ground truth when it exists: his own Premiere project beside its render (read-only `.prproj`, never opened in Premiere) gives the true edit points to diff against.
+
+## THE PRO READ (what `EDIT_<name>.md` holds)
 
 | Field | What to write |
 |---|---|
-| SPEC | Length, frame rate, size, aspect, shot count. |
-| EDIT | ASL, MSL, their ratio, cutting rate per 10 s as a short series, shortest and longest shot. Where the pace speeds up and slows, in seconds. |
-| CUT TYPES | Hard, match, J cut, L cut, smash, jump, dissolve, fade, wipe, whip, the count of each and where. |
-| STRUCTURE | The beats as time ranges with shot counts: hook, build, turn, payoff, logo. What each beat does to the viewer. For a 30, where the gag or reveal lands (10 to 13 s is the ad norm). |
-| SHOTS | Size and angle per key shot, how coverage is built, the insert logic. |
-| CAMERA | Movement per shot (static, push, track, handheld, crane), speed, motivation. |
-| TIME | Speed ramps, slow motion and its method (duplicated frames or true high frame rate), freeze frames, with their seconds. |
-| GRADE | Contrast curve, black level, skin tone treatment, the look in one line, from the key frames (the STILL read of `llllloc:references-photo` on one frame per beat when the look matters). |
-| SOUND SYNC | Which cuts land on which hits, in seconds; the rest is `llllloc:references-sound`. |
-| WHAT MAKES IT LAND | The three to five editing choices, each with its number (Murch: emotion first, then story, then rhythm). |
+| SPEC | Length, rational fps, VFR, size, shots, transitions by type, false proposals dropped |
+| PACE | ASL, MSL, MSL/ASL, IQR, CV, cuts per second and per 10 s, the energy curve with its peaks and valleys, the four quarters (where the climax sits), the hook (first 3 s) |
+| RHYTHM | Lengths in frames and in beats, neighbour ratios, autocorrelation, accelerando and ritardando runs, motifs, the longest holds and why they sit there |
+| STRUCTURE | Time ranges with shot counts (hook, build, turn, payoff, end card), what each does to the viewer, song sections against picture sections |
+| CUT TABLE | One row per shot: frames, transition in, size, camera, beat offset, devices, time effects |
+| CUT LOGIC | Per cut, the confirmed device: cut on action, eye trace, graphic or colour match, punch in or out, direction, exit and entry, callback, shot-reverse-shot, contrast, pattern break. Eisenstein type per sequence (metric, rhythmic, tonal) |
+| MUSIC SYNC | On-beat share against chance, median offset (cutting early), downbeat and phrase cuts, hits, J and L cuts, words |
+| TIME | Ramps (frames, ratio, curve), freezes, slow motion by duplication or blending, reverse by eye |
+| TEXT | Type on screen per shot (timing and animation go to references-motion) |
+| WHAT MAKES IT LAND | Three to five choices, each with its number and what breaks without it |
+| EDITOR MIND | The editor's rules: the cut trigger with its p value, the offset habit, the sections and entry devices, the rhythm in beats, the hold rule, the grammar. Only rules that beat chance are called rules |
+| CHECKS | Self-test status, recreate result, eye pass count, what stays `~` |
 
 ## RESEARCH (with `llllloc:task-research`)
 
-The editor, director and production company (credits, Shots, LBB, the agency's case study), what editors call the device (invisible cut, hidden split, hard world cut), the editor's own breakdown or interview, whether the pace is a durable craft or a dated trend, what breaks when people copy it (a fast cut with no holds reads as noise). Cache: `llllloc/5_Research cache/jobs/reference-analysis.md` and `jobs/video-delivery.md`.
+The editor, director and production company (credits, Shots, LBB, the agency case study), the editor's own breakdown or interview, what editors call the device, whether the pace is durable craft or a dated trend, what breaks when copied. Cache: `llllloc/5_Research cache/jobs/reference-analysis/edit.md`, `jobs/edit-transitions.md`.
 
-## WHAT TRANSFERS, WHAT DOES NOT
+## APPLY TO A NEW EDIT (`fit.py`): COPY OR ADAPT (references hub rule, 14 Dec 2026)
 
-Transfers: the rhythm numbers, the beat structure, the cut logic, where the holds sit, the sync rule. Does not: the footage, the music, the performances, the brand, the gag itself.
+`<venv python> "$T/fit.py" <editor_profile.json> --length <s> --out <job>/*_CLAUDE/3_Design/<name>_fit [--beats <new beats.json> | --bpm N] [--words <new words.json or sound's vo.json>] [--audio <music>]`. Copy by default, adapt only what the target changes: devices stay in frames, sections keep their order and shares (a short hook its seconds), holds keep their count and order and, with new VO, move onto its key line near their place, shot lengths stay in beats on new music (in frames without it), cuts follow the editor's proven trigger (a beat-led editor snaps to the new beats with its offset; a picture-led one is never snapped), each slot carries its reference shot's recipe. Every run writes `FIT_<name>.md` with COPIED, ADAPTED (rule kept, why) and DROPPED (why), each line a measured result, plus CHECKS: the trigger against the new beats (per-cut offsets, share, chance, p against the reference's measured p), each hold's length and VO line coverage, section order, shares and entries. Plus the slot plan, a slate preview with the music and OTIO, XML and FCPXML timelines. Self-checks: a refit at the original length gives the original back; new music keeps the trigger habit; a hold lands on the VO key line.
 
 ## HAND-OFF
 
-`llllloc:tool-premiere-pro` builds the cut from the structure table and the ASL target. `llllloc:task-art-direction` uses the structure for a treatment or a storyboard. `llllloc:task-prompt` VIDEO uses the shot table for AI video shots. A film with a mix also loads `llllloc:references-sound`; a film with graphics also loads `llllloc:references-motion`.
+`llllloc:tool-premiere-pro` builds the cut from the cut table and the FCP XML (handoff.md). `llllloc:tool-davinci-resolve` imports the OTIO or XML. `llllloc:tool-filmcraft` imports the XML, FCPXML or OTIO (tested), `llllloc:tool-after-effects` runs the `_AE.jsx`. CapCut has no import: the cut table. `llllloc:task-art-direction` takes the structure for a treatment. `llllloc:task-prompt` VIDEO takes the shot table for AI shots, numbers and words only. The same reference also loads `llllloc:references-sound` (the mix, beats.json), `llllloc:references-color-grading` (grade.json per shot id), `llllloc:references-motion` (graphics, type animation) and, for how each shot was filmed, `llllloc:references-cinematography`. An exact frame copy of a motion piece is `llllloc:task-rea-motion`.
+
+## THE REPLY
+
+Line one in bold: the edit in one sentence with its key numbers (ASL, cut rate, on-beat share, the structure). Then the strongest finding with its number and tool, the devices that make it land, what research added with links, the checks (self-test, recreate, eye pass) and what stays `~`, the file cards (`llllloc:task-sending-files`).

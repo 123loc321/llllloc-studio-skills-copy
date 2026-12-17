@@ -114,20 +114,8 @@ Common failure modes and the prompt fix for each.
 
 ---
 
-## 5. Pre-ship craft check (runs with the rule 5c second pass)
-
-A checklist, not a score. On the cold read before the deck, confirm the prompt actually carries the foundation:
-
-- [ ] Composition stated — where the subject sits, what the eye hits first (not left to default centre framing)?
-- [ ] Light **source + direction + temperature** named, with key/fill opposed?
-- [ ] Depth roles assigned — foreground / midground / background each doing a job?
-- [ ] Colour as a system — one dominant temperature, saturation concentrated at the focal point?
-- [ ] Edges deliberately varied — sharp on focal, soft on ambient?
-- [ ] Stylization register named and held consistent across the frame?
-- [ ] Does every element earn its place (one-sentence-world test passes)?
-- [ ] Dead adjectives avoided — "epic / 8k / masterpiece / hyper-detailed / trending on ArtStation / dramatic / cinematic" as filler (defer to rule 2b; replace each with the concrete thing that causes the look)?
-
-If a box is empty and the shot needs it, fix the prompt before it ships.
+## 5. Pre-ship craft check
+Now `llllloc:judge-prompt` CHECKLIST PC-03.
 
 ---
 

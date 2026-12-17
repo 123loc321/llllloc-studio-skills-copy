@@ -18,3 +18,13 @@
 - 7 Dec 2026 (second pass, advisor review): reference counts corrected, untested calls run (text, font, colour, path, keyframe search, save_in_place, Preferences) or named not run, ticks matched exactly, caption-track write marked not seen in Premiere and dropped from 0b's first-choice writes, pink label and bin clause added, the file-rewrite trap reworded to what was seen. 16,082 to 16,187 characters.
 - 7 Dec 2026: START step 5, two bridges: UXP for non-active sequence reads, clip speed/disabled, bin tree with labels, caption track count; CEP for the rest; IDs do not cross. Live read-only test in references/uxp-vs-cep.md (his words: "let's prioritize use them"). Cut from 0b, kept in references/py-premiere.md: "(2 s parse; a cold Premiere launch and open took 30 s)".
 - 7 Dec 2026: scratch write bench (his words: "Yes, scratch test"): START step 5 now also sends markers, bins and labels, copying clips with effects to UXP, and every linked trim or slip to CEP; uxp-vs-cep.md section 4 holds the write table and traps.
+- 7 Dec 2026: uxp-vs-cep.md section 6, three-way with py-premiere (his words: "do this"): py-premiere for saved files, whole tree with labels, caption text, many projects; UXP/CEP for unsaved work.
+- 12 Dec 2026: VO breathes with the picture (his words: cut the VO and move it to support the flow of the edit). Backup: Old/261212_before_vo-breathes/.
+- 2026-12-13: disabled clips are removed after the version is archived; CLEAN LAYOUT track order on every new version (his BEST a client PR_V5 screenshot).
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.
+- 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.
+- 261215: section 3 step 3 Whisper → MFA forced alignment + audio-energy cuts (his words 15 Dec 2026, measured: Whisper line starts 315 ms early, MFA 25 ms)
+
+- 2026-12-16: a new client comment round = next whole version (V4.1 to V5, never V4.2); his words after V4.2 was used for a Filestage round.
+- 2026-12-16: section WHERE THE JOB FILES GO cut for size: task-files-organize THE CLAUDE FOLDER already names 9_Post/EDIT.md.
+- 2026-12-16: word times from the waveform, MFA dropped (his words: stop using it, worse than before; MFA put HR at 40 ms and every later list word one word early on BEST V5).

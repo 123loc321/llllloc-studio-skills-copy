@@ -19,7 +19,7 @@ A rule changes only when he says so in words. The how-to detail lives in `REFERE
 - Easing, transitions, holds, composition and light are Claude's calls. His note after each version steers them. Each version names the one choice Claude is least sure of.
 
 ## STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
-The router loads `stageshow:stageshow` (MIT) with this skill on every motion job, in every program.
+The router loads `stageshow:stageshow` (MIT) with this skill on every motion job, in every program, except a job where he drops his own references (9 Dec 2026, his words: "Yes, skip it").
 - Before the first build, read its `references/motion.md` and `references/choreography.md`: beats, causes, loops, curves, staggers, holds, changing text. Their numbers are the starting values in After Effects, Cavalry, MOTION or code.
 - Directions: four, two made the usual way and two copied from the closest Stageshow gold examples (his words 23 Nov 2026). A copy keeps the gold's beats, timing, easing and framing, never its look: colours, fonts and surfaces follow the job's direction, DesignSystem file and brand ("must modify its color, font, appearance to follow the current direction of the job").
 - Filming a gold: the shared workspace, `llllloc/2_Skills/Job skills/task-design/references/stageshow-workspace.md`. Code: its kit, then film and pass `--gate`. Other programs: rebuild the filmed gold there.
@@ -47,7 +47,7 @@ Four lines on top of the `## Motion` section of the job's `DesignSystem_<Name>_V
 Code on his drive (`kit/README.md`). MOTION is his preview and swap desk, never the limit. Text, animation and easing always stay editable. Detail: `references/build-pipeline.md`.
 
 ## THE VERSION LADDER
-1. Picture. V1, V2 and on at 1920 x 1080, 30 fps, live in MOTION. VO only. No SFX, no music, no placeholder bed [R19]. No render [R32].
+1. Picture. V1, then V1.1, V1.2 per internal round (`llllloc:task-files-organize` THE VERSION COUNT), at 1920 x 1080, 30 fps, live in MOTION. VO only. No SFX, no music, no placeholder bed [R19]. No render [R32].
 2. Sound. He validates the picture. Then SFX, music and subtitles are built in Premiere Pro on the locked picture (18 Oct 2026): `llllloc:task-sound-design`, each sound its own clip. One sound review in Premiere.
 3. Master. He validates the sound. Then FINAL DELIVERY at 1920 x 1080, 30 fps, because 4K renders too long. 4K only when he asks for it on one job [R3]. Section keyframes go in. Rasters sit at 2x, so a later 4K ask needs no rebuild. Encode: REFERENCE A.
 
@@ -59,15 +59,15 @@ Code on his drive (`kit/README.md`). MOTION is his preview and swap desk, never 
 5. STORYBOARD SCAN [R29] [R34], before any animation of new or changed frames. Open every storyboard frame at full size, and read its layers with `get_metadata`: copy each line, dot, leader and tile in pixels, never by eye. Check each dot sits inside its country, and that a country in several parts (Malaysia: the peninsula and Borneo) reaches every part, with the line passing each ringed dot. Check each frame and each move between them: mistakes, what makes no sense, a layer that must move with the camera but sits still (v9A grid), safe zone, missing parts, text, where THE SIGNATURE lands. Propose the list, fix the design on his yes (`llllloc:tool-figma`), then animate.
 
 ## PIPELINE, SYNC [R2], PACING [R15], CARDS [R12], CRAFT, REFERENCE BUILD
-Read `references/build-pipeline.md` in full before the first build of a film and before any retime. SYNC is a gate: text lands on the voice, and `sync.py` reports ALL OK before every hand-off.
+Read `references/build-pipeline.md` in full before the first build of a film and before any retime. SYNC is a gate: text lands on the voice, and `sync.py` reports ALL OK before every hand-off. On a cut in Premiere the VO is cut into lines and moved to give the picture room: `llllloc:tool-premiere-pro` section 3 step 6 (12 Dec 2026).
 
 ## QUALITY GATES
 Tested methods: REFERENCE C, D, H, N.
 - ASSETS [R1]: rebuild every element in code first. Export from Figma only a photo, a complex illustration or an exact logo, 2x or more. Text is real fonts or vector paths. A Figma typo takes the VO wording, flagged.
 - SHARP [R7] [R9]: every shape, line, text and card is a vector path at output size. Never a raster scaled up. A lit object is a hard edge with the glow outside it. Never smooth across the edge. Test at 200% and 400%.
 - NO BANDING, NO SMOKE [R1] [R10]: half-float canvas to the last step. Glows and fields are smooth math, never an 8-bit plate or accidental noise in a fill. Grain, dither, AQ mode 3 and the dark-crop check: REFERENCE A and C.
-- FIGMA SIDE BY SIDE [R35] (2 Oct 2026). A GATE, before every hand-off, V1 included. The MOTION snapshot beside the Figma frame, cropped at 100% and 400%, at every cut, card, line join and line end. Glow, stroke and color within 15 levels of the design. A clip in a small card stays sharp. No glow ends in a hard edge, a wedge, a step or a box. Edges stay crisp at any zoom. Size from Figma (9 Oct 2026), any tool: every element box matches `get_metadata` within 2 px. A PNG with glow bleed is scaled so its core (alpha 50%+) fills its Figma box. Method: REFERENCE N.
-- Full frame (11 Oct 2026): the background fills every pixel of every frame, camera moves and pushes included. A whole-film sweep proves it before hand-off. Method: the tool's skill.
+- FIGMA SIDE BY SIDE [R35] (2 Oct 2026). Judged at hand-off by `llllloc:judge-motion` (MC-04). Size from Figma (9 Oct 2026), any tool: every element box matches `get_metadata` within 2 px. A PNG with glow bleed is scaled so its core (alpha 50%+) fills its Figma box. Method: REFERENCE N.
+- Full frame (11 Oct 2026): the background fills every pixel of every frame, camera moves and pushes included. Sweep: the tool's skill. Verdict: judge-motion MC-03.
 - LIVING GRADIENTS AND GLOWING EDGES [R4] [R11], on every piece: every gradient moves, and every lit edge glows with moving light. The test: a color source moves at least 10% of its box in 2 s. Colors and forms follow the job's direction. Learn from high-end website gradients (one method: `fields.py`, REFERENCE D).
 
 ## BUILD FOR HIS HANDS [R33] [R36] (30 Sep, 2 Oct 2026)
@@ -88,8 +88,8 @@ He may name a scene, a film timecode or a frame. Any of them is enough. Never as
 - Time, then go: the first reply line states the estimate (REFERENCE K), then continue at once.
 - "Follow part N's style" reuses its motion and gradient animation only. The storyboard design stays [R30].
 
-## QC. ALL PASS OR NO HAND-OFF
-1. Size, fps, duration. 2. `sync.py` All ok. 3. No jump except on planned cuts. 4. Every QUALITY GATE, FULL FRAME and sizes included. 5. The sheet at every cut and at the signature. 6. Spelling. 7. Sound stage: loudness, stems add up to the mix. 8. Keyframes sit on the section starts. 9. Final delivery: the checks in REFERENCE L, including bitrate floor on the encoded file. 10. THE TEST of the brief.
+## QC
+`sync.py` ALL OK and keyframes on the section starts, then `llllloc:judge` (motion, sound, words, delivery). A FAIL: no hand-off.
 
 ## PARALLEL CHATS (LANES) [R16] [R17]
 `llllloc:project-creatives` section 4. A lane keeps `**_MOTION/P<n>/_STATE/STATE-P<n>.md` (version, film, VO span, end state, notes, PROPOSALS), reads the DesignSystem file before code, and reads the previous part's end state for the join.

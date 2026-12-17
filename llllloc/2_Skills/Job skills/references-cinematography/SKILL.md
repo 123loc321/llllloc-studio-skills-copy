@@ -13,11 +13,12 @@ A video reference is read shot by shot as a camera on a rig, through a lens, at 
 2. Measure, then look. Shot list, flow, freeze and signal stats come from the commands below; rig, lens and VFX method are read by eye from that evidence and marked `~`. Observed, inferred and unknown stay in separate sentences.
 3. VFX is named by how it was built, with the tell that gives it away. "Looks CG" is nothing; "set extension above the second floor: the parallax on the upper windows lags the real wall by about one pixel per frame, and the grain is cleaner there" is a finding.
 4. Mechanism transfers, material by ownership. The move, the rig logic, the lens choice, the shutter, the VFX method all transfer to a new subject. His own and a client's footage, logo, product and faces go into the work as given; an outside reference's subject comes in when he says so. No legal rule caps a job (his words, 17 Oct 2026).
+5. Creator mind, then copy or adapt (14 Dec 2026, his words: understand the creator's mind; copy 100%, but when the target differs, apply their rules smoothly and keep the style and spirit). A set read ends in the DP and VFX lead's rules, each tested against chance; a new target gets the rules, never the pixels. STYLE copies: camera move logic, lens feel, light character, VFX approach. CONTEXT stays his unless place and light match: location, real sun, set, budget (hub TRANSFER).
 
 ## MEASURE (run first, raw output to `_batches/`)
 
 ```
-brew install ffmpeg; pip install scenedetect opencv-python-headless numpy; uv tool install transnetv2-pytorch   # once (core rule 1: no ask, name it in the reply)
+brew install ffmpeg; uv tool install transnetv2-pytorch==1.0.5; python3 -I "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-cinematography/tools/lockvenv.py" "$HOME/Desktop/Claude/llllloc/2_Skills/Job skills/references-cinematography/tools"   # once per Mac, skipped after: ~/.venvs/references-cinematography (scenedetect, opencv, numpy, exact versions in tools/requirements-lock.txt). Run Python as ~/.venvs/references-cinematography/bin/python
 ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,r_frame_rate,avg_frame_rate,codec_name,pix_fmt,color_primaries,color_transfer -of default=nw=1 <file>
 scenedetect -i <file> detect-adaptive list-scenes -s                                         # shot list with timecodes -> <file>-Scenes.csv
 transnetv2_pytorch <file> --device cpu --output transnet_shots.csv --no-progress-bar    # finds dissolves; merge as llllloc:references-edit MERGE
@@ -25,7 +26,7 @@ ffmpeg -i <file> -vf cropdetect=limit=24:round=2:reset=0 -f null - 2>&1 | grep -
 ffmpeg -i <file> -vf freezedetect=n=0.001:d=0.1 -f null - 2>&1 | grep freeze_             # freeze frames
 ffprobe -f lavfi "movie=<file>,signalstats" -show_entries frame=pkt_pts_time:frame_tags=lavfi.signalstats.YAVG,lavfi.signalstats.YDIF,lavfi.signalstats.UAVG,lavfi.signalstats.VAVG,lavfi.signalstats.SATAVG -of csv=p=0 > signal.csv   # light and change per frame
 ffmpeg -i <file> -vf vidstabdetect=shakiness=5:accuracy=9:result=transforms.trf -f null -   # per-frame x, y, rotation of the camera shake
-python3 - <<'EOF'   # per-shot camera move from optical flow (Farneback), one line per shot
+~/.venvs/references-cinematography/bin/python - <<'EOF'   # per-shot camera move from optical flow (Farneback), one line per shot
 import cv2, numpy as np, csv
 cap = cv2.VideoCapture("<file>"); fps = cap.get(cv2.CAP_PROP_FPS)
 shots = [(float(r["Start Time (seconds)"]), float(r["End Time (seconds)"])) for r in csv.DictReader(open("<file>-Scenes.csv")) if "Start Time (seconds)" in r]
@@ -50,7 +51,7 @@ EOF
 - Shutter angle by eye: in a pan, the blur streak against the per-frame displacement from the flow. A streak about half the displacement is 180°; much shorter is a tight shutter (staccato); longer is a wide shutter or added motion blur.
 - Speed ramps and slow motion: YDIF that drops to zero every n-th frame is frame duplication; a rising or falling YDIF envelope inside one shot is a ramp; true high frame rate shows no duplicates and clean blur.
 - Light inside a shot: a step in YAVG is a practical switched or a flash; a slow ramp is a dimmer or the sun; VAVG up with UAVG down is a warmer drift.
-- Lens on one frame: GeoCalib (`pip install -e "git+https://github.com/cvg/GeoCalib#egg=geocalib"`, CPU) gives focal length, roll and pitch; the gravity tilt confirms a low or high camera. A full camera path needs a GPU model (ViPE, MegaSaM, MonST3R) or COLMAP on a static scene; say so and mark `unknown` without one.
+- Lens on one frame: GeoCalib (its own venv, pinned to a commit (a git package cannot carry a hash, so it stays out of the lock): `uv venv -q --python 3.12 ~/.venvs/geocalib && uv pip install --python ~/.venvs/geocalib/bin/python "geocalib @ git+https://github.com/cvg/GeoCalib@1dedb29f94fc11b896c5f572005978aeebccd67f"`, CPU) gives focal length, roll and pitch; the gravity tilt confirms a low or high camera. A full camera path needs a GPU model (ViPE, MegaSaM, MonST3R) or COLMAP on a static scene; say so and mark `unknown` without one.
 - Shot detection on fast camera motion: a cut only PySceneDetect found (a move, a light streak, a person passing the lens) is often false; check its frame pair. A long move split: merge by eye, say so.
 
 ## THE PRO READ
@@ -84,6 +85,10 @@ The dossier (`llllloc:references`) carries what recurs across his references. Th
 ## SHOOT LINES   per shot for llllloc:task-art-direction: rig, lens, frame rate, what the operator does on which beat
 ## OPEN          moves not resolved, VFX not sure, lens with no evidence
 ```
+
+## CREATOR MIND, THEN COPY OR ADAPT (14 Dec 2026)
+
+Method, traits, nulls and checks: [method.md](method.md). `tools/shots_to_obs.py` turns the shot table or references-edit's `shots_read.json` into observations (nothing re-measured); the shared `references-photo/tools/creator_mind.py profile` writes `timeline/cinematography_profile_<name>.json` (the rules that beat chance, against a genre baseline of other makers when one exists, with counter-cases), `creator_mind.py fit` takes them to a new target. First the style check (`references-art/tools/csd_style.py coherence`: does the set hold one style beyond other makers?). Input: 3 or more shots of one film, keyed by the `cuts.json` shot `id` (never re-measured); one shot gives choices, never a rule. Copy 100% by default. Adapt only what the target changes (aspect, subject, facing, source colour, scale). Every use writes the three lists (copied, adapted, dropped) at the head of the PROMPT LINES and SHOOT LINES; a new shot list takes the beat rules and the maker's mix, and the sheet gets a MIND section. Check: `mind_selftest.py --medium cinematography`.
 
 ## RESEARCH (with `llllloc:task-research`)
 

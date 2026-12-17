@@ -8,3 +8,6 @@
 - 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
 - 2026-12-01: MODE 1 copies his own master `~/Desktop/MY TEMPLATE/Video` whole, not the brain template (his yes). Paid by cutting a repeated trigger line and wording. Old/261201_before_his-master-folder.
 - 2026-12-01: MODE 1 NEW moved to llllloc:task-create-new-project-folder.
+- 13 Dec 2026: THE VERSION COUNT (his words, BEST a client): whole numbers count client rounds only, internal rounds are V1.1, V1.2 ... V1.10.
+
+- 2026-12-16: a new client comment round = next whole version (V4.1 to V5, never V4.2); his words after V4.2 was used for a Filestage round.

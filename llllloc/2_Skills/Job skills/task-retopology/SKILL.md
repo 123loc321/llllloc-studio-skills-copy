@@ -34,7 +34,7 @@ Retopology means rebuilding a model's surface with fewer, cleaner faces. AI mode
 1. Get the file. An upload is already in the cloud. A file on his Mac: `device_stage_files`.
 2. Install once per thread: `python3 -m pip install bpy pynanoinstantmeshes pillow numpy`. bpy is Blender 5.2 as a Python module, about 2 minutes. It brings `bmesh` and `mathutils` with it, so `pip install bmesh mathutils` is never needed.
 3. Run: `python3 -I <skill folder>/scripts/retopo.py <model.glb> <out folder> --quads 5000 12000`. Add `--crease 30` for hard-surface. It writes one `<name>_IM<N>k.glb` per target (texture packed inside), `<name>_retopo_sheet.jpg` and `report.json`. About 40 seconds for two targets.
-4. Check `report.json`: `quad_pct` 100, `open_edges` 0, `dist_max_pct` under 1.5. A fail: raise `--quads` and run again. Then look at the sheet yourself. Thin parts (fingers, antennas, eye bumps) melt at 5k. The baked texture often hides that. If it shows, go back to step 3 with a higher target.
+4. `llllloc:judge-image --report report.json` (IM-14) and the sheet by eye: thin parts melt at 5k and the texture hides it. A fail: raise `--quads`, back to step 3.
 5. Copy the GLBs and the sheet to the job folder, then reply with the Mac path. He opens them in Blender with File, Import, glTF. Claude imports them through `llllloc:tool-blender` only when he asks.
 
 ## LIMITS
