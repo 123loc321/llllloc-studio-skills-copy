@@ -32,7 +32,7 @@ def main():
         sys.exit("STOP: give the backup folder.")
     top = os.path.expanduser(sys.argv[1])
     if not os.path.isdir(os.path.dirname(top.rstrip("/"))):
-        sys.exit(f"STOP: {os.path.dirname(top)} is not on this Mac. Is Google Drive for desktop running and signed in?")
+        sys.exit(f"STOP: {os.path.dirname(top)} is not on this Mac. Is the Google Drive app open and signed in, or iCloud Drive on?")
     dst = os.path.join(top, "Claude")
     aside = os.path.join(top, "_DELETE", datetime.datetime.now().strftime("%y%m%d_%H%M%S"))
     os.makedirs(dst, exist_ok=True)

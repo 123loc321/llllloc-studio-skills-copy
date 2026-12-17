@@ -12,7 +12,7 @@ taskId `{P}-weekly-backup`, cron `17 12 * * 1` (Mondays 12:17), description "Wee
 Weekly backup of the {P} brain folder. Work in {BRAIN}. Do not load the router or any job skill. Do not change, move or delete any file in the brain folder.
 1. Run in Bash: python3 -I "{KIT}/backup_folder.py" "{BACKUP}"
    It copies the brain one way into {BACKUP}/Claude. A replaced or removed file moves into {BACKUP}/_DELETE/<date>, never lost. The last line names the differences left: 0 is a pass.
-2. "STOP: ... is not on this Mac": Google Drive for desktop is closed or signed out. Say so in one line. Never sign in for the owner.
+2. "STOP: ... is not on this Mac": the Google Drive app is closed or signed out, or iCloud Drive is off. Say so in one line. Never sign in for the owner.
 3. Reply in simple English, short sentences: "Backup done: <files> files, <n> differences" or "Backup FAILED: <one-line reason>".
 ```
 
