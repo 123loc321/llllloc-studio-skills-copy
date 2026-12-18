@@ -15,7 +15,7 @@ This skill owns the BOARD. `llllloc:task-prompt` owns the prompt text, the namin
 - Build the nodes, then RUN every one at once, unasked, with the rule 4 settings. He never has to say run.
 - Before the run: `account_balance`. The report line carries the settings and the cost.
 - A board node that fails: fix its settings and run it on the board once more. A second failure goes through rule 6, and the reply names each such node.
-- After the run: STOP. The board is the delivery (19 Oct 2026, his words: skip downloading, checking every frame, the contact sheet and the best pick). No download, no contact sheet, no model ranking, until he says `download`. The reply is the one-line board report.
+- After the run: STOP. The board is the delivery (19 Oct 2026, his words). No download, no contact sheet, no model ranking, until he says `download`. The reply is the one-line board report.
 - `DOWNLOAD` MEANS MAC PLUS FIGMA (20 Oct 2026, his words). The frames are the ones he names, else every node marked Approved.
   1. Drop each file already in the job's `1_VISUAL ASSET/From Magnific/`. Several versions of one item (v1, v2): only the newest, unless he names an older one (his words 23 Nov 2026). Nothing new: say so in one line and stop.
   2. Save the rest in the next free `ROUND <nn>/` (audio too: `llllloc:task-files-organize` THE MAGNIFIC RULE), named after the node. Download with `curl` on the Mac.
@@ -50,7 +50,7 @@ A plate reaches a generator only through a connection. Magnific's guide (`guides
 4. Put them on the board as named nodes in one `spaces_create_node` call: `nodeType: creation`, `name` in the shape below, `data.creationIdentifier`. A node is named when it is created, never later.
 5. A plate already on the board with a bad name: `spaces_patch_node` with `name`, up to 20 per call.
 
-Name shape: `CODE-CAT-NN_Word`, ASCII, 22 characters or fewer. `CODE` is the project code. `CAT` is the moodboard category: LT light, CG grade, CO costume, CA cast, EN environment, EL element or product, CM camera, TX texture. Example: `HXL-LT-06_Lighting`. Past 22 characters the name truncates inside the mention. Use the same name the plate carries in his moodboard folder.
+Name shape: `CODE-CAT-NN_Word`, ASCII, 22 characters or fewer. `CODE` is the project code. `CAT` is the moodboard category: LT light, CG grade, CO costume, CA cast, EN environment, EL element or product, CM camera, TX texture. Past 22 characters the name truncates inside the mention. Use the same name the plate carries in his moodboard folder.
 
 ## RULE 4 — THE 3-NODE DRAFT LINEUP (13 Nov 2026; SD 1K 27 Nov; NB3 12 Dec)
 
@@ -60,14 +60,14 @@ Every image frame runs on these three draft nodes, unasked (his words, 13 and 27
 |---|---|---|
 | Seedream 5.5 | `seedream-5-5` | 1K (no quality switch). 2K only for a final or on his word. |
 | GPT 2.6 Sunburst | `gpt-2-6` | Variant sunburst, Quality Low, 1K, Thinking HIGH (his fix 13 Nov 2026). |
-| Nano Banana 3 | `imagen-nano-banana-3` | 1K (beta) |
+| Nano Banana 3 | `imagen-nano-banana-3` | 1K, Thinking HIGH, Google Search on (his fix 18 Dec 2026). |
 
 - NEWEST MODEL FIRST (12 Dec 2026, his words: "replace nano banana 2.1 with it ... always do that from now on"). Before the first node of a turn, `images_models_list`: a lineup model that carries `replacedBy` is swapped for its replacement, here and on every node, and the reply names the swap. Nano Banana 3 replaced 2.1 this way.
 - Another model, size or quality only when he names it, for that job only. "GPT only" or "chat gpt low 2k" means one GPT 2.6 node, Low, 2K.
 - Each node gets its OWN prompt, written for that model in `llllloc:task-prompt` (19 Oct 2026, his words). Content locked across the nodes, shape fitted to each.
 - The model goes in `data.mode` as its slug, never `auto`. Naming traps: `imagen-nano-banana-2` is Nano Banana PRO, `-2-flash` the old NB2, `-2-1` the old NB2.1, `gpt-2-mini` the old GPT 2.5 — all out. Read the model back on the node.
 - Variants (Sunburst, Flare) exist only on the GPT 2.5 and 2.6 family; GPT 2 has none. "GPT" or "chat gpt" with no number means GPT 2.6.
-- QUALITY AND VARIANT ARE SET AT CREATE TIME (20 Oct 2026): a GPT node made without them runs at Medium (G1 Run GPT v2, he caught it). Every GPT create call carries `data: {mode: "gpt-2-6", variant: "sunburst", quality: "low", resolution: "1k", thinkingLevel: "high"}`. The read-back shows neither quality nor variant, so the check is the create call: one missing, build the node again. After the run, read `metadata.variant` with `creations_get`. A duplicated node inherits its source's settings: check every copy.
+- QUALITY AND VARIANT ARE SET AT CREATE TIME (20 Oct 2026): a GPT node made without them runs at Medium. Every GPT create call carries `data: {mode: "gpt-2-6", variant: "sunburst", quality: "low", resolution: "1k", thinkingLevel: "high"}`. Every NB3 create call carries `data: {thinkingLevel: "high", useGoogleSearchTool: true}`. The read-back shows none of these, so the check is the create call: one missing, build the node again. After the run, read `metadata.variant` with `creations_get`. A duplicated node inherits its source's settings: check every copy.
 - Aspect ratio: whatever HE set on his own node. Never change it. If the deck wants another shape, say so in one line. He crops in post.
 - The cost line: `SD5.5 1K + GPT 2.6 Sunburst Low 1K + NB3 1K, <n> frames, <n> nodes, <n> credits`.
 
@@ -84,7 +84,7 @@ His moodboard folders hold up to twenty plates each. Build a contact sheet per f
 
 ## RULE 6 — THE BOARD IS WRITTEN WITH THE spaces_* TOOLS (20 Oct 2026)
 
-The old board agent `spaces_edit` is gone (20 Oct 2026). The board is written with `spaces_create_node`, `spaces_patch_node`, `spaces_add_connection` and `spaces_delete_connection`. Read Magnific's guide `guides_get('spaces')` once per thread before the first write.
+The board is written only through the connector, never by browser clicks (18 Dec 2026, his words: "never doing this again"): with `spaces_create_node`, `spaces_patch_node`, `spaces_add_connection` and `spaces_delete_connection`. Read Magnific's guide `guides_get('spaces')` once per thread before the first write.
 
 - Nodes before connections. Create every node first, then add every connection, then patch the prompts.
 - Every field goes in `data`: `patches: [{ nodeId, patch: { data: { prompt: '...' } } }]`. Never a JSON string.
@@ -92,12 +92,12 @@ The old board agent `spaces_edit` is gone (20 Oct 2026). The board is written wi
 - "Node not found" means a stale id from an earlier turn: read the board again.
 - Verify with `spaces_get_nodes`: name, model, size, connections. The read-back never shows quality or variant (rule 4).
 - A big `spaces_state` result is saved to a file: read it with a short script, never by eye.
-- Never call `spaces_arrange_nodes`: it moves every node on the page (324 on 8 Nov 2026).
+- Never call `spaces_arrange_nodes`: it moves every node on the page.
 - BOARD LAYOUT, ON EVERY ROUTE, connector or browser, image or video (19 Oct 2026, his words: always organize them like this; 17 Dec 2026: "fix it permanently"). Panels come with the first batch, never at the end. One panel per frame, named after the frame (`G1 Jump-Run`, `KR03 Rare-Drop`). Inside it, the lineup nodes in one row, left to right in the RULE 4 order (or the models he named, in his order). Rows stack top to bottom in frame order, 160 apart. Build it with `spaces_create_node`: first the panel (`nodeType: panel`), then each generator with `layout.groupId` set to that panel and `relativeToNodeId` the node before it, `direction: right`. PLATES AND GENERATORS ALIGN (31 Oct 2026, his marked screenshot: always): plates panels sit left of their row, every RIGHT edge on one vertical line. Generator panels: every row's first panel has its LEFT edge on a second line, 200 right of the first. All plates panels are purple (`#2B192D`), generator panels `#16222F`. Other hex shows blue. No nested panels. Old versions move out of the panel, renamed `OLD ...`.
 - LAYOUT CHECK before every board report. By browser: `check(page)` in [tools/board_layout.mjs](tools/board_layout.mjs), which also builds the panels. By connector: `spaces_get_nodes`. Loose node, unnamed panel, overlap, OLD node in a live panel: fix, check again.
 - EVERY BATCH IS ITS OWN GROUP (31 Oct 2026, his words: each batch in a different group node so i can review better). A new batch of prompts for a frame or person never joins an old panel. It gets a new panel in the same row, right of the row's last panel, named `<row name> Batch <n>`, same colour. Create it with `layout.relativeToNodeId` on that last panel, `direction: right`, `alignment: start`, its nodes with `layout.groupId` in the same call, chained `right`. Unchained, 5 or more nodes wrap to 2 lines.
 - The board runner can fail at once (`spaces_run` returns `completed_with_errors`), GPT nodes most. A second failure is the only case for the API (rule 1): the same prompt through `images_generate`, rule 4 settings, results added back as `<node name> RESULT`. The API takes plates by position: `@names` become `@img1`, `@img2` in plate order.
-- Send `images_generate` in groups of six or fewer: seven or more in one block can fail with "Not enough credits" on a full balance.
+- The connector cannot see the space (another account): stop, ask him to share it with the connector's account (edit).
 
 ## RULE 7 — A NEW PROMPT ALWAYS GETS A NEW NODE (9 Sep 2026)
 

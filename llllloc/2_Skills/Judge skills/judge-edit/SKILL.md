@@ -5,7 +5,7 @@ description: "The edit judge of llllloc: checks a cut, a timeline, a render or a
 
 # llllloc:judge-edit (14 Dec 2026)
 
-Loads with `llllloc:judge` (the loop, the order, the report). Runs inside the fresh judge helper. Inputs: the render, the brief's spec (length, frame rate, sound), the cut list when one exists, and his last approved version.
+Loads with `llllloc:judge` (the loop, the order, the report). DEFAULT ON AN EDIT (18 Dec 2026, his words): LIGHT, section 1 only, run by the maker with no `--cuts`; reply line `Judge: edit LIGHT (measured only)`. Sections 2 to 5, and `--cuts`, only when he asks for the full judge (`llllloc:judge` WHICH JUDGE). FULL runs inside the fresh judge helper. Inputs: the render, the brief's spec (length, frame rate, sound), the cut list when one exists, and his last approved version.
 
 ## 1. MEASURED
 ```

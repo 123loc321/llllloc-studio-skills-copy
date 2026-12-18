@@ -29,7 +29,7 @@ The maker praises its own weak work, most of all on taste (Anthropic, harness de
 | An app, website, plugin, panel, code he will run | `llllloc:judge-code` |
 | Any file sent to him (name, format, folder), a stock pull | `llllloc:judge-delivery` |
 
-A job loads every judge its output touches: a finished film is edit + sound + colour + delivery.
+A job loads every judge its output touches, except an edit. AN EDIT (a cut, a Premiere timeline, a film render; 18 Dec 2026, his words: "turn off judge edit, sound and color of an edit by default ... only load the full judge when i say so"): LIGHT by default, edit only, no sound or colour judge. The maker writes the brief and runs `judge-edit` MEASURED itself (no `--cuts`). FULL (fresh helper, open look, eye pass, checklist, sound and colour) only when he asks for it ("full judge", "judge it"). `judge-delivery` still runs on any file.
 
 ## THE LOOP
 Copy into the status checklist and tick:
@@ -40,7 +40,7 @@ Copy into the status checklist and tick:
 - [ ] 4 Faults fixed, next round (cap), best round kept
 - [ ] 5 Reply names the verdict and what is still open
 ```
-1. SIZE. LIGHT: a tiny fix or a file move. The maker runs the domain's measured tools itself (they are objective) and `judge-delivery` on any file. FULL: any new deliverable or round he will review. A fresh helper judges.
+1. SIZE. LIGHT: a tiny fix or a file move. The maker runs the domain's measured tools itself (they are objective) and `judge-delivery` on any file. FULL: any new deliverable or round he will review, except an edit (WHICH JUDGE, last line). A fresh helper judges.
 2. BRIEF. Write `R<n>_brief.md` in a `Judge/` folder inside the job's `*_CLAUDE` folder of the work (`7_Motion/Judge/`, `9_Post/Judge/`), never under `llllloc/`: his ask word for word, the source (before) paths when there is one, the output paths, the target specs (loudness, size, length, names), the judge skills to load. Facts only: no word of the maker's opinion ("this is fine, just check X"), so the brief cannot steer the verdict. Then spawn the helper with `model: "opus"`: "Load `llllloc:judge` and `llllloc:judge-<domain>` (not loadable yet: read their Mac masters in `~/Desktop/Claude/llllloc/2_Skills/Judge skills/`), read the brief, judge, write `R<n>_judge.md`, return the verdict block." Several domains: one helper per domain, in one tool block.
 3. READ the verdict. PASS: go on. FAIL: each fault names its fix. UNKNOWN: Claude looks itself, and what stays unknown goes to him named.
 4. ROUNDS. A FAIL: go back to step 2 with the fixed output, a new round. Fix the named faults, never the judge: changing a check to pass it is forbidden (rule 4). Cap: 3 rounds, 5 on a taste job (design, colour, motion; Anthropic's design loop ran 5 to 15). Keep every round's output. The best round is the one with fewest hard fails, then fewest fails. At the cap he gets the best round with its open faults in plain words.

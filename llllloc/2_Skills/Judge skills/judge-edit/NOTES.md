@@ -9,3 +9,5 @@
 - 15 Dec 2026 (his words: "update the 10 domain judges too"): the taste pairwise is against the bar (his reference, else Atlas_Rust, Pinterest or the craft's top source, hub GOLDEN SET); his last approved version is a floor, never the bar.
 - 15 Dec 2026 (his words: "Yes, move them"): the site lists left the judge; the bar comes named in the brief, picked by the maker from references BAR.md.
 - 15 Dec 2026 (his words 15 Dec 2026: "keep the judge mainly as hunting for mistakes for now. Reference skill already handle the rest"): the judge hunts mistakes only; reference and bar comparison removed, the maker checks the reference with the reference skills; his last approved version stays only to catch what got lost.
+
+- 18 Dec 2026: an edit is judged LIGHT by default (edit measured only, no sound or colour judge); full judge only on his word.

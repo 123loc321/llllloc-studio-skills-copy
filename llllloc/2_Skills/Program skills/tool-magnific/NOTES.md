@@ -26,3 +26,5 @@
 - 12 Dec 2026: Nano Banana 3 (`imagen-nano-banana-3`) replaces Nano Banana 2.1 in the lineup and in relight/4K; NEWEST MODEL FIRST rule (replacedBy swap). His words: "check if nano banana 3 is on magnific, if so replace nano banana 2.1 with it. and update the skills to always do that from now om".
 - 17 Dec 2026: RULE 8 points to FIX MEANS FRESH in llllloc:task-prompt section 3 (its one home) and keeps the board wiring and the check.
 - 17 Dec 2026: BOARD LAYOUT holds on every route. Missed on ROOFMAN because the rule named only the connector tools and no step checked it. Added tools/board_layout.mjs (builds panels by browser, check()) and the LAYOUT CHECK step.
+- 18 Dec 2026: RULE 6 board writes only through the connector, never browser clicks (his words); connector without access to a space: ask him to share it. Moved the images_generate group-of-six line to 4_Lessons/Programs/Magnific/api-fallback-batches.md, cut the plate name example.
+- 18 Dec 2026: RULE 4 NB3 defaults Thinking HIGH and Google Search on (his words), set at create time; trimmed three story clauses to pay.

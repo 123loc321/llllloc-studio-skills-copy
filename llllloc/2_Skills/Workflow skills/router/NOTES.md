@@ -128,3 +128,5 @@ Each line: the row or rule, then the dates and his words it carried.
 - 15 Dec 2026: tag-only `ponytail:ponytail-task-to-pr` added on his yes (SkillSpector 0/100, text only); the i-have-adhd and task-learn notes shortened to pay for it.
 
 - 15 Dec 2026: STEP 3 rule 2 now names the trigger words a row quotes ("be ambitious", "deep research", his research prompt) as always yes, checked by the hook. Deep research row names his research prompt. Why: a Skill check marked deep-research and task-be-ambitious "no" on his pasted research prompt (his words: "check for this mistake in the workflow setup too, to never make this same mistake again").
+
+- 18 Dec 2026: an edit is judged LIGHT by default (edit measured only, no sound or colour judge); full judge only on his word.

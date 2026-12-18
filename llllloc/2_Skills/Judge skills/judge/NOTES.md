@@ -15,3 +15,5 @@
 - 15 Dec 2026 (his words: "Yes, move them"): the bar source lists moved to references BAR.md; the bar comes in the brief, the judge never searches for its own; no bar is UNKNOWN on taste.
 - 15 Dec 2026 (his words: "the mind set of not blindly copy the reference 100%, make sure it understand this too"): the eye pass judges style, not closeness; a copied context key is a fault; a small named pass beyond the reference is right; the brief carries the maker's copied, adapted, dropped lists.
 - 15 Dec 2026 (his words 15 Dec 2026: "keep the judge mainly as hunting for mistakes for now. Reference skill already handle the rest"): the judge hunts mistakes only; reference and bar comparison removed, the maker checks the reference with the reference skills; his last approved version stays only to catch what got lost.
+
+- 18 Dec 2026: an edit is judged LIGHT by default (edit measured only, no sound or colour judge); full judge only on his word.
