@@ -55,6 +55,8 @@ Source order: his chat words, then the art direction deck, then attached documen
 
 Settle what the shot is for before the first line. It shapes the writing and never appears as a section.
 
+**FIX MEANS FRESH, in every image app (17 Dec 2026, his words: "always re gen that again fresh with fixed prompt").** He asks to fix or change a generated image: correct the prompt that made it, attach source assets only (sheets, photos, real film frames), and generate it again. The generated image never goes back into an AI, whole, cropped, flattened or as a guide, because that is edit mode and it carries the old faults along. Edit mode opens only when he says edit the image. A named upscale, cutout, relight or 4K job is not a fix and keeps its own skill. CHECK before the run: one attached picture came out of an AI and is not an approved sheet: take it off.
+
 - Spend words on concrete detail: a quality of light at an hour, a material and its wear, a lens behavior, an era. Replace "epic", "masterpiece", "8k" and "cinematic" with the thing that makes the look. Old keyword models (SD 1.5, Pony) are the exception.
 - State the geometry outright: where each element sits, which edge a moving element enters and leaves, what it passes in front of and behind.
 - A side is the subject's own side, never the screen's. Write "on the helmet's own LEFT side". Say that lettering reads left to right in every view and is never mirrored.

@@ -27,6 +27,7 @@ The formats it reads:
 - an MCUboot image
 - a Windows Prefetch `.pf` (newer than 7.1.0; v17 and v23 give the program name, its hash and the run count; a run count records prefetching, not that a user ran it; MAM-compressed files stay unsupported)
 - a classic Mac OS PEF (`Joy!peff`) container (newer than 7.1.0; CFM entry points, imports and exports listed; relocations not applied)
+- a Lua 5.1 to 5.4 `luac` chunk (`\x1bLua`, check `--help` first): one member per function prototype, `prototypes/NNNN/code.bin` (its instruction array). Constants and debug names are not decoded, nothing is disassembled or run: a Lua disassembler for the reported version reads the bytes. LuaJIT (`\x1bLJ`) is not recognized
 
 Tips per format:
 - A Bun or Deno app: read its extracted JavaScript with `analyze-javascript-application`.
@@ -78,3 +79,7 @@ A static read only, with the native tools of the SKILL.md native binary row. REA
 Both need a rea-agents newer than 7.1.0: check `--help` first.
 - A Python wheel `.whl`: `inspect-python-wheel <file>`, never installed, imported or fetched from an index. It gives name, version, requirements, tags, entry points, modules and native extensions, and checks each member against the wheel's own `RECORD`. Only `verified` means hashed and matched. `hash-mismatch`, `size-mismatch` and `not-listed` are findings to report. `verified` agrees with the wheel only, not with its publisher: compare the artifact SHA-256 with the index's digest for that. Coverage `partial`: raise `max_verified_bytes`. Go on into a native extension with `extract-artifact`, into bytecode with `inspect-python-pyc`.
 - `inspect-yara-matches` now also runs YARA-X `yr` when `yara` is missing (`implementation` says which). A `yr` scan error fails the call instead of giving partial matches.
+
+## One whole evidence record (REA tree 44763ae, 18 Dec 2026)
+
+The complete JSON of one record: `inspect-analysis-view` with view kind `evidence-json` on its evidence ID, one page at a time. For a few facts, the producer's own views are enough. A read refused for size gives the exact paging call in `error.data.next`. The MCP `resources/read` route is not used here.

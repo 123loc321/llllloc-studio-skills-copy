@@ -13,3 +13,4 @@
 - 14 Dec 2026 (his words: a separate judge skill for each task): the verdict on finished work moved to the llllloc:judge skills; this skill keeps its maker checks and a one-line pointer. Old copy: Old/261214_before_judge_split/.
 - 15 Dec 2026 (his words: "consider adding rule based on the thing i keep asking to fix oftenly"): one rule from his frequent fixes folded into an existing line (report: llllloc_workflow/3_Plans/2026-12-14_Judge skills/research_notes/frequent_fixes_vs_rules.md).
 - 15 Dec 2026: the two prompt rules from his frequent fixes (only what the brief names, whole in frame) were undone on his word "skip".
+- 17 Dec 2026: section 3 opens with FIX MEANS FRESH: a fix on a generated image is a fresh generation with a corrected prompt, in every image app; edit mode only on his word edit. image-prompts.md MODE B carries the same gate.

@@ -19,6 +19,7 @@ His words: "when i switch to another claude account i can just pick the claude f
 - Never write a skill into `~/.claude/skills/` and never upload a `.skill` by hand: the same skill would show twice.
 
 ## If you are not Claude (Codex, Gemini, Cursor, Copilot, DeepSeek in another app)
+- First time in this folder, or he types `set me up`: follow `SETUP.md` PART C (no installs: his tools are already on this Mac).
 - You have no Skill tool. Open the router file named above and read it as your checklist. A skill named `llllloc:<name>` is the folder `.agents/skills/<name>/`: read its `SKILL.md`.
 - Memory: read `llllloc/9_Memory/MEMORY.md` at the start. A new lasting fact about him or his work goes in its own file in `llllloc/9_Memory/` (frontmatter `name`, `description`, `metadata.type`) plus one line in `MEMORY.md`. Never keep a second memory of your own.
 - Steps that name Claude tools (Skill, SendUserFile, the Code tab) mean: do the same job with the tools you have, or say you cannot.

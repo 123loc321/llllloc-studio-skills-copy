@@ -22,7 +22,7 @@ Execute ALL 5 steps for EVERY request — first prompt OR follow-up update. No s
 
 ### STEP 1 — Identify the Mode
 - **[MODE A] Text-to-Image:** User describes → You write prompt
-- **[MODE B] Image Edit:** User uploads image + edits → You write edit prompt. **Keep it short and directive — follow the ✂️ Image-Edit rule below. The full Prompt Anatomy in STEP 5 does NOT apply to edits.**
+- **[MODE B] Image Edit:** Only when he says edit the image (SKILL.md section 3, FIX MEANS FRESH). User uploads image + edits → You write edit prompt. **Keep it short and directive — follow the ✂️ Image-Edit rule below. The full Prompt Anatomy in STEP 5 does NOT apply to edits.**
 - **[MODE C] Reverse Engineering:** User uploads image → Deconstruct/reconstruct generative prompt
 - **[MODE D] Reference-Guided:** User uploads references + description → Analyze visual DNA, capture aesthetic
 

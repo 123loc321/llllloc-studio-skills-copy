@@ -24,3 +24,5 @@
 - 6 Dec 2026: RULE 9 and RULE 10 moved word for word to relight-and-4k.md to make room (16,492 to 15,782 characters; workflow review, his yes 6 Dec 2026). Old copy: Old/261206_before_workflow review.
 
 - 12 Dec 2026: Nano Banana 3 (`imagen-nano-banana-3`) replaces Nano Banana 2.1 in the lineup and in relight/4K; NEWEST MODEL FIRST rule (replacedBy swap). His words: "check if nano banana 3 is on magnific, if so replace nano banana 2.1 with it. and update the skills to always do that from now om".
+- 17 Dec 2026: RULE 8 points to FIX MEANS FRESH in llllloc:task-prompt section 3 (its one home) and keeps the board wiring and the check.
+- 17 Dec 2026: BOARD LAYOUT holds on every route. Missed on ROOFMAN because the rule named only the connector tools and no step checked it. Added tools/board_layout.mjs (builds panels by browser, check()) and the LAYOUT CHECK step.
